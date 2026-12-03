@@ -1,0 +1,87 @@
+using System.Globalization;
+using System.Text.Json.Serialization;
+using Journey.Api.Endpoints;
+using Journey.Api.Hosting;
+using Journey.Api.Library;
+using Journey.Api.Security;
+using Journey.Core.Configuration;
+using Journey.Core.Templates;
+using Microsoft.AspNetCore.Hosting.Server;
+using Microsoft.AspNetCore.Hosting.Server.Features;
+using Microsoft.Extensions.FileProviders;
+using Serilog;
+
+var options = SidecarOptions.Parse(args);
+
+var builder = WebApplication.CreateBuilder(new WebApplicationOptions
+{
+    Args = args,
+    ContentRootPath = AppContext.BaseDirectory,
+});
+
+builder.Host.UseSerilog((_, services, cfg) =>
+{
+    var appData = services.GetRequiredService<AppDataPaths>();
+    cfg.MinimumLevel.Information()
+       .MinimumLevel.Override("Microsoft.AspNetCore", Serilog.Events.LogEventLevel.Warning)
+       .MinimumLevel.Override("Microsoft.EntityFrameworkCore", Serilog.Events.LogEventLevel.Warning)
+       .WriteTo.File(Path.Combine(appData.LogsDir, "api-.log"), rollingInterval: RollingInterval.Day, retainedFileCountLimit: 14, formatProvider: CultureInfo.InvariantCulture);
+    if (options.Dev)
+    {
+        // In sidecar mode stdout is reserved for the READY handshake line.
+        cfg.WriteTo.Console(formatProvider: CultureInfo.InvariantCulture);
+    }
+});
+
+builder.WebHost.ConfigureKestrel(k => k.Listen(System.Net.IPAddress.Loopback, options.Port));
+
+builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+builder.Services.AddProblemDetails();
+builder.Services.AddSingleton(options);
+builder.Services.AddSingleton(_ =>
+{
+    var dir = options.AppDataDir ?? Environment.GetEnvironmentVariable("JOURNEY_APP_DATA");
+    var paths = string.IsNullOrWhiteSpace(dir) ? AppDataPaths.Default(AppConfig.Current) : new AppDataPaths(dir);
+    paths.EnsureCreated();
+    return paths;
+});
+builder.Services.AddSingleton<AppSettingsStore>();
+builder.Services.AddSingleton<LaunchToken>();
+builder.Services.AddSingleton<TemplateCatalog>();
+builder.Services.AddSingleton<LibrarySession>();
+builder.Services.AddHostedService<ParentProcessWatchdog>();
+
+var app = builder.Build();
+
+app.UseExceptionHandler();
+app.UseMiddleware<LocalAccessMiddleware>();
+
+// The built Vue app is embedded in the executable (see Journey.Api.csproj).
+var ui = new ManifestEmbeddedFileProvider(typeof(Program).Assembly, "wwwroot");
+app.UseDefaultFiles(new DefaultFilesOptions { FileProvider = ui, DefaultFileNames = ["studio.html"] });
+app.UseStaticFiles(new StaticFileOptions { FileProvider = ui });
+
+app.MapSystemEndpoints();
+app.MapTemplateEndpoints();
+app.MapLibraryEndpoints();
+
+app.MapGet("/", () => Results.Text(
+    "The app's screens haven't been built into this copy. Developers: run scripts/dev to use the Vite dev server.",
+    "text/plain"));
+
+await app.Services.GetRequiredService<LibrarySession>().TryOpenLastAsync(CancellationToken.None);
+
+await app.StartAsync();
+
+var address = app.Services.GetRequiredService<IServer>().Features.Get<IServerAddressesFeature>()!.Addresses.First();
+var url = address.Replace("[::1]", "127.0.0.1", StringComparison.Ordinal).TrimEnd('/');
+var token = app.Services.GetRequiredService<LaunchToken>();
+
+// The handshake line the desktop shell waits for. Keep the format stable.
+Console.Out.WriteLine($"READY {url} token={token.Value}");
+Console.Out.Flush();
+
+await app.WaitForShutdownAsync();
+await Log.CloseAndFlushAsync();
+
+public partial class Program;

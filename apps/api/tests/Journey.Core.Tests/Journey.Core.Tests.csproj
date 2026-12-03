@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\Journey.Core\Journey.Core.csproj" />
+    <ProjectReference Include="..\..\Journey.Data\Journey.Data.csproj" />
+  </ItemGroup>
+</Project>

@@ -14,7 +14,8 @@ obj/
 TestResults/
 *.trx
 artifacts/
-apps/api/Journey.Api/wwwroot/
+apps/api/Journey.Api/wwwroot/*
+!apps/api/Journey.Api/wwwroot/.gitkeep
 
 # --- Node / web ---
 node_modules/

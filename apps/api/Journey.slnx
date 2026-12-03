@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="Journey.Api/Journey.Api.csproj" />
+    <Project Path="Journey.Core/Journey.Core.csproj" />
+    <Project Path="Journey.Data/Journey.Data.csproj" />
+    <Project Path="Journey.Ingest/Journey.Ingest.csproj" />
+    <Project Path="Journey.Export/Journey.Export.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Journey.Core.Tests/Journey.Core.Tests.csproj" />
+    <Project Path="tests/Journey.Api.Tests/Journey.Api.Tests.csproj" />
+    <Project Path="tests/Journey.Ingest.Tests/Journey.Ingest.Tests.csproj" />
+  </Folder>
+</Solution>

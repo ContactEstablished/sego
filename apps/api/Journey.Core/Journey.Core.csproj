@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Journey.Core</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Journey templates (terminology packs) are data, embedded so the sidecar is one file. -->
+    <EmbeddedResource Include="..\..\..\templates\*.json" LogicalName="templates/%(Filename)%(Extension)" />
+    <!-- White-label config: app name, bundle id, app-data folder. -->
+    <EmbeddedResource Include="..\..\..\app.config.json" LogicalName="app.config.json" />
+  </ItemGroup>
+</Project>
