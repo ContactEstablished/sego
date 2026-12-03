@@ -195,9 +195,10 @@ Document that a Family edition on a public host is only private if the host adds
 
 - Vue 3 + Vite multi-page build: `studio.html` (served by the API in the app) and `index.html`
   (the follower site, used both in-app preview via the API and in exports via static data).
-- `src/shared/tokens.css` — CSS custom properties from the theme (accent can change at runtime).
-- Fonts self-hosted via `@fontsource` packages: Bricolage Grotesque (display), Inter (body),
-  JetBrains Mono (dates/coordinates). All OFL.
+- `src/shared/theme/tokens.css` — the Footsteps token set (Keepsake + Starlight themes, switched with
+  `data-theme` on <html>; accent can change at runtime). See `DESIGN.md`.
+- Fonts self-hosted via `@fontsource` packages: Young Serif, Literata, Figtree (Keepsake) and
+  Instrument Serif, Instrument Sans (Starlight). All OFL.
 - Terminology: `useTerms()` composable reads the journey's template (`t('chapter')`).
 - Data access: a `SiteDataSource` interface with two implementations, `ApiSource` (in-app
   preview) and `StaticSource` (exports).

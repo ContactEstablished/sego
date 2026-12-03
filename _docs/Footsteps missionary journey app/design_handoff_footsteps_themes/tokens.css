@@ -1,0 +1,124 @@
+/* Footsteps theme tokens. Keepsake is the default; Starlight is the alternate.
+   Set data-theme on <html> (or any wrapper). A white-label build overrides --accent,
+   --accent-text, --on-accent, --tint, --on-tint only. */
+
+:root,
+[data-theme="keepsake"] {
+  /* colour */
+  --page: #FAF4EA;
+  --card: #FFFDF8;
+  --ink: #2A211C;
+  --ink-2: #5F5148;
+  --line: #E6DACA;
+  --upcoming: #CDBDA8;          /* not-yet-reached beads, dashed borders */
+  --accent: #A4472F;            /* fills: buttons, active segment, route */
+  --accent-text: #A4472F;       /* accent used as text on --page / --card */
+  --on-accent: #FFFDF8;
+  --tint: #F3DDD2;              /* active nav tab, Family-only pill */
+  --on-tint: #7A2E1B;
+  --star: #E3B341;              /* hallmark seal disc; never white-labelled */
+  --star-ink: #2A211C;          /* star glyph on the seal */
+
+  /* letter reading surface */
+  --read-bg: #FFFDF8;
+  --read-ink: #2A211C;
+  --read-ink-2: #5F5148;
+  --read-line: #E6DACA;
+  --read-accent: #A4472F;
+  --read-tint: #F3DDD2;
+  --read-on-tint: #7A2E1B;
+
+  /* schematic map */
+  --map-land: #F1E7D6;
+  --map-road: #FFFDF8;
+  --map-area: #E7D8C2;
+  --map-now: #F3DDD2;
+
+  /* type */
+  --f-display: 'Young Serif', Georgia, serif;
+  --f-body: Literata, Georgia, serif;
+  --f-ui: Figtree, system-ui, sans-serif;
+  --w-strong: 700;              /* button / emphasised UI weight */
+  --scale: 1;                   /* multiplier on display sizes */
+
+  /* shape */
+  --r-card: 6px;
+  --r-btn: 10px;
+  --r-photo: 0px;
+
+  /* photo treatment */
+  --print-pad: 8px;             /* white border around a photo "print" */
+  --print-bg: #FFFDF8;
+  --print-shadow: 0 1px 2px rgba(42,33,28,.14), 0 6px 16px rgba(42,33,28,.1);
+  --tilt: 1;                    /* 1 = prints rotate up to ±1.5deg, 0 = flat */
+  --caption-style: italic;
+  --caption-ink: #2A211C;
+
+  /* hero scrims (unused in Keepsake) */
+  --scrim: none;
+  --scrim-x: none;
+}
+
+[data-theme="starlight"] {
+  --page: #0F1626;
+  --card: #1A2338;
+  --ink: #F4EFE4;
+  --ink-2: #B6BDCC;
+  --line: #2E3A55;
+  --upcoming: #3A4868;
+  --accent: #F4A27A;
+  --accent-text: #F4A27A;
+  --on-accent: #0F1626;
+  --tint: rgba(244,162,122,.16);
+  --on-tint: #F4A27A;
+  --star: #F5C451;
+  --star-ink: #0F1626;
+
+  /* letters open on light paper by default */
+  --read-bg: #F4EFE4;
+  --read-ink: #0F1626;
+  --read-ink-2: #4A5268;
+  --read-line: #D8D1C2;
+  --read-accent: #9A4A22;
+  --read-tint: #F0DCCB;
+  --read-on-tint: #7A3515;
+
+  --map-land: #141D31;
+  --map-road: #243049;
+  --map-area: #222E4D;
+  --map-now: rgba(244,162,122,.22);
+
+  --f-display: 'Instrument Serif', Georgia, serif;
+  --f-body: 'Instrument Sans', system-ui, sans-serif;
+  --f-ui: 'Instrument Sans', system-ui, sans-serif;
+  --w-strong: 600;
+  --scale: 1.22;                /* Instrument Serif runs small */
+
+  --r-card: 16px;
+  --r-btn: 999px;
+  --r-photo: 10px;
+
+  --print-pad: 0px;
+  --print-bg: transparent;
+  --print-shadow: none;
+  --tilt: 0;
+  --caption-style: normal;
+  --caption-ink: #B6BDCC;
+
+  --scrim: linear-gradient(180deg, rgba(15,22,38,0) 28%, rgba(15,22,38,.9) 72%, #0F1626 100%);
+  --scrim-x: linear-gradient(90deg, #0F1626 0%, rgba(15,22,38,.86) 36%, rgba(15,22,38,0) 68%);
+}
+
+/* optional: keep Starlight letters dark */
+[data-theme="starlight"][data-reading="night"] {
+  --read-bg: #1A2338;
+  --read-ink: #F4EFE4;
+  --read-ink-2: #B6BDCC;
+  --read-line: #2E3A55;
+  --read-accent: #F4A27A;
+  --read-tint: rgba(244,162,122,.16);
+  --read-on-tint: #F4A27A;
+}
+
+/* optional: flat prints (also apply under prefers-reduced-motion if prints animate) */
+[data-flat="1"] { --tilt: 0; }

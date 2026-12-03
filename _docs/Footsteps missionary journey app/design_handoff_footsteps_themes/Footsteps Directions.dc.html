@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&amp;family=Atkinson+Hyperlegible+Next:wght@400;600;700&amp;family=Atkinson+Hyperlegible+Mono:wght@400;600&amp;family=Young+Serif&amp;family=Literata:ital,wght@0,400;0,600;1,400&amp;family=Figtree:wght@500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap">
+<style>:root,[data-theme="keepsake"]{--page:#FAF4EA;--card:#FFFDF8;--ink:#2A211C;--ink-2:#5F5148;--line:#E6DACA;--upcoming:#CDBDA8;--accent:#A4472F;--accent-text:#A4472F;--on-accent:#FFFDF8;--tint:#F3DDD2;--on-tint:#7A2E1B;--star:#E3B341;--star-ink:#2A211C;--read-bg:#FFFDF8;--read-ink:#2A211C;--read-ink-2:#5F5148;--read-line:#E6DACA;--read-accent:#A4472F;--read-tint:#F3DDD2;--read-on-tint:#7A2E1B;--map-land:#F1E7D6;--map-road:#FFFDF8;--map-area:#E7D8C2;--map-now:#F3DDD2;--f-display:'Young Serif',Georgia,serif;--f-body:Literata,Georgia,serif;--f-ui:Figtree,system-ui,sans-serif;--w-strong:700;--scale:1;--r-card:6px;--r-btn:10px;--r-photo:0px;--print-pad:8px;--print-bg:#FFFDF8;--print-shadow:0 1px 2px rgba(42,33,28,.14),0 6px 16px rgba(42,33,28,.1);--tilt:1;--caption-style:italic;--caption-ink:#2A211C;--photo:repeating-linear-gradient(135deg,#EADFCF 0 12px,#E2D5C2 12px 24px);--photo-ink:#5F5148;--scrim:none;--scrim-x:none;--k:flex;--s:none}[data-theme="starlight"]{--page:#0F1626;--card:#1A2338;--ink:#F4EFE4;--ink-2:#B6BDCC;--line:#2E3A55;--upcoming:#3A4868;--accent:#F4A27A;--accent-text:#F4A27A;--on-accent:#0F1626;--tint:rgba(244,162,122,.16);--on-tint:#F4A27A;--star:#F5C451;--star-ink:#0F1626;--read-bg:#F4EFE4;--read-ink:#0F1626;--read-ink-2:#4A5268;--read-line:#D8D1C2;--read-accent:#9A4A22;--read-tint:#F0DCCB;--read-on-tint:#7A3515;--map-land:#141D31;--map-road:#243049;--map-area:#222E4D;--map-now:rgba(244,162,122,.22);--f-display:'Instrument Serif',Georgia,serif;--f-body:'Instrument Sans',system-ui,sans-serif;--f-ui:'Instrument Sans',system-ui,sans-serif;--w-strong:600;--scale:1.22;--r-card:16px;--r-btn:999px;--r-photo:10px;--print-pad:0px;--print-bg:transparent;--print-shadow:none;--tilt:0;--caption-style:normal;--caption-ink:#B6BDCC;--photo:repeating-linear-gradient(135deg,#1C2742 0 12px,#222E4D 12px 24px);--photo-ink:#8E99B3;--scrim:linear-gradient(180deg,rgba(15,22,38,0) 28%,rgba(15,22,38,.9) 72%,#0F1626 100%);--scrim-x:linear-gradient(90deg,#0F1626 0%,rgba(15,22,38,.86) 36%,rgba(15,22,38,0) 68%);--k:none;--s:flex}[data-theme="starlight"][data-reading="night"]{--read-bg:#1A2338;--read-ink:#F4EFE4;--read-ink-2:#B6BDCC;--read-line:#2E3A55;--read-accent:#F4A27A;--read-tint:rgba(244,162,122,.16);--read-on-tint:#F4A27A}[data-flat="1"]{--tilt:0}body{margin:0;background:#ECEAE4;font-family:system-ui,sans-serif}a{color:#8A3212}a:hover{color:#5E210B}.dv-turn{padding:40px 44px 32px;border-bottom:1px solid rgba(0,0,0,.08);scroll-margin-top:16px}.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 20px}.dv-tid{font:600 10px ui-monospace,Menlo,monospace;padding:3px 7px;background:#1a1a1a;color:#fff;border-radius:4px;text-decoration:none}.dv-tname{font:600 13px/1.2 system-ui,sans-serif;color:#1a1a1a}.dv-opts{display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start}.dv-opt{flex:none;display:flex;flex-direction:column;gap:9px;scroll-margin-top:16px}.dv-oid{font:600 10.5px ui-monospace,Menlo,monospace;padding:3px 7px;background:rgba(0,0,0,.08);color:#1a1a1a;border-radius:5px;text-decoration:none}.dv-olabel{display:flex;align-items:baseline;gap:8px;font:400 11px/1.3 system-ui,sans-serif;color:rgba(0,0,0,.6)}.dv-card{max-width:100%;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow:hidden}.dv-opt:target .dv-oid{background:#2a78d6;color:#fff}.dv-next{margin:22px 0 0;font:12px/1.5 system-ui,sans-serif;color:rgba(0,0,0,.6)}</style>
+</helmet>
+<section class="dv-turn" id="t2">
+<div class="dv-thd"><a class="dv-tid" href="#t2">2</a><span class="dv-tname">Round 2 — two themes, one set of screens. Keepsake is the default; Starlight is the alternate. Sample content throughout.</span></div>
+<div style="width:1180px;margin:0 0 32px;padding:20px 28px;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:8px;display:flex;flex-direction:column;gap:8px;font:400 14px/1.55 system-ui,sans-serif;color:#1a1a1a">
+  <span>Each screen is written once against tokens and shown under both themes, so the repo needs one component set plus two token files (<a href="#2d">2d</a>).</span>
+  <span>Only two places differ in structure, not just tokens: the home hero (framed print vs full-bleed photo) and the progress strip (beads vs star sky).</span>
+  <span>In Starlight the letter opens on light paper by default. Brand marks and badges are in <a href="#2c">2c</a>.</span>
+</div>
+<div class="dv-opts">
+<sc-for list="{{themes}}" as="t" hint-placeholder-count="2">
+<div class="dv-opt" id="{{t.id}}" data-theme="{{t.key}}" data-reading="{{t.reading}}" data-flat="{{t.flat}}">
+<div class="dv-olabel"><a class="dv-oid" href="{{t.href}}">{{t.id}}</a><span>{{t.name}} — {{t.note}}</span></div>
+<div style="display:flex;gap:28px;align-items:flex-start">
+
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font:600 12px system-ui,sans-serif;color:rgba(0,0,0,.6)">Phone · This week</span>
+<div class="dv-card" style="width:390px;flex:none">
+<div data-screen-label="Phone This week" style="background:var(--page);color:var(--ink);font:400 18px/1.6 var(--f-body)">
+  <header style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px">
+    <a href="{{t.href}}" style="display:flex;flex-direction:column;justify-content:center;gap:1px;min-height:48px;text-decoration:none;color:var(--ink)"><span style="font:400 calc(22px*var(--scale))/1.1 var(--f-display)">Elder Whitaker</span><span style="font:500 14px/1.3 var(--f-ui);color:var(--ink-2)">Mexico Puebla Mission</span></a>
+    <span style="display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:999px;background:var(--tint);color:var(--on-tint);font:600 14px var(--f-ui);white-space:nowrap"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 017 0v2M3 7h10v7H3z" fill="none" stroke="currentColor" stroke-width="1.7"></path></svg>Family only</span>
+  </header>
+  <section style="display:var(--k);flex-direction:column;gap:18px;padding:10px 20px 0">
+    <span style="font:700 14px/1.2 var(--f-ui);letter-spacing:.07em;text-transform:uppercase;color:var(--accent-text)">Week 41 · Monday, November 30</span>
+    <h1 style="margin:0;font:400 35px/1.12 var(--f-display);text-wrap:balance">A baptism, a flooded street, and tamales</h1>
+    <figure style="margin:4px 4px 0;padding:10px 10px 12px;background:var(--print-bg);box-shadow:var(--print-shadow);transform:rotate(calc(var(--tilt)*-1.4deg));display:flex;flex-direction:column;gap:10px">
+      <div style="height:250px;background:var(--photo);display:flex;align-items:flex-end;padding:10px"><span style="font:400 12px ui-monospace,monospace;color:var(--photo-ink)">photo · lead picture from this week’s letter</span></div>
+      <figcaption style="font-style:italic;font-size:17px;line-height:1.3">Saturday, at the chapel in San Manuel</figcaption>
+    </figure>
+  </section>
+  <section style="display:var(--s);position:relative;height:440px;background:var(--photo)">
+    <span style="position:absolute;left:20px;top:16px;font:400 12px ui-monospace,monospace;color:var(--photo-ink)">photo · full-bleed lead picture</span>
+    <div style="position:absolute;inset:0;background:var(--scrim)"></div>
+    <div style="position:absolute;left:20px;right:20px;bottom:0;display:flex;flex-direction:column;gap:10px">
+      <span style="font:700 14px/1.2 var(--f-ui);letter-spacing:.07em;text-transform:uppercase;color:var(--accent-text)">Week 41 · Monday, November 30</span>
+      <h1 style="margin:0;font:400 46px/1 var(--f-display);text-wrap:balance">A baptism, a flooded street, and tamales</h1>
+    </div>
+  </section>
+  <section style="padding:22px 20px 30px">
+    <div style="padding:20px 20px 22px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);display:flex;flex-direction:column;gap:12px">
+      <span style="font:400 calc(23px*var(--scale))/1.2 var(--f-display)">Hola familia!</span>
+      <p style="margin:0">It rained so hard on Tuesday that we taught a lesson standing on chairs. Then Saturday happened, and I don’t think I’ll ever forget it …</p>
+      <a href="{{t.href}}" style="margin-top:4px;display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:var(--r-btn);background:var(--accent);color:var(--on-accent);text-decoration:none;font:var(--w-strong) 18px var(--f-ui)">Keep reading the letter</a>
+    </div>
+  </section>
+  <section aria-label="Right now" style="margin:0 20px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);display:flex;flex-direction:column;gap:6px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+      <div style="display:flex;flex-direction:column;gap:2px"><span style="font:700 14px var(--f-ui);color:var(--ink-2);letter-spacing:.07em;text-transform:uppercase">Where he is now</span><span style="font:400 calc(28px*var(--scale))/1.15 var(--f-display)">San Manuel</span><span style="font:500 16px var(--f-ui);color:var(--ink-2)">an area of Puebla, Mexico</span></div>
+      <span aria-hidden="true" style="display:var(--k);flex:none;width:78px;height:78px;border-radius:50%;border:2px dashed var(--accent);color:var(--accent-text);flex-direction:column;align-items:center;justify-content:center;transform:rotate(9deg);font:700 12px/1.2 var(--f-ui);letter-spacing:.06em"><span>PUEBLA</span><span style="font:400 20px/1.1 var(--f-display);letter-spacing:0">Wk 41</span><span>2026</span></span>
+      <span aria-hidden="true" style="display:var(--s);flex:none;flex-direction:column;align-items:flex-end"><span style="font:400 54px/.9 var(--f-display);color:var(--accent-text)">41</span><span style="font:600 14px var(--f-ui);color:var(--ink-2)">weeks out</span></span>
+    </div>
+    <dl style="margin:8px 0 0;display:flex;flex-direction:column">
+      <sc-for list="{{nowB}}" as="n" hint-placeholder-count="4"><div style="display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--line)"><dt style="font:500 16px var(--f-ui);color:var(--ink-2)">{{n.k}}</dt><dd style="margin:0;font:600 17px var(--f-ui);text-align:right">{{n.v}}</dd></div></sc-for>
+    </dl>
+  </section>
+  <section aria-label="Mission progress" style="padding:36px 20px 0;display:flex;flex-direction:column;gap:14px">
+    <h2 style="margin:0;font:400 calc(27px*var(--scale))/1.12 var(--f-display)">Ten months in, fourteen to go</h2>
+    <div style="display:var(--k);gap:4px;align-items:flex-end">
+      <sc-for list="{{beadsV}}" as="b" hint-placeholder-count="17"><span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><span style="height:20px;display:flex;align-items:center"><sc-if value="{{b.star}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="8" style="fill:var(--star)"></circle><path transform="scale(.7)" d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" style="fill:var(--star-ink)"></path></svg></sc-if></span><span style="width:100%;aspect-ratio:1;border-radius:50%;box-sizing:border-box;border:2px solid {{b.bd}};background:{{b.bg}}"></span></span></sc-for>
+    </div>
+    <div style="display:var(--s);position:relative;height:96px">
+      <sc-for list="{{skyV}}" as="s" hint-placeholder-count="7"><span style="position:absolute;left:{{s.left}}%;bottom:8px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center"><svg width="{{s.size}}" height="{{s.size}}" viewBox="-8 -8 16 16" aria-hidden="true"><path d="{{s.d}}" style="fill:{{s.fill}}"></path></svg><span style="width:1px;height:{{s.h}}px;background:var(--line)"></span></span></sc-for>
+      <div style="position:absolute;left:0;right:0;bottom:0;display:flex;gap:2px;height:8px"><sc-for list="{{blocksV}}" as="b" hint-placeholder-count="17"><span style="flex:{{b.w}};border-radius:2px;background:{{b.c}}"></span></sc-for></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font:500 15px var(--f-ui);color:var(--ink-2)"><span>February 2026</span><span>Home, February 2028</span></div>
+    <p style="margin:4px 0 0;font-size:19px;line-height:1.5">Three areas, four companions, <span style="white-space:nowrap">three baptisms</span> and forty-one letters home so far. Each step is one transfer; gold marks a baptism.</p>
+  </section>
+  <section style="padding:36px 0 0;display:flex;flex-direction:column;gap:14px">
+    <div style="padding:0 20px;display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 style="margin:0;font:400 calc(27px*var(--scale))/1.12 var(--f-display)">Hallmark moments</h2><a href="{{t.href}}" style="display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font:var(--w-strong) 17px var(--f-ui);color:var(--accent-text);white-space:nowrap">Play all</a></div>
+    <div style="display:flex;gap:14px;overflow-x:auto;padding:4px 20px 16px">
+      <sc-for list="{{hallmarks}}" as="h" hint-placeholder-count="4"><a href="{{t.href}}" style="flex:none;width:204px;padding:var(--print-pad);background:var(--print-bg);box-shadow:var(--print-shadow);display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink)">
+        <span style="position:relative;height:140px;border-radius:var(--r-photo);background:var(--photo);display:flex;align-items:flex-end;padding:8px"><span style="font:400 12px ui-monospace,monospace;color:var(--photo-ink)">{{h.ph}}</span>
+          <sc-if value="{{h.starred}}" hint-placeholder-val="{{false}}"><svg width="32" height="32" viewBox="-8 -8 16 16" aria-label="Hallmark" style="position:absolute;top:6px;left:6px"><circle r="8" style="fill:var(--star)"></circle><path transform="scale(.7)" d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" style="fill:var(--star-ink)"></path></svg></sc-if>
+          <sc-if value="{{h.family}}" hint-placeholder-val="{{false}}"><span style="position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:999px;background:var(--card);color:var(--ink);font:600 14px var(--f-ui)"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 017 0v2M3 7h10v7H3z" fill="none" stroke="currentColor" stroke-width="1.7"></path></svg>Family</span></sc-if>
+        </span>
+        <span style="font:400 calc(19px*var(--scale))/1.2 var(--f-display)">{{h.title}}</span><span style="font:500 15px var(--f-ui);color:var(--ink-2)">{{h.date}}</span>
+      </a></sc-for>
+    </div>
+  </section>
+  <section style="padding:28px 20px 0;display:flex;flex-direction:column;gap:16px">
+    <h2 style="margin:0;font:400 calc(27px*var(--scale))/1.12 var(--f-display)">This week’s photos</h2>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px">
+      <sc-for list="{{photos}}" as="p" hint-placeholder-count="6"><figure style="margin:0;padding:var(--print-pad);background:var(--print-bg);box-shadow:var(--print-shadow);transform:rotate(calc(var(--tilt)*{{p.rot}}deg));display:flex;flex-direction:column;gap:6px"><div style="height:118px;border-radius:var(--r-photo);background:var(--photo)"></div><figcaption style="font-style:var(--caption-style);font-size:16px;line-height:1.3;color:var(--caption-ink)">{{p.cap}}</figcaption></figure></sc-for>
+    </div>
+  </section>
+  <footer style="margin-top:36px;padding:22px 20px;border-top:1px solid var(--line);font:500 16px/1.5 var(--f-ui);color:var(--ink-2);display:flex;flex-direction:column;gap:8px"><span style="display:flex;gap:10px;color:var(--ink)"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M4.5 7V5a3.5 3.5 0 017 0v2M3 7h10v7H3z" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg>Places are shown at neighborhood level. Homes and the apartment are never pinned.</span><span>New letter each P-day · last Monday, Nov 30</span></footer>
+  <nav aria-label="Main" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px 8px;background:var(--card);border-top:1px solid var(--line);font:600 15px var(--f-ui)">
+    <a href="{{t.href}}" aria-current="page" style="display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:10px;background:var(--tint);color:var(--on-tint);text-decoration:none">This week</a>
+    <a href="{{t.href}}" style="display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:10px;color:var(--ink-2);text-decoration:none">Map</a>
+    <a href="{{t.href}}" style="display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:10px;color:var(--ink-2);text-decoration:none">Timeline</a>
+    <a href="{{t.href}}" style="display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:10px;color:var(--ink-2);text-decoration:none">Highlights</a>
+  </nav>
+</div>
+</div></div>
+
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font:600 12px system-ui,sans-serif;color:rgba(0,0,0,.6)">Phone · Letter</span>
+<div class="dv-card" style="width:390px;flex:none">
+<div data-screen-label="Phone Letter" style="background:var(--page);color:var(--ink);font:400 18px/1.6 var(--f-body)">
+  <header style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px 8px 8px">
+    <a href="{{t.href}}" style="display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 12px;font:600 17px var(--f-ui);color:var(--ink);text-decoration:none"><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>This week</a>
+    <button type="button" style="min-height:48px;padding:0 16px;border-radius:var(--r-btn);border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 17px var(--f-ui)">Text size</button>
+  </header>
+  <article style="margin:0 12px;padding:26px 20px 28px;background:var(--read-bg);color:var(--read-ink);border:1px solid var(--read-line);border-radius:var(--r-card);display:flex;flex-direction:column;gap:18px;font-size:19px;line-height:1.65">
+    <span style="font:700 14px/1.2 var(--f-ui);letter-spacing:.07em;text-transform:uppercase;color:var(--read-accent)">Week 41 · Monday, November 30</span>
+    <h1 style="margin:0;font:400 calc(31px*var(--scale))/1.1 var(--f-display);text-wrap:balance">A baptism, a flooded street, and tamales</h1>
+    <span style="font:500 16px var(--f-ui);color:var(--read-ink-2)">Written in San Manuel · with Elder Ortiz</span>
+    <p style="margin:0">Hola familia! It rained so hard on Tuesday that we taught a lesson standing on chairs. The street turned into a river and Elder Ortiz lost a shoe to it. We found it two blocks down.</p>
+    <figure style="margin:0;padding:var(--print-pad);background:var(--print-bg);box-shadow:var(--print-shadow);transform:rotate(calc(var(--tilt)*1deg));display:flex;flex-direction:column;gap:6px"><div style="height:200px;border-radius:var(--r-photo);background:var(--photo);display:flex;align-items:flex-end;padding:8px"><span style="font:400 12px ui-monospace,monospace;color:var(--photo-ink)">photo · flooded street</span></div><figcaption style="font-style:var(--caption-style);font-size:16px;line-height:1.3;color:var(--read-ink-2)">Tuesday · the street outside the lesson</figcaption></figure>
+    <p style="margin:0">Then Saturday happened, and I don’t think I’ll ever forget it. Javier was baptized. His grandfather sat in the front row, and afterwards the two of them just stood there holding on to each other.</p>
+    <div style="padding:16px;border:1px solid var(--read-line);border-radius:var(--r-card);display:flex;gap:14px;align-items:flex-start">
+      <svg width="40" height="40" viewBox="-8 -8 16 16" aria-hidden="true" style="flex:none"><circle r="8" style="fill:var(--star)"></circle><path transform="scale(.7)" d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" style="fill:var(--star-ink)"></path></svg>
+      <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start"><span style="font:700 14px var(--f-ui);letter-spacing:.07em;text-transform:uppercase;color:var(--read-ink-2)">Hallmark · Baptism</span><span style="font:400 calc(22px*var(--scale))/1.15 var(--f-display)">Javier’s baptism</span><span style="font:500 16px var(--f-ui);color:var(--read-ink-2)">Saturday, November 28 · San Manuel</span><span style="margin-top:4px;display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:0 10px;border-radius:999px;background:var(--read-tint);color:var(--read-on-tint);font:600 14px var(--f-ui)"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 017 0v2M3 7h10v7H3z" fill="none" stroke="currentColor" stroke-width="1.7"></path></svg>Family only</span></div>
+    </div>
+    <p style="margin:0">On Thursday the ward brought us tamales — more than two people should eat. We ate them all anyway.</p>
+    <div style="display:flex;align-items:center;gap:14px">
+      <button type="button" aria-label="Play voice note" style="flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--read-accent);color:var(--read-bg);display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5v13l11-6.5z" fill="currentColor"></path></svg></button>
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px"><span style="font:600 16px var(--f-ui)">Voice note · 1 min 42 sec</span><span style="display:flex;align-items:center;gap:3px;height:28px"><sc-for list="{{wave}}" as="w" hint-placeholder-count="26"><span style="flex:1;height:{{w.h}}px;border-radius:2px;background:var(--read-ink-2)"></span></sc-for></span></div>
+    </div>
+    <div style="padding:18px 0;border-top:1px solid var(--read-line);border-bottom:1px solid var(--read-line);display:flex;flex-direction:column;gap:8px"><span style="font:700 14px var(--f-ui);letter-spacing:.07em;text-transform:uppercase;color:var(--read-ink-2)">A thought for the week</span><span style="font:400 calc(22px*var(--scale))/1.3 var(--f-display)">I keep learning that showing up, even soaked, is most of the work.</span></div>
+    <p style="margin:0">I love you all. Tell Grandma I got her card and read it twice.</p>
+    <span style="font:400 calc(23px*var(--scale))/1.2 var(--f-display)">Con amor, Elder Whitaker</span>
+  </article>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:16px 12px 20px;font-family:var(--f-ui)">
+    <a href="{{t.href}}" style="min-height:64px;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r-card);display:flex;flex-direction:column;justify-content:center;gap:2px;text-decoration:none;color:var(--ink)"><span style="font-size:14px;font-weight:600;color:var(--ink-2)">Earlier</span><span style="font-size:17px;font-weight:600">Week 40</span></a>
+    <span style="min-height:64px;padding:10px 14px;border:1px dashed var(--upcoming);border-radius:var(--r-card);display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:2px;color:var(--ink-2)"><span style="font-size:14px;font-weight:600">Next letter</span><span style="font-size:17px;font-weight:600">Monday, Dec 7</span></span>
+  </div>
+  <nav aria-label="Main" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px 8px;background:var(--card);border-top:1px solid var(--line);font:600 15px var(--f-ui)">
+    <a href="{{t.href}}" aria-current="page" style="display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:10px;background:var(--tint);color:var(--on-tint);text-decoration:none">This week</a>
+    <a href="{{t.href}}" style="display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:10px;color:var(--ink-2);text-decoration:none">Map</a>
+    <a href="{{t.href}}" style="display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:10px;color:var(--ink-2);text-decoration:none">Timeline</a>
+    <a href="{{t.href}}" style="display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:10px;color:var(--ink-2);text-decoration:none">Highlights</a>
+  </nav>
+</div>
+</div></div>
+
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font:600 12px system-ui,sans-serif;color:rgba(0,0,0,.6)">Phone · Map</span>
+<div class="dv-card" style="width:390px;flex:none">
+<div data-screen-label="Phone Map" style="background:var(--page);color:var(--ink);font:400 18px/1.5 var(--f-body)">
+  <header style="padding:16px 20px 12px;display:flex;flex-direction:column;gap:12px">
+    <h1 style="margin:0;font:400 calc(30px*var(--scale))/1.1 var(--f-display)">Where he has served</h1>
+    <div role="tablist" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border:1px solid var(--line);border-radius:var(--r-btn);background:var(--card);font:600 16px var(--f-ui)">
+      <button type="button" role="tab" aria-selected="true" style="min-height:44px;border:0;border-radius:var(--r-btn);background:var(--accent);color:var(--on-accent);font:inherit">Puebla</button>
+      <button type="button" role="tab" aria-selected="false" style="min-height:44px;border:0;border-radius:var(--r-btn);background:transparent;color:var(--ink);font:inherit">Whole journey</button>
+    </div>
+  </header>
+  <div style="position:relative;height:400px;font-family:var(--f-ui)">
+    <svg viewBox="0 0 390 400" width="100%" height="100%" role="img" aria-label="Schematic map of three areas of Puebla; San Manuel is the current area"><rect width="390" height="400" style="fill:var(--map-land)"></rect><path d="M0 200H390M196 0V400M40 400L330 0" fill="none" stroke-width="5" style="stroke:var(--map-road)"></path><path d="M232 40L345 58L366 150L290 180L226 128Z" stroke-width="1.5" style="fill:var(--map-area);stroke:var(--ink-2)"></path><path d="M24 112L120 96L146 176L118 250L36 256Z" stroke-width="1.5" style="fill:var(--map-area);stroke:var(--ink-2)"></path><path d="M150 236L268 214L318 306L252 372L142 348Z" stroke-width="3.5" style="fill:var(--map-now);stroke:var(--accent)"></path><path d="M296 112L86 178L226 292" fill="none" stroke-width="2.5" stroke-dasharray="2 8" stroke-linecap="round" style="stroke:var(--accent)"></path></svg>
+    <span style="position:absolute;left:246px;top:54px;padding:4px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:15px">1 · Amalucan</span>
+    <span style="position:absolute;left:34px;top:124px;padding:4px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:15px">2 · Cholula</span>
+    <span style="position:absolute;left:158px;top:316px;padding:5px 12px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:var(--w-strong);font-size:15px">3 · San Manuel · now</span>
+    <span style="position:absolute;left:300px;top:112px;width:34px;height:34px;border-radius:50%;background:var(--card);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px">38</span>
+    <span style="position:absolute;left:64px;top:188px;width:34px;height:34px;border-radius:50%;background:var(--card);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px">52</span>
+    <span style="position:absolute;left:256px;top:250px;width:34px;height:34px;border-radius:50%;background:var(--card);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px">47</span>
+    <svg width="30" height="30" viewBox="-8 -8 16 16" aria-label="Hallmark" style="position:absolute;left:262px;top:128px"><circle r="8" style="fill:var(--star)"></circle><path transform="scale(.7)" d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" style="fill:var(--star-ink)"></path></svg>
+    <svg width="30" height="30" viewBox="-8 -8 16 16" aria-label="Hallmark" style="position:absolute;left:100px;top:208px"><circle r="8" style="fill:var(--star)"></circle><path transform="scale(.7)" d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" style="fill:var(--star-ink)"></path></svg>
+    <svg width="30" height="30" viewBox="-8 -8 16 16" aria-label="Hallmark" style="position:absolute;left:204px;top:268px"><circle r="8" style="fill:var(--star)"></circle><path transform="scale(.7)" d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" style="fill:var(--star-ink)"></path></svg>
+    <span style="position:absolute;right:8px;bottom:8px;padding:3px 8px;border-radius:6px;background:var(--card);font-size:14px;color:var(--ink-2)">Approximate areas · © OpenStreetMap</span>
+  </div>
+  <section aria-label="Transfer" style="margin:16px 20px 0;padding:14px 12px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+      <button type="button" aria-label="Earlier transfer" style="flex:none;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--ink);display:flex;align-items:center;justify-content:center"><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center"><span style="font:400 calc(21px*var(--scale))/1.15 var(--f-display)">Transfer 6 · San Manuel</span><span style="font:500 15px var(--f-ui);color:var(--ink-2)">Oct 28 – Dec 8 · with Elder Ortiz</span></div>
+      <button type="button" aria-label="Later transfer" disabled="" style="flex:none;width:48px;height:48px;border-radius:50%;border:1.5px dashed var(--upcoming);background:transparent;color:var(--ink-2);display:flex;align-items:center;justify-content:center"><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+    </div>
+    <div style="display:flex;gap:4px;padding:0 4px"><sc-for list="{{beadsV}}" as="b" hint-placeholder-count="17"><span style="flex:1;aspect-ratio:1;border-radius:50%;box-sizing:border-box;border:2px solid {{b.bd}};background:{{b.bg}}"></span></sc-for></div>
+  </section>
+  <section style="padding:28px 20px 24px;display:flex;flex-direction:column;gap:4px">
+    <h2 style="margin:0 0 6px;font:400 calc(24px*var(--scale))/1.12 var(--f-display)">Areas</h2>
+    <sc-for list="{{legend}}" as="a" hint-placeholder-count="3"><div style="display:flex;align-items:center;gap:14px;min-height:60px;border-top:1px solid var(--line)"><span style="flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font:700 16px var(--f-ui)">{{a.n}}</span><span style="display:flex;flex-direction:column"><span style="font:600 18px/1.3 var(--f-ui)">{{a.name}}</span><span style="font:500 15px/1.3 var(--f-ui);color:var(--ink-2)">{{a.meta}}</span></span></div></sc-for>
+    <div style="display:flex;flex-wrap:wrap;gap:8px 20px;padding-top:14px;border-top:1px solid var(--line);font:500 15px var(--f-ui);color:var(--ink-2)"><span style="display:inline-flex;align-items:center;gap:8px"><svg width="20" height="20" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="8" style="fill:var(--star)"></circle><path transform="scale(.7)" d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" style="fill:var(--star-ink)"></path></svg>Hallmark moment</span><span style="display:inline-flex;align-items:center;gap:8px"><span style="width:20px;height:20px;box-sizing:border-box;border-radius:50%;border:2px solid var(--ink);background:var(--card)"></span>Photos taken nearby</span></div>
+  </section>
+  <nav aria-label="Main" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px 8px;background:var(--card);border-top:1px solid var(--line);font:600 15px var(--f-ui)">
+    <a href="{{t.href}}" style="display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:10px;color:var(--ink-2);text-decoration:none">This week</a>
+    <a href="{{t.href}}" aria-current="page" style="display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:10px;background:var(--tint);color:var(--on-tint);text-decoration:none">Map</a>
+    <a href="{{t.href}}" style="display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:10px;color:var(--ink-2);text-decoration:none">Timeline</a>
+    <a href="{{t.href}}" style="display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:10px;color:var(--ink-2);text-decoration:none">Highlights</a>
+  </nav>
+</div>
+</div></div>
+
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font:600 12px system-ui,sans-serif;color:rgba(0,0,0,.6)">Phone · Timeline</span>
+<div class="dv-card" style="width:390px;flex:none">
+<div data-screen-label="Phone Timeline" style="background:var(--page);color:var(--ink);font:400 18px/1.5 var(--f-body)">
+  <header style="padding:16px 20px 8px;display:flex;flex-direction:column;gap:12px">
+    <h1 style="margin:0;font:400 calc(30px*var(--scale))/1.1 var(--f-display)">Timeline</h1>
+    <div role="tablist" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border:1px solid var(--line);border-radius:var(--r-btn);background:var(--card);font:600 16px var(--f-ui)">
+      <button type="button" role="tab" aria-selected="true" style="min-height:44px;border:0;border-radius:var(--r-btn);background:var(--accent);color:var(--on-accent);font:inherit">Everything</button>
+      <button type="button" role="tab" aria-selected="false" style="min-height:44px;border:0;border-radius:var(--r-btn);background:transparent;color:var(--ink);font:inherit">Letters</button>
+      <button type="button" role="tab" aria-selected="false" style="min-height:44px;border:0;border-radius:var(--r-btn);background:transparent;color:var(--ink);font:inherit">Hallmarks</button>
+    </div>
+  </header>
+  <sc-for list="{{tl}}" as="g" hint-placeholder-count="2"><section style="padding:22px 20px 0;display:flex;flex-direction:column">
+    <h2 style="margin:0;font:400 calc(24px*var(--scale))/1.12 var(--f-display)">{{g.title}}</h2>
+    <span style="margin:2px 0 12px;font:500 16px var(--f-ui);color:var(--ink-2)">{{g.meta}}</span>
+    <sc-for list="{{g.items}}" as="it" hint-placeholder-count="3"><a href="{{t.href}}" style="display:flex;align-items:center;gap:14px;min-height:76px;padding:8px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)">
+      <sc-if value="{{it.hallmark}}" hint-placeholder-val="{{false}}"><span style="flex:none;width:56px;height:56px;display:flex;align-items:center;justify-content:center"><svg width="38" height="38" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="8" style="fill:var(--star)"></circle><path transform="scale(.7)" d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" style="fill:var(--star-ink)"></path></svg></span></sc-if>
+      <sc-if value="{{it.letter}}" hint-placeholder-val="{{true}}"><span style="flex:none;width:56px;height:56px;box-sizing:border-box;border:4px solid var(--print-bg);box-shadow:var(--print-shadow);border-radius:var(--r-photo);background:var(--photo)"></span></sc-if>
+      <span style="display:flex;flex-direction:column;gap:2px"><span style="font:600 18px/1.3 var(--f-body)">{{it.title}}</span><span style="font:500 15px/1.3 var(--f-ui);color:var(--ink-2)">{{it.meta}}</span></span>
+    </a></sc-for>
+  </section></sc-for>
+  <section style="padding:26px 20px 20px;display:flex;flex-direction:column">
+    <sc-for list="{{tlRest}}" as="r" hint-placeholder-count="6"><a href="{{t.href}}" style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)"><span style="display:flex;flex-direction:column"><span style="font:400 calc(19px*var(--scale))/1.2 var(--f-display)">{{r.title}}</span><span style="font:500 15px var(--f-ui);color:var(--ink-2)">{{r.meta}}</span></span><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true" style="flex:none;margin-right:6px"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></sc-for>
+  </section>
+  <nav aria-label="Main" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px 8px;background:var(--card);border-top:1px solid var(--line);font:600 15px var(--f-ui)">
+    <a href="{{t.href}}" style="display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:10px;color:var(--ink-2);text-decoration:none">This week</a>
+    <a href="{{t.href}}" style="display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:10px;color:var(--ink-2);text-decoration:none">Map</a>
+    <a href="{{t.href}}" aria-current="page" style="display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:10px;background:var(--tint);color:var(--on-tint);text-decoration:none">Timeline</a>
+    <a href="{{t.href}}" style="display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:10px;color:var(--ink-2);text-decoration:none">Highlights</a>
+  </nav>
+</div>
+</div></div>
+
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font:600 12px system-ui,sans-serif;color:rgba(0,0,0,.6)">Phone · Highlights replay</span>
+<div class="dv-card" style="width:390px;flex:none">
+<div data-screen-label="Phone Highlights" style="background:var(--page);color:var(--ink);font:400 18px/1.5 var(--f-body);display:flex;flex-direction:column">
+  <header style="padding:10px 12px 0;display:flex;flex-direction:column;gap:8px">
+    <button type="button" style="align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 12px;border:0;background:transparent;color:var(--ink);font:600 17px var(--f-ui)"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg>Close replay</button>
+    <div role="tablist" aria-label="What to play" style="margin:0 8px;display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:4px;padding:4px;border:1px solid var(--line);border-radius:var(--r-btn);background:var(--card);font:600 15px var(--f-ui)">
+      <button type="button" role="tab" aria-selected="true" style="min-height:44px;border:0;border-radius:var(--r-btn);background:var(--accent);color:var(--on-accent);font:inherit">Hallmarks only</button>
+      <button type="button" role="tab" aria-selected="false" style="min-height:44px;border:0;border-radius:var(--r-btn);background:transparent;color:var(--ink);font:inherit">Every letter</button>
+      <button type="button" role="tab" aria-selected="false" style="min-height:44px;border:0;border-radius:var(--r-btn);background:transparent;color:var(--ink);font:inherit">Everything</button>
+    </div>
+  </header>
+  <figure style="margin:22px 24px 0;padding:calc(var(--print-pad)*1.25);background:var(--print-bg);box-shadow:var(--print-shadow);transform:rotate(calc(var(--tilt)*-1deg));display:flex">
+    <div style="position:relative;flex:1;height:380px;border-radius:var(--r-photo);background:var(--photo);display:flex;align-items:flex-start;padding:10px"><span style="font:400 12px ui-monospace,monospace;color:var(--photo-ink)">photo · the Hernández family at the font</span>
+      <svg viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Inset map: Cholula" style="position:absolute;right:10px;bottom:10px;border-radius:8px;border:2px solid var(--card)"><rect width="96" height="96" style="fill:var(--map-land)"></rect><path d="M0 50H96M48 0V96" fill="none" stroke-width="3" style="stroke:var(--map-road)"></path><path d="M14 30L52 22L64 54L50 78L20 76Z" stroke-width="2.5" style="fill:var(--map-now);stroke:var(--accent)"></path><circle cx="40" cy="52" r="5" style="fill:var(--accent)"></circle></svg>
+    </div>
+  </figure>
+  <div style="padding:24px 20px 0;display:flex;flex-direction:column;gap:8px">
+    <span style="display:flex;align-items:center;gap:8px;font:700 14px/1.2 var(--f-ui);letter-spacing:.07em;text-transform:uppercase;color:var(--accent-text)"><svg width="22" height="22" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="8" style="fill:var(--star)"></circle><path transform="scale(.7)" d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" style="fill:var(--star-ink)"></path></svg>Hallmark 6 of 8 · Baptism</span>
+    <h1 style="margin:0;font:400 calc(30px*var(--scale))/1.08 var(--f-display);text-wrap:balance">The Hernández family’s baptism</h1>
+    <span style="font:500 16px var(--f-ui);color:var(--ink-2)">Saturday, August 22 · Cholula · Transfer 4</span>
+  </div>
+  <div style="display:flex;gap:8px;overflow-x:auto;padding:20px 20px 4px;font:600 15px var(--f-ui)">
+    <sc-for list="{{chapters}}" as="c" hint-placeholder-count="8"><button type="button" style="flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid {{c.bd}};background:{{c.bg}};color:{{c.c}};font:inherit;white-space:nowrap">{{c.l}}</button></sc-for>
+  </div>
+  <div style="padding:14px 20px 0;display:flex;flex-direction:column;gap:8px">
+    <div style="position:relative;padding-top:30px">
+      <sc-for list="{{stars}}" as="m" hint-placeholder-count="3"><svg width="24" height="24" viewBox="-8 -8 16 16" aria-hidden="true" style="position:absolute;top:0;left:{{m.left}}%;transform:translateX(-50%)"><circle r="8" style="fill:var(--star)"></circle><path transform="scale(.7)" d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" style="fill:var(--star-ink)"></path></svg></sc-for>
+      <div style="display:flex;gap:2px;height:10px"><sc-for list="{{blocksV}}" as="b" hint-placeholder-count="17"><span style="flex:{{b.w}};border-radius:3px;background:{{b.c}}"></span></sc-for></div>
+      <span style="position:absolute;left:25.4%;bottom:-5px;width:4px;height:20px;border-radius:2px;background:var(--ink);transform:translateX(-50%)"></span>
+    </div>
+    <div style="display:flex;justify-content:space-between;font:500 15px var(--f-ui);color:var(--ink-2)"><span>Feb 2026</span><span>Feb 2028</span></div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:center;gap:24px;padding:18px 20px 30px">
+    <button type="button" aria-label="Previous moment" style="width:56px;height:56px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4v12M16 4l-9 6 9 6z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path></svg></button>
+    <button type="button" aria-label="Pause" style="width:76px;height:76px;border-radius:50%;border:0;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h4v14H5zM11 3h4v14h-4z" fill="currentColor"></path></svg></button>
+    <button type="button" aria-label="Next moment" style="width:56px;height:56px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true"><path d="M16 4v12M4 4l9 6-9 6z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path></svg></button>
+  </div>
+</div>
+</div></div>
+</div>
+
+<div style="display:flex;gap:28px;align-items:flex-start;margin-top:28px">
+
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font:600 12px system-ui,sans-serif;color:rgba(0,0,0,.6)">Desktop · This week</span>
+<div class="dv-card" style="width:1440px;flex:none">
+<div data-screen-label="Desktop This week" style="background:var(--page);color:var(--ink);font:400 19px/1.6 var(--f-body)">
+  <header style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:24px;padding:18px 56px;border-bottom:1px solid var(--line)">
+    <a href="{{t.href}}" style="display:flex;flex-direction:column;gap:1px;text-decoration:none;color:var(--ink)"><span style="font:400 calc(25px*var(--scale))/1.1 var(--f-display)">Elder Whitaker</span><span style="font:500 15px/1.3 var(--f-ui);color:var(--ink-2)">Mexico Puebla Mission</span></a>
+    <nav aria-label="Main" style="display:flex;gap:6px;font:600 17px var(--f-ui)">
+      <a href="{{t.href}}" aria-current="page" style="display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--tint);color:var(--on-tint);text-decoration:none">This week</a>
+      <a href="{{t.href}}" style="display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;color:var(--ink-2);text-decoration:none">Map</a>
+      <a href="{{t.href}}" style="display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;color:var(--ink-2);text-decoration:none">Timeline</a>
+      <a href="{{t.href}}" style="display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;color:var(--ink-2);text-decoration:none">Highlights</a>
+    </nav>
+    <span style="justify-self:end;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 14px;border-radius:999px;background:var(--tint);color:var(--on-tint);font:600 15px var(--f-ui)"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 017 0v2M3 7h10v7H3z" fill="none" stroke="currentColor" stroke-width="1.7"></path></svg>Family only</span>
+  </header>
+  <section style="display:var(--s);position:relative;height:620px;background:var(--photo);flex-direction:column;justify-content:flex-end">
+    <span style="position:absolute;right:56px;top:24px;font:400 13px ui-monospace,monospace;color:var(--photo-ink)">photo · full-bleed lead picture from this week’s letter</span>
+    <div style="position:absolute;inset:0;background:var(--scrim-x)"></div>
+    <div style="position:relative;max-width:640px;padding:0 56px 56px;display:flex;flex-direction:column;gap:20px">
+      <span style="font:700 15px/1.2 var(--f-ui);letter-spacing:.07em;text-transform:uppercase;color:var(--accent-text)">Week 41 · Monday, November 30</span>
+      <h1 style="margin:0;font:400 88px/.96 var(--f-display);text-wrap:balance">A baptism, a flooded street, and tamales</h1>
+      <p style="margin:0;font-size:21px;max-width:540px">Hola familia! It rained so hard on Tuesday that we taught a lesson standing on chairs. Then Saturday happened, and I don’t think I’ll ever forget it …</p>
+      <div style="display:flex;gap:12px;padding-top:6px;font:var(--w-strong) 18px var(--f-ui)"><a href="{{t.href}}" style="display:inline-flex;align-items:center;min-height:56px;padding:0 30px;border-radius:var(--r-btn);background:var(--accent);color:var(--on-accent);text-decoration:none">Keep reading the letter</a><a href="{{t.href}}" style="display:inline-flex;align-items:center;min-height:56px;padding:0 30px;border-radius:var(--r-btn);border:1.5px solid var(--ink);color:var(--ink);text-decoration:none">Play the highlights</a></div>
+    </div>
+  </section>
+  <main style="max-width:1216px;margin:0 auto;padding:60px 56px 72px;display:flex;flex-direction:column;gap:76px">
+    <section style="display:var(--k);gap:72px;align-items:center">
+      <div style="flex:1.1;min-width:0;position:relative;padding:0 0 56px 0">
+        <figure style="margin:0;width:86%;box-sizing:border-box;padding:14px 14px 16px;background:var(--print-bg);box-shadow:var(--print-shadow);transform:rotate(calc(var(--tilt)*-1.5deg));display:flex;flex-direction:column;gap:12px">
+          <div style="height:400px;background:var(--photo);display:flex;align-items:flex-end;padding:12px"><span style="font:400 13px ui-monospace,monospace;color:var(--photo-ink)">photo · lead picture from this week’s letter</span></div>
+          <figcaption style="font-style:italic;font-size:19px;line-height:1.3">Saturday, at the chapel in San Manuel</figcaption>
+        </figure>
+        <figure style="margin:0;position:absolute;right:0;bottom:0;width:38%;box-sizing:border-box;padding:9px 9px 11px;background:var(--print-bg);box-shadow:var(--print-shadow);transform:rotate(calc(var(--tilt)*2.2deg));display:flex;flex-direction:column;gap:8px">
+          <div style="height:170px;background:var(--photo);display:flex;align-items:flex-end;padding:8px"><span style="font:400 12px ui-monospace,monospace;color:var(--photo-ink)">photo · flooded street</span></div>
+          <figcaption style="font-style:italic;font-size:16px;line-height:1.3">Tuesday’s lesson</figcaption>
+        </figure>
+      </div>
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:22px">
+        <span style="font:700 15px/1.2 var(--f-ui);letter-spacing:.07em;text-transform:uppercase;color:var(--accent-text)">Week 41 · Monday, November 30</span>
+        <h1 style="margin:0;font:400 58px/1.08 var(--f-display);text-wrap:balance">A baptism, a flooded street, and tamales</h1>
+        <div style="padding:26px 28px 28px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);display:flex;flex-direction:column;gap:12px">
+          <span style="font:400 25px/1.2 var(--f-display)">Hola familia!</span>
+          <p style="margin:0;font-size:20px">It rained so hard on Tuesday that we taught a lesson standing on chairs. Then Saturday happened, and I don’t think I’ll ever forget it …</p>
+          <a href="{{t.href}}" style="align-self:flex-start;margin-top:6px;display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border-radius:var(--r-btn);background:var(--accent);color:var(--on-accent);text-decoration:none;font:var(--w-strong) 18px var(--f-ui)">Keep reading the letter</a>
+        </div>
+      </div>
+    </section>
+    <section style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:72px;align-items:start">
+      <div aria-label="Right now" style="padding:26px 28px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);display:flex;flex-direction:column;gap:6px">
+        <span style="font:700 14px var(--f-ui);color:var(--ink-2);letter-spacing:.07em;text-transform:uppercase">Where he is now</span><span style="font:400 calc(34px*var(--scale))/1.15 var(--f-display)">San Manuel</span><span style="font:500 17px var(--f-ui);color:var(--ink-2)">an area of Puebla, Mexico</span>
+        <dl style="margin:10px 0 0;display:flex;flex-direction:column"><sc-for list="{{nowB}}" as="n" hint-placeholder-count="4"><div style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line)"><dt style="font:500 17px var(--f-ui);color:var(--ink-2)">{{n.k}}</dt><dd style="margin:0;font:600 18px var(--f-ui);text-align:right">{{n.v}}</dd></div></sc-for></dl>
+      </div>
+      <div aria-label="Mission progress" style="display:flex;flex-direction:column;gap:18px;padding-top:8px">
+        <h2 style="margin:0;font:400 calc(38px*var(--scale))/1.12 var(--f-display)">Ten months in, fourteen to go</h2>
+        <div style="display:var(--k);gap:10px;align-items:flex-end">
+          <sc-for list="{{beadsV}}" as="b" hint-placeholder-count="17"><span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px"><span style="height:28px;display:flex;align-items:center"><sc-if value="{{b.star}}" hint-placeholder-val="{{false}}"><svg width="28" height="28" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="8" style="fill:var(--star)"></circle><path transform="scale(.7)" d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" style="fill:var(--star-ink)"></path></svg></sc-if></span><span style="width:100%;aspect-ratio:1;border-radius:50%;box-sizing:border-box;border:2.5px solid {{b.bd}};background:{{b.bg}}"></span></span></sc-for>
+        </div>
+        <div style="display:var(--s);position:relative;height:120px">
+          <sc-for list="{{skyVL}}" as="s" hint-placeholder-count="7"><span style="position:absolute;left:{{s.left}}%;bottom:10px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center"><svg width="{{s.size}}" height="{{s.size}}" viewBox="-8 -8 16 16" aria-hidden="true"><path d="{{s.d}}" style="fill:{{s.fill}}"></path></svg><span style="width:1px;height:{{s.h}}px;background:var(--line)"></span></span></sc-for>
+          <div style="position:absolute;left:0;right:0;bottom:0;display:flex;gap:3px;height:10px"><sc-for list="{{blocksV}}" as="b" hint-placeholder-count="17"><span style="flex:{{b.w}};border-radius:3px;background:{{b.c}}"></span></sc-for></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;gap:16px;font:500 16px var(--f-ui);color:var(--ink-2)"><span>February 2026</span><span>Each step is one transfer · gold marks a baptism</span><span>Home, February 2028</span></div>
+        <p style="margin:6px 0 0;font-size:24px;line-height:1.45;max-width:620px">Three areas, four companions, three baptisms and forty-one letters home so far.</p>
+      </div>
+    </section>
+    <section style="display:flex;flex-direction:column;gap:24px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font:400 calc(38px*var(--scale))/1.12 var(--f-display)">Hallmark moments</h2><a href="{{t.href}}" style="display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font:var(--w-strong) 18px var(--f-ui);color:var(--accent-text)">Play the highlights</a></div>
+      <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px">
+        <sc-for list="{{hallmarks}}" as="h" hint-placeholder-count="6"><a href="{{t.href}}" style="padding:var(--print-pad);background:var(--print-bg);box-shadow:var(--print-shadow);display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink)">
+          <span style="position:relative;height:140px;border-radius:var(--r-photo);background:var(--photo);display:flex;align-items:flex-end;padding:8px"><span style="font:400 12px ui-monospace,monospace;color:var(--photo-ink)">{{h.ph}}</span>
+            <sc-if value="{{h.starred}}" hint-placeholder-val="{{false}}"><svg width="34" height="34" viewBox="-8 -8 16 16" aria-label="Hallmark" style="position:absolute;top:6px;left:6px"><circle r="8" style="fill:var(--star)"></circle><path transform="scale(.7)" d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" style="fill:var(--star-ink)"></path></svg></sc-if>
+            <sc-if value="{{h.family}}" hint-placeholder-val="{{false}}"><span style="position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:999px;background:var(--card);color:var(--ink);font:600 14px var(--f-ui)"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 017 0v2M3 7h10v7H3z" fill="none" stroke="currentColor" stroke-width="1.7"></path></svg>Family</span></sc-if>
+          </span>
+          <span style="font:400 calc(19px*var(--scale))/1.2 var(--f-display)">{{h.title}}</span><span style="font:500 15px var(--f-ui);color:var(--ink-2)">{{h.date}}</span>
+        </a></sc-for>
+      </div>
+    </section>
+    <section style="display:flex;flex-direction:column;gap:24px">
+      <h2 style="margin:0;font:400 calc(38px*var(--scale))/1.12 var(--f-display)">This week’s photos</h2>
+      <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px"><sc-for list="{{photos}}" as="p" hint-placeholder-count="6"><figure style="margin:0;padding:var(--print-pad);background:var(--print-bg);box-shadow:var(--print-shadow);transform:rotate(calc(var(--tilt)*{{p.rot}}deg));display:flex;flex-direction:column;gap:6px"><div style="height:150px;border-radius:var(--r-photo);background:var(--photo)"></div><figcaption style="font-style:var(--caption-style);font-size:17px;line-height:1.3;color:var(--caption-ink)">{{p.cap}}</figcaption></figure></sc-for></div>
+    </section>
+  </main>
+  <footer style="border-top:1px solid var(--line);font:500 16px/1.5 var(--f-ui);color:var(--ink-2)"><div style="max-width:1216px;margin:0 auto;padding:24px 56px;display:flex;justify-content:space-between;gap:24px"><span style="display:flex;gap:10px;align-items:center;color:var(--ink)"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 017 0v2M3 7h10v7H3z" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg>Places are shown at neighborhood level. Homes and the apartment are never pinned.</span><span>New letter each P-day · last Monday, Nov 30</span></div></footer>
+</div>
+</div></div>
+
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font:600 12px system-ui,sans-serif;color:rgba(0,0,0,.6)">Desktop · Letter</span>
+<div class="dv-card" style="width:1440px;flex:none">
+<div data-screen-label="Desktop Letter" style="background:var(--page);color:var(--ink);font:400 19px/1.6 var(--f-body)">
+  <header style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:24px;padding:18px 56px;border-bottom:1px solid var(--line)">
+    <a href="{{t.href}}" style="display:flex;flex-direction:column;gap:1px;text-decoration:none;color:var(--ink)"><span style="font:400 calc(25px*var(--scale))/1.1 var(--f-display)">Elder Whitaker</span><span style="font:500 15px/1.3 var(--f-ui);color:var(--ink-2)">Mexico Puebla Mission</span></a>
+    <nav aria-label="Main" style="display:flex;gap:6px;font:600 17px var(--f-ui)">
+      <a href="{{t.href}}" aria-current="page" style="display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--tint);color:var(--on-tint);text-decoration:none">This week</a>
+      <a href="{{t.href}}" style="display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;color:var(--ink-2);text-decoration:none">Map</a>
+      <a href="{{t.href}}" style="display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;color:var(--ink-2);text-decoration:none">Timeline</a>
+      <a href="{{t.href}}" style="display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;color:var(--ink-2);text-decoration:none">Highlights</a>
+    </nav>
+    <span style="justify-self:end;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 14px;border-radius:999px;background:var(--tint);color:var(--on-tint);font:600 15px var(--f-ui)"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 017 0v2M3 7h10v7H3z" fill="none" stroke="currentColor" stroke-width="1.7"></path></svg>Family only</span>
+  </header>
+  <main style="max-width:1216px;margin:0 auto;padding:28px 56px 72px;display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <a href="{{t.href}}" style="display:inline-flex;align-items:center;gap:8px;min-height:48px;font:600 17px var(--f-ui);color:var(--ink);text-decoration:none"><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Back to this week</a>
+      <button type="button" style="min-height:48px;padding:0 18px;border-radius:var(--r-btn);border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 17px var(--f-ui)">Text size</button>
+    </div>
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;align-items:start">
+      <article style="padding:56px 72px 60px;background:var(--read-bg);color:var(--read-ink);border:1px solid var(--read-line);border-radius:var(--r-card);display:flex;flex-direction:column;gap:22px;font-size:21px;line-height:1.7">
+        <span style="font:700 15px/1.2 var(--f-ui);letter-spacing:.07em;text-transform:uppercase;color:var(--read-accent)">Week 41 · Monday, November 30</span>
+        <h1 style="margin:0;font:400 calc(50px*var(--scale))/1.06 var(--f-display);text-wrap:balance">A baptism, a flooded street, and tamales</h1>
+        <span style="font:500 17px var(--f-ui);color:var(--read-ink-2)">Written in San Manuel · with Elder Ortiz</span>
+        <p style="margin:0">Hola familia! It rained so hard on Tuesday that we taught a lesson standing on chairs. The street turned into a river and Elder Ortiz lost a shoe to it. We found it two blocks down.</p>
+        <figure style="margin:6px 0;align-self:center;width:78%;box-sizing:border-box;padding:calc(var(--print-pad)*1.5);background:var(--print-bg);box-shadow:var(--print-shadow);transform:rotate(calc(var(--tilt)*1deg));display:flex;flex-direction:column;gap:8px"><div style="height:320px;border-radius:var(--r-photo);background:var(--photo);display:flex;align-items:flex-end;padding:10px"><span style="font:400 12px ui-monospace,monospace;color:var(--photo-ink)">photo · flooded street</span></div><figcaption style="font-style:var(--caption-style);font-size:17px;line-height:1.3;color:var(--read-ink-2)">Tuesday · the street outside the lesson</figcaption></figure>
+        <p style="margin:0">Then Saturday happened, and I don’t think I’ll ever forget it. Javier was baptized. His grandfather sat in the front row, and afterwards the two of them just stood there holding on to each other.</p>
+        <div style="padding:20px 22px;border:1px solid var(--read-line);border-radius:var(--r-card);display:flex;gap:18px;align-items:center">
+          <svg width="52" height="52" viewBox="-8 -8 16 16" aria-hidden="true" style="flex:none"><circle r="8" style="fill:var(--star)"></circle><path transform="scale(.7)" d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" style="fill:var(--star-ink)"></path></svg>
+          <div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font:700 14px var(--f-ui);letter-spacing:.07em;text-transform:uppercase;color:var(--read-ink-2)">Hallmark · Baptism</span><span style="font:400 calc(26px*var(--scale))/1.15 var(--f-display)">Javier’s baptism</span><span style="font:500 16px var(--f-ui);color:var(--read-ink-2)">Saturday, November 28 · San Manuel</span></div>
+          <span style="flex:none;display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 12px;border-radius:999px;background:var(--read-tint);color:var(--read-on-tint);font:600 14px var(--f-ui)"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 017 0v2M3 7h10v7H3z" fill="none" stroke="currentColor" stroke-width="1.7"></path></svg>Family only</span>
+        </div>
+        <p style="margin:0">On Thursday the ward brought us tamales — more than two people should eat. We ate them all anyway.</p>
+        <div style="display:flex;align-items:center;gap:16px;max-width:460px">
+          <button type="button" aria-label="Play voice note" style="flex:none;width:56px;height:56px;border-radius:50%;border:0;background:var(--read-accent);color:var(--read-bg);display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5v13l11-6.5z" fill="currentColor"></path></svg></button>
+          <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px"><span style="font:600 17px var(--f-ui)">Voice note · 1 min 42 sec</span><span style="display:flex;align-items:center;gap:4px;height:28px"><sc-for list="{{wave}}" as="w" hint-placeholder-count="26"><span style="flex:1;height:{{w.h}}px;border-radius:2px;background:var(--read-ink-2)"></span></sc-for></span></div>
+        </div>
+        <div style="padding:22px 0;border-top:1px solid var(--read-line);border-bottom:1px solid var(--read-line);display:flex;flex-direction:column;gap:8px"><span style="font:700 14px var(--f-ui);letter-spacing:.07em;text-transform:uppercase;color:var(--read-ink-2)">A thought for the week</span><span style="font:400 calc(28px*var(--scale))/1.3 var(--f-display)">I keep learning that showing up, even soaked, is most of the work.</span></div>
+        <p style="margin:0">I love you all. Tell Grandma I got her card and read it twice.</p>
+        <span style="font:400 calc(27px*var(--scale))/1.2 var(--f-display)">Con amor, Elder Whitaker</span>
+      </article>
+      <aside style="display:flex;flex-direction:column;gap:28px">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <h2 style="margin:0;font:400 calc(24px*var(--scale))/1.12 var(--f-display)">Photos with this letter</h2>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px"><sc-for list="{{photos}}" as="p" hint-placeholder-count="6"><figure style="margin:0;padding:var(--print-pad);background:var(--print-bg);box-shadow:var(--print-shadow);transform:rotate(calc(var(--tilt)*{{p.rot}}deg));display:flex;flex-direction:column;gap:6px"><div style="height:104px;border-radius:var(--r-photo);background:var(--photo)"></div><figcaption style="font-style:var(--caption-style);font-size:15px;line-height:1.3;color:var(--caption-ink)">{{p.cap}}</figcaption></figure></sc-for></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;font-family:var(--f-ui)">
+          <a href="{{t.href}}" style="min-height:64px;padding:10px 16px;border:1px solid var(--line);border-radius:var(--r-card);display:flex;flex-direction:column;justify-content:center;gap:2px;text-decoration:none;color:var(--ink)"><span style="font-size:14px;font-weight:600;color:var(--ink-2)">Earlier · Week 40</span><span style="font-size:17px;font-weight:600">Thanksgiving, Puebla style</span></a>
+          <span style="min-height:64px;padding:10px 16px;border:1px dashed var(--upcoming);border-radius:var(--r-card);display:flex;flex-direction:column;justify-content:center;gap:2px;color:var(--ink-2)"><span style="font-size:14px;font-weight:600">Next letter</span><span style="font-size:17px;font-weight:600">Expected Monday, Dec 7</span></span>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+</div></div>
+
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font:600 12px system-ui,sans-serif;color:rgba(0,0,0,.6)">Studio · First-run setup, step 5</span>
+<div class="dv-card" style="width:1440px;flex:none">
+<div data-screen-label="Studio Setup" style="background:var(--page);color:var(--ink);font:400 17px/1.5 var(--f-ui);display:grid;grid-template-columns:320px minmax(0,1fr) 440px;min-height:900px">
+  <aside style="padding:28px 20px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:28px">
+    <span style="display:flex;align-items:center;gap:10px;padding:0 12px"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><circle cx="13" cy="50" r="5" style="fill:var(--accent)"></circle><circle cx="27" cy="41" r="6" style="fill:var(--accent)"></circle><circle cx="43" cy="30" r="7" style="fill:var(--accent)"></circle><g transform="translate(51 14) scale(1.5)"><path d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" style="fill:var(--star);stroke:var(--star-ink);stroke-width:.8"></path></g></svg><span style="display:flex;flex-direction:column"><span style="font:400 calc(22px*var(--scale))/1.1 var(--f-display)">Footsteps</span><span style="font-size:14px;font-weight:600;color:var(--ink-2)">Studio · set up a journey</span></span></span>
+    <ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px">
+      <sc-for list="{{steps}}" as="s" hint-placeholder-count="6"><li style="display:flex;align-items:center;gap:14px;min-height:64px;padding:6px 12px;border-radius:10px;background:{{s.bg}}"><span style="flex:none;width:32px;height:32px;box-sizing:border-box;border-radius:50%;border:2px solid {{s.nbd}};background:{{s.nb}};color:{{s.nc}};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px">{{s.n}}</span><span style="display:flex;flex-direction:column;min-width:0"><span style="font-weight:600;font-size:17px">{{s.title}}</span><span style="font-size:14px;line-height:1.3;color:var(--ink-2)">{{s.sub}}</span></span></li></sc-for>
+    </ol>
+  </aside>
+  <main style="padding:44px 56px;display:flex;flex-direction:column;gap:30px">
+    <div style="display:flex;flex-direction:column;gap:6px"><span style="font-weight:700;font-size:14px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent-text)">Step 5 of 6</span><h1 style="margin:0;font:400 calc(40px*var(--scale))/1.1 var(--f-display)">Name and look</h1><span style="color:var(--ink-2)">This is what family sees when they open the site. You can change it any time in Settings.</span></div>
+    <label style="display:flex;flex-direction:column;gap:8px;font-weight:600">Site title<input type="text" defaultValue="Elder Whitaker · Mexico Puebla Mission" style="height:52px;box-sizing:border-box;border-radius:var(--r-card);border:1.5px solid var(--upcoming);background:var(--card);color:var(--ink);padding:0 16px;font:400 18px var(--f-ui)"></label>
+    <div style="display:flex;flex-direction:column;gap:10px"><span style="font-weight:600">Theme</span>
+      <div role="radiogroup" aria-label="Theme" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
+        <button type="button" role="radio" aria-checked="{{t.isK}}" style="padding:16px 18px;border-radius:var(--r-card);border:2.5px solid {{t.kBd}};background:var(--card);color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;font:inherit">
+          <span style="display:flex;gap:6px"><span style="width:28px;height:28px;box-sizing:border-box;border-radius:50%;background:#FAF4EA;border:1px solid #CDBDA8"></span><span style="width:28px;height:28px;border-radius:50%;background:#2A211C"></span><span style="width:28px;height:28px;border-radius:50%;background:#A4472F"></span><span style="width:28px;height:28px;border-radius:50%;background:#E3B341"></span></span>
+          <span style="font:400 24px/1.1 'Young Serif',serif">Keepsake</span><span style="font-size:16px;color:var(--ink-2)">A warm family album on cream. The default.</span>
+        </button>
+        <button type="button" role="radio" aria-checked="{{t.isS}}" style="padding:16px 18px;border-radius:var(--r-card);border:2.5px solid {{t.sBd}};background:var(--card);color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;font:inherit">
+          <span style="display:flex;gap:6px"><span style="width:28px;height:28px;box-sizing:border-box;border-radius:50%;background:#0F1626;border:1px solid #3A4868"></span><span style="width:28px;height:28px;border-radius:50%;background:#F4EFE4"></span><span style="width:28px;height:28px;border-radius:50%;background:#F4A27A"></span><span style="width:28px;height:28px;border-radius:50%;background:#F5C451"></span></span>
+          <span style="font:400 30px/1 'Instrument Serif',serif">Starlight</span><span style="font-size:16px;color:var(--ink-2)">Dark and cinematic. Letters still open on light paper.</span>
+        </button>
+      </div>
+      <label style="display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer"><input type="checkbox" defaultChecked="{{true}}" style="width:22px;height:22px;margin:0;accent-color:var(--accent)">Let followers switch between the two themes on the site</label>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px"><span style="font-weight:600">Accent colour</span>
+      <div role="radiogroup" aria-label="Accent colour" style="display:flex;flex-wrap:wrap;gap:10px">
+        <sc-for list="{{t.accents}}" as="w" hint-placeholder-count="4"><button type="button" role="radio" aria-checked="{{w.on}}" style="display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 9px;border-radius:999px;border:2px solid {{w.bd}};background:var(--card);color:var(--ink);font:600 16px var(--f-ui)"><span style="width:28px;height:28px;border-radius:50%;background:{{w.c}}"></span>{{w.n}}</button></sc-for>
+      </div>
+      <span style="font-size:15px;color:var(--ink-2)">Every choice keeps text readable; the gold hallmark star never changes.</span>
+    </div>
+    <div style="margin-top:auto;display:flex;justify-content:space-between;gap:12px;padding-top:20px;border-top:1px solid var(--line);font:var(--w-strong) 18px var(--f-ui)">
+      <button type="button" style="min-height:54px;padding:0 26px;border-radius:var(--r-btn);border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:inherit">Back</button>
+      <button type="button" style="min-height:54px;padding:0 30px;border-radius:var(--r-btn);border:0;background:var(--accent);color:var(--on-accent);font:inherit">Continue to privacy</button>
+    </div>
+  </main>
+  <aside style="padding:44px 40px;background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:18px">
+    <span style="align-self:flex-start;font-weight:700;font-size:14px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2)">Live preview · Family edition</span>
+    <div style="width:300px;border-radius:30px;border:8px solid var(--ink);overflow:hidden;background:var(--page);font:400 15px/1.5 var(--f-body);display:flex;flex-direction:column;gap:12px;padding:18px 16px 22px;box-sizing:border-box">
+      <span style="display:flex;flex-direction:column"><span style="font:400 calc(18px*var(--scale))/1.1 var(--f-display)">Elder Whitaker</span><span style="font:500 12px var(--f-ui);color:var(--ink-2)">Mexico Puebla Mission</span></span>
+      <span style="font:700 11px/1.2 var(--f-ui);letter-spacing:.07em;text-transform:uppercase;color:var(--accent-text)">Week 41 · Monday, November 30</span>
+      <span style="font:400 calc(24px*var(--scale))/1.1 var(--f-display)">A baptism, a flooded street, and tamales</span>
+      <span style="padding:var(--print-pad);background:var(--print-bg);box-shadow:var(--print-shadow);transform:rotate(calc(var(--tilt)*-1.4deg));display:flex"><span style="flex:1;height:170px;border-radius:var(--r-photo);background:var(--photo)"></span></span>
+      <span>Hola familia! It rained so hard on Tuesday that we taught a lesson standing on chairs …</span>
+      <span style="display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:var(--r-btn);background:var(--accent);color:var(--on-accent);font:var(--w-strong) 15px var(--f-ui)">Keep reading the letter</span>
+      <span style="display:flex;gap:3px"><sc-for list="{{beadsV}}" as="b" hint-placeholder-count="17"><span style="flex:1;aspect-ratio:1;border-radius:50%;box-sizing:border-box;border:1.5px solid {{b.bd}};background:{{b.bg}}"></span></sc-for></span>
+    </div>
+    <span style="font-size:15px;color:var(--ink-2);text-align:center">Preview is scaled down. Phone text is never smaller than 17px on the real site.</span>
+  </aside>
+</div>
+</div></div>
+</div>
+</div>
+</sc-for>
+
+<div class="dv-opt" id="2c">
+<div class="dv-olabel"><a class="dv-oid" href="#2c">2c</a>Brand kit — app icon, wordmark, two badges</div>
+<div class="dv-card" style="width:1180px;padding:36px 40px;box-sizing:border-box;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px;font:400 14px/1.5 system-ui,sans-serif;color:#1a1a1a">
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <strong>App icon</strong>
+    <div style="display:flex;align-items:flex-end;gap:20px">
+      <span style="width:144px;height:144px;border-radius:32px;background:#2A211C;display:flex;align-items:center;justify-content:center"><svg width="112" height="112" viewBox="0 0 64 64" aria-label="Footsteps icon, Keepsake"><circle cx="13" cy="50" r="5" fill="#FAF4EA"></circle><circle cx="27" cy="41" r="6" fill="#FAF4EA"></circle><circle cx="43" cy="30" r="7" fill="#FAF4EA"></circle><g transform="translate(51 14) scale(1.5)"><path d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" fill="#E3B341"></path></g></svg></span>
+      <span style="width:56px;height:56px;border-radius:13px;background:#2A211C;display:flex;align-items:center;justify-content:center"><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><circle cx="13" cy="50" r="5" fill="#FAF4EA"></circle><circle cx="27" cy="41" r="6" fill="#FAF4EA"></circle><circle cx="43" cy="30" r="7" fill="#FAF4EA"></circle><g transform="translate(51 14) scale(1.5)"><path d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" fill="#E3B341"></path></g></svg></span>
+      <span style="width:144px;height:144px;border-radius:32px;background:#0F1626;display:flex;align-items:center;justify-content:center"><svg width="112" height="112" viewBox="0 0 64 64" aria-label="Footsteps icon, Starlight"><circle cx="13" cy="50" r="5" fill="#F4EFE4"></circle><circle cx="27" cy="41" r="6" fill="#F4EFE4"></circle><circle cx="43" cy="30" r="7" fill="#F4EFE4"></circle><g transform="translate(51 14) scale(1.5)"><path d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" fill="#F5C451"></path></g></svg></span>
+      <span style="width:56px;height:56px;border-radius:13px;background:#0F1626;display:flex;align-items:center;justify-content:center"><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><circle cx="13" cy="50" r="5" fill="#F4EFE4"></circle><circle cx="27" cy="41" r="6" fill="#F4EFE4"></circle><circle cx="43" cy="30" r="7" fill="#F4EFE4"></circle><g transform="translate(51 14) scale(1.5)"><path d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" fill="#F5C451"></path></g></svg></span>
+    </div>
+    <span style="color:rgba(0,0,0,.6)">Three steps toward a star. Walnut is the default; night ships as the alternate icon. Ground and star colours come from the white-label config.</span>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <strong>Wordmark</strong>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+      <span style="height:144px;border-radius:8px;background:#FAF4EA;border:1px solid #E6DACA;display:flex;align-items:center;justify-content:center;gap:12px;color:#2A211C"><svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true"><circle cx="13" cy="50" r="5" fill="#A4472F"></circle><circle cx="27" cy="41" r="6" fill="#A4472F"></circle><circle cx="43" cy="30" r="7" fill="#A4472F"></circle><g transform="translate(51 14) scale(1.5)"><path d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" fill="#E3B341" stroke="#2A211C" stroke-width=".8"></path></g></svg><span style="font:400 40px/1 'Young Serif',serif">Footsteps</span></span>
+      <span style="height:144px;border-radius:8px;background:#0F1626;display:flex;align-items:center;justify-content:center;gap:12px;color:#F4EFE4"><svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true"><circle cx="13" cy="50" r="5" fill="#F4A27A"></circle><circle cx="27" cy="41" r="6" fill="#F4A27A"></circle><circle cx="43" cy="30" r="7" fill="#F4A27A"></circle><g transform="translate(51 14) scale(1.5)"><path d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" fill="#F5C451"></path></g></svg><span style="font:400 40px/1 'Young Serif',serif">Footsteps</span></span>
+    </div>
+    <span style="color:rgba(0,0,0,.6)">One wordmark for both themes, set in Young Serif. The steps take the accent colour; the name is plain text, so a white-label build swaps it from config.</span>
+  </div>
+  <div style="grid-column:span 2;display:flex;flex-direction:column;gap:14px">
+    <strong>Badges — Family only, and Hallmark</strong>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+      <div data-theme="keepsake" style="padding:28px;border-radius:8px;background:var(--page);border:1px solid var(--line);color:var(--ink);display:flex;align-items:center;gap:28px;flex-wrap:wrap">
+        <span style="display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 14px;border-radius:999px;background:var(--tint);color:var(--on-tint);font:600 15px var(--f-ui)"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 017 0v2M3 7h10v7H3z" fill="none" stroke="currentColor" stroke-width="1.7"></path></svg>Family only</span>
+        <span style="display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:999px;background:var(--card);border:1px solid var(--line);font:600 14px var(--f-ui)"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 017 0v2M3 7h10v7H3z" fill="none" stroke="currentColor" stroke-width="1.7"></path></svg>Family</span>
+        <svg width="56" height="56" viewBox="-8 -8 16 16" aria-label="Hallmark"><circle r="8" style="fill:var(--star)"></circle><path transform="scale(.7)" d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" style="fill:var(--star-ink)"></path></svg>
+        <svg width="32" height="32" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="8" style="fill:var(--star)"></circle><path transform="scale(.7)" d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" style="fill:var(--star-ink)"></path></svg>
+        <svg width="18" height="18" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="8" style="fill:var(--star)"></circle><path transform="scale(.7)" d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" style="fill:var(--star-ink)"></path></svg>
+      </div>
+      <div data-theme="starlight" style="padding:28px;border-radius:8px;background:var(--page);color:var(--ink);display:flex;align-items:center;gap:28px;flex-wrap:wrap">
+        <span style="display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 14px;border-radius:999px;background:var(--tint);color:var(--on-tint);font:600 15px var(--f-ui)"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 017 0v2M3 7h10v7H3z" fill="none" stroke="currentColor" stroke-width="1.7"></path></svg>Family only</span>
+        <span style="display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:999px;background:var(--card);border:1px solid var(--line);font:600 14px var(--f-ui)"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 017 0v2M3 7h10v7H3z" fill="none" stroke="currentColor" stroke-width="1.7"></path></svg>Family</span>
+        <svg width="56" height="56" viewBox="-8 -8 16 16" aria-label="Hallmark"><circle r="8" style="fill:var(--star)"></circle><path transform="scale(.7)" d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" style="fill:var(--star-ink)"></path></svg>
+        <svg width="32" height="32" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="8" style="fill:var(--star)"></circle><path transform="scale(.7)" d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" style="fill:var(--star-ink)"></path></svg>
+        <svg width="18" height="18" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="8" style="fill:var(--star)"></circle><path transform="scale(.7)" d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" style="fill:var(--star-ink)"></path></svg>
+      </div>
+    </div>
+    <span style="color:rgba(0,0,0,.6)">Family only: a lock plus words, never colour alone. The full pill sits in headers; the short pill sits on photos. Hallmark: a gold seal with a dark star — the same shape in both themes, so it reads on any photo from 18px up.</span>
+  </div>
+</div>
+</div>
+
+<div class="dv-opt" id="2d">
+<div class="dv-olabel"><a class="dv-oid" href="#2d">2d</a>Token summary for the repo</div>
+<div class="dv-card" style="width:1180px;padding:32px 40px;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;font:400 14px/1.5 system-ui,sans-serif;color:#1a1a1a">
+  <div style="display:flex;flex-direction:column">
+    <div style="display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:12px;padding:0 0 8px;font-weight:600"><span>Token</span><span>Keepsake</span><span>Starlight</span></div>
+    <sc-for list="{{tokenRows}}" as="r" hint-placeholder-count="12"><div style="display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:12px;padding:6px 0;border-top:1px solid rgba(0,0,0,.08);align-items:center;font:400 12.5px/1.4 ui-monospace,Menlo,monospace"><span>{{r.name}}</span><span style="display:flex;align-items:center;gap:8px"><span style="display:{{r.sw}};flex:none;width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.2);background:{{r.kc}}"></span>{{r.k}}</span><span style="display:flex;align-items:center;gap:8px"><span style="display:{{r.sw}};flex:none;width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.2);background:{{r.sc}}"></span>{{r.s}}</span></div></sc-for>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <strong>tokens.css</strong>
+    <pre style="margin:0;padding:18px 20px;border-radius:8px;background:#1a1a1a;color:#f2f0ea;font:400 12px/1.55 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow:auto">{{tokenCss}}</pre>
+    <span style="color:rgba(0,0,0,.6)">Fonts (all OFL): Young Serif, Literata, Figtree for Keepsake; Instrument Serif, Instrument Sans for Starlight. --scale multiplies display sizes because Instrument Serif runs small. The accent is the only colour a white-label config needs to override; --tint and --on-tint derive from it.</span>
+  </div>
+</div>
+</div>
+
+</div>
+<p class="dv-next">Try next: “make the Starlight letter dark” (also in Tweaks) · “show the Map on desktop” · “add the Whole journey map view” · “design the Studio inbox in <a class="dv-oid" href="#2a">2a</a>”</p>
+</section>
+<section class="dv-turn" id="t1">
+<div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">Round 1 — v1 critique and three directions for “This week” (390 + 1440). Sample content throughout.</span></div>
+
+<div style="width:1180px;margin:0 0 36px;padding:24px 28px;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 40px;font:400 14px/1.55 system-ui,sans-serif;color:#1a1a1a">
+  <h2 style="grid-column:span 2;margin:0;font:600 17px/1.3 system-ui,sans-serif">v1 “expedition log” for this audience</h2>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <strong style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#1F5C3A">Keep</strong>
+    <span>The mission bar split into transfers with stars on baptisms — one glance answers “how far along is he?”</span>
+    <span>One accent colour doing all the wayfinding (route, current area, current transfer). That is already white-label-ready.</span>
+    <span>Gold star on a dark disc — legible at any size and on any photo.</span>
+    <span>The plain-language privacy footer, and the “right now” card with local time and next P-day.</span>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <strong style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#9A2A12">Drop or fix</strong>
+    <span>11–12px mono labels in grey carry most of the facts (dates, areas, captions). Too small and too mechanical for grandparents; nothing under 14px, mono only for dates.</span>
+    <span>Desktop-first. The hero is words and a map; on a phone the first thing family wants is a face. Lead with the photo.</span>
+    <span>Seven stats (“1,284 photos”) and nine hallmark tiles on home is inventory, not news. Four numbers, six moments.</span>
+    <span>Orange #E4572E fails 4.5:1 as text on paper; upcoming items at 55% opacity fail too. “Family edition” has no lock and reads as a version tag, not a privacy cue.</span>
+    <span>Tone: “expedition” frames a mission as a trek. Reads cooler than a weekly letter home should.</span>
+  </div>
+</div>
+
+<div class="dv-opts">
+
+<!-- ============ 1a ============ -->
+<div class="dv-opt" id="1a">
+<div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Field Notes — v1, refined</div>
+<div style="display:flex;gap:28px;align-items:flex-start">
+<div style="width:300px;flex:none;display:flex;flex-direction:column;gap:16px;font:400 14px/1.5 system-ui,sans-serif;color:#1a1a1a">
+  <span style="font:700 34px/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em">Field Notes</span>
+  <span>Mood: a well-kept travel notebook — map paper and ink, calmer and larger than v1, with the route colour as the only voice raised.</span>
+  <div style="display:flex;flex-direction:column;gap:6px;font-size:13px">
+    <span style="display:flex;align-items:center;gap:10px"><span style="width:22px;height:22px;border-radius:50%;background:#F3EFE6;border:1px solid #D9D2C3"></span>Paper #F3EFE6 — page</span>
+    <span style="display:flex;align-items:center;gap:10px"><span style="width:22px;height:22px;border-radius:50%;background:#1A1E1C"></span>Ink #1A1E1C — text, buttons</span>
+    <span style="display:flex;align-items:center;gap:10px"><span style="width:22px;height:22px;border-radius:50%;background:#4E5651"></span>Graphite #4E5651 — secondary text</span>
+    <span style="display:flex;align-items:center;gap:10px"><span style="width:22px;height:22px;border-radius:50%;background:#C2410C"></span>Route #C2410C — the swappable accent</span>
+    <span style="display:flex;align-items:center;gap:10px"><span style="width:22px;height:22px;border-radius:50%;background:#F2B705"></span>Star #F2B705 — hallmarks, on ink only</span>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:4px;font-size:13px">
+    <span style="font:700 20px/1.2 'Bricolage Grotesque',sans-serif">Bricolage Grotesque</span>
+    <span style="font:400 17px/1.3 'Atkinson Hyperlegible Next',sans-serif">Atkinson Hyperlegible Next</span>
+    <span style="font:400 14px/1.3 'Atkinson Hyperlegible Mono',monospace">Atkinson Hyperlegible Mono · dates</span>
+    <span style="color:rgba(0,0,0,.6)">All OFL. Atkinson was drawn for low-vision readers; it replaces Inter and JetBrains Mono.</span>
+  </div>
+  <span style="color:rgba(0,0,0,.6)">Phone tab bar is fixed to the bottom of the screen; shown here at the end of the scroll.</span>
+</div>
+
+<div class="dv-card" style="width:390px;flex:none">
+<div data-screen-label="1a phone This week" style="background:#F3EFE6;color:#1A1E1C;font:400 18px/1.55 'Atkinson Hyperlegible Next',system-ui,sans-serif">
+  <header style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;border-bottom:1px solid #D9D2C3">
+    <a href="#1a" style="display:flex;align-items:center;gap:10px;min-height:48px;text-decoration:none;color:#1A1E1C">
+      <svg width="32" height="32" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="none" stroke="#1A1E1C" stroke-width="2"></circle><path d="M6 18c4-2 5-8 9-8s4 6 7 3" fill="none" stroke="#C2410C" stroke-width="2.5" stroke-linecap="round"></path><circle cx="22" cy="13" r="2.5" fill="#C2410C"></circle></svg>
+      <span style="display:flex;flex-direction:column;gap:2px"><span style="font:700 19px/1.1 'Bricolage Grotesque',sans-serif">Elder Whitaker</span><span style="font-size:14px;line-height:1.2;color:#4E5651">Mexico Puebla Mission</span></span>
+    </a>
+    <span style="display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:999px;border:1.5px solid #1A1E1C;font-weight:600;font-size:14px;white-space:nowrap"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 017 0v2M3 7h10v7H3z" fill="none" stroke="currentColor" stroke-width="1.7"></path></svg>Family only</span>
+  </header>
+  <section style="padding:22px 20px 30px;display:flex;flex-direction:column;gap:16px">
+    <span style="font:600 14px/1.2 'Atkinson Hyperlegible Mono',monospace;color:#B03A0A;letter-spacing:.03em">WEEK 41 · MONTH 10 OF 24</span>
+    <h1 style="margin:0;font:700 36px/1.05 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;text-wrap:balance">A baptism, a flooded street, and tamales</h1>
+    <div style="height:270px;border-radius:8px;background:repeating-linear-gradient(135deg,#E3DCCD 0 12px,#DAD2C1 12px 24px);display:flex;align-items:flex-end;padding:12px"><span style="font:400 12px ui-monospace,monospace;color:#4E5651">photo · lead picture from this week’s letter</span></div>
+    <span style="font:400 15px/1.4 'Atkinson Hyperlegible Mono',monospace;color:#4E5651">P-day letter · Mon, Nov 30 · San Manuel</span>
+    <p style="margin:0">Hola familia! It rained so hard on Tuesday that we taught a lesson standing on chairs. Then Saturday happened, and I don’t think I’ll ever forget it.</p>
+    <a href="#1a" style="display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:10px;background:#1A1E1C;color:#F3EFE6;text-decoration:none;font-weight:700;font-size:18px">Read this week’s letter</a>
+  </section>
+  <section aria-label="Right now" style="margin:0 20px;border:1px solid #D9D2C3;border-radius:12px;overflow:hidden;background:#FBF9F4">
+    <div style="position:relative;height:190px">
+      <svg viewBox="0 0 800 400" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Schematic map of the three areas; San Manuel is highlighted"><rect width="800" height="400" fill="#EAE4D6"></rect><path d="M0 210H800M400 0V400M120 400L640 0" stroke="#FBF9F4" stroke-width="5" fill="none"></path><path d="M60 110L210 90L250 190L210 280L80 290Z" fill="#E0D8C8" stroke="#4E5651" stroke-width="2"></path><path d="M480 40L650 70L700 170L570 210L480 150Z" fill="#E0D8C8" stroke="#4E5651" stroke-width="2"></path><path d="M350 220L500 200L560 300L470 370L340 340Z" fill="#F6DCCB" stroke="#C2410C" stroke-width="5"></path><g font-family="Atkinson Hyperlegible Mono, monospace" font-size="26" fill="#1A1E1C"><text x="88" y="200">Cholula</text><text x="510" y="130">Amalucan</text></g></svg>
+      <span style="position:absolute;left:12px;top:12px;padding:7px 12px;border-radius:8px;background:#1A1E1C;color:#F3EFE6;font-weight:600;font-size:15px">Serving now: San Manuel</span>
+      <span style="position:absolute;right:10px;bottom:8px;padding:3px 8px;border-radius:6px;background:#FBF9F4;font-size:14px;color:#4E5651">Approximate areas</span>
+    </div>
+    <dl style="margin:0;display:flex;flex-direction:column">
+      <sc-for list="{{now}}" as="n" hint-placeholder-count="4"><div style="display:flex;justify-content:space-between;gap:16px;padding:12px 16px;border-top:1px solid #D9D2C3"><dt style="font-size:16px;color:#4E5651">{{n.k}}</dt><dd style="margin:0;font-weight:600;text-align:right">{{n.v}}</dd></div></sc-for>
+    </dl>
+  </section>
+  <section aria-label="Mission progress" style="padding:34px 20px 0;display:flex;flex-direction:column;gap:14px">
+    <h2 style="margin:0;font:700 26px/1.1 'Bricolage Grotesque',sans-serif;letter-spacing:-.01em">The mission so far</h2>
+    <div style="position:relative;padding-top:32px">
+      <sc-for list="{{stars}}" as="m" hint-placeholder-count="3"><span style="position:absolute;top:0;left:{{m.left}}%;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;background:#1A1E1C;display:flex;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="-8 -8 16 16" aria-hidden="true"><path d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" fill="#F2B705"></path></svg></span></sc-for>
+      <div style="display:flex;gap:2px;height:18px"><sc-for list="{{blocksA}}" as="b" hint-placeholder-count="17"><span style="flex:{{b.w}};border-radius:3px;background:{{b.c}}"></span></sc-for></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font:400 14px 'Atkinson Hyperlegible Mono',monospace;color:#4E5651"><span>MTC · Feb 2026</span><span>Home · Feb 2028</span></div>
+    <p style="margin:0;font-size:17px;color:#4E5651">Each block is one transfer (6 weeks). A star marks a baptism.</p>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#D9D2C3;border:1px solid #D9D2C3;border-radius:12px;overflow:hidden">
+      <sc-for list="{{stats}}" as="s" hint-placeholder-count="4"><div style="background:#F3EFE6;padding:14px 16px;display:flex;flex-direction:column;gap:2px"><span style="font:700 32px/1 'Bricolage Grotesque',sans-serif">{{s.v}}</span><span style="font-size:16px;color:#4E5651">{{s.l}}</span></div></sc-for>
+    </div>
+  </section>
+  <section style="padding:34px 0 0;display:flex;flex-direction:column;gap:14px">
+    <div style="padding:0 20px;display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 style="margin:0;font:700 26px/1.1 'Bricolage Grotesque',sans-serif;letter-spacing:-.01em">Hallmark moments</h2><a href="#1a" style="display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-weight:600;font-size:17px;color:#B03A0A;white-space:nowrap">Play all</a></div>
+    <div style="display:flex;gap:12px;overflow-x:auto;padding:0 20px 6px">
+      <sc-for list="{{hallmarks}}" as="h" hint-placeholder-count="4"><a href="#1a" style="flex:none;width:208px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:#1A1E1C">
+        <span style="position:relative;height:150px;border-radius:8px;background:repeating-linear-gradient(135deg,#E3DCCD 0 12px,#DAD2C1 12px 24px);display:flex;align-items:flex-end;padding:10px"><span style="font:400 12px ui-monospace,monospace;color:#4E5651">{{h.ph}}</span>
+          <sc-if value="{{h.starred}}" hint-placeholder-val="{{false}}"><span style="position:absolute;top:8px;left:8px;width:30px;height:30px;border-radius:50%;background:#1A1E1C;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="-8 -8 16 16" aria-label="Starred"><path d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" fill="#F2B705"></path></svg></span></sc-if>
+          <sc-if value="{{h.family}}" hint-placeholder-val="{{false}}"><span style="position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:999px;background:#FBF9F4;font-weight:600;font-size:14px"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 017 0v2M3 7h10v7H3z" fill="none" stroke="currentColor" stroke-width="1.7"></path></svg>Family</span></sc-if>
+        </span>
+        <span style="font-weight:700;font-size:18px;line-height:1.25">{{h.title}}</span><span style="font:400 15px 'Atkinson Hyperlegible Mono',monospace;color:#4E5651">{{h.date}}</span>
+      </a></sc-for>
+    </div>
+  </section>
+  <section style="padding:34px 20px 0;display:flex;flex-direction:column;gap:14px">
+    <h2 style="margin:0;font:700 26px/1.1 'Bricolage Grotesque',sans-serif;letter-spacing:-.01em">This week’s photos</h2>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px">
+      <sc-for list="{{photos}}" as="p" hint-placeholder-count="6"><figure style="margin:0;display:flex;flex-direction:column;gap:5px"><div style="height:130px;border-radius:6px;background:repeating-linear-gradient(135deg,#E3DCCD 0 12px,#DAD2C1 12px 24px)"></div><figcaption style="font-size:15px;line-height:1.3;color:#4E5651">{{p.cap}}</figcaption></figure></sc-for>
+    </div>
+  </section>
+  <footer style="margin-top:34px;padding:20px;background:#1A1E1C;color:#E6E0D3;font-size:16px;line-height:1.5;display:flex;flex-direction:column;gap:8px"><span>Places are shown at neighborhood level. Homes and the apartment are never pinned.</span><span style="color:#B9B3A6">Updated each P-day · last Mon, Nov 30</span></footer>
+  <nav aria-label="Main" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#FBF9F4;border-top:1px solid #D9D2C3">
+    <a href="#1a" aria-current="page" style="display:flex;align-items:center;justify-content:center;min-height:60px;font-weight:700;font-size:15px;color:#1A1E1C;text-decoration:none;box-shadow:inset 0 3px 0 #C2410C">This week</a>
+    <a href="#1a" style="display:flex;align-items:center;justify-content:center;min-height:60px;font-weight:600;font-size:15px;color:#4E5651;text-decoration:none">Map</a>
+    <a href="#1a" style="display:flex;align-items:center;justify-content:center;min-height:60px;font-weight:600;font-size:15px;color:#4E5651;text-decoration:none">Timeline</a>
+    <a href="#1a" style="display:flex;align-items:center;justify-content:center;min-height:60px;font-weight:600;font-size:15px;color:#4E5651;text-decoration:none">Highlights</a>
+  </nav>
+</div>
+</div>
+
+<div class="dv-card" style="width:1440px;flex:none">
+<div data-screen-label="1a desktop This week" style="background:#F3EFE6;color:#1A1E1C;font:400 18px/1.6 'Atkinson Hyperlegible Next',system-ui,sans-serif">
+  <header style="display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 48px;border-bottom:1px solid #D9D2C3">
+    <a href="#1a" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#1A1E1C"><svg width="34" height="34" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="none" stroke="#1A1E1C" stroke-width="2"></circle><path d="M6 18c4-2 5-8 9-8s4 6 7 3" fill="none" stroke="#C2410C" stroke-width="2.5" stroke-linecap="round"></path><circle cx="22" cy="13" r="2.5" fill="#C2410C"></circle></svg><span style="display:flex;flex-direction:column;gap:2px"><span style="font:700 21px/1.1 'Bricolage Grotesque',sans-serif">Elder Whitaker</span><span style="font-size:15px;line-height:1.2;color:#4E5651">Mexico Puebla Mission</span></span></a>
+    <nav aria-label="Main" style="display:flex;gap:6px;font-weight:600;font-size:17px">
+      <a href="#1a" aria-current="page" style="display:flex;align-items:center;min-height:44px;padding:0 16px;color:#1A1E1C;text-decoration:none;box-shadow:inset 0 -3px 0 #C2410C">This week</a>
+      <a href="#1a" style="display:flex;align-items:center;min-height:44px;padding:0 16px;color:#4E5651;text-decoration:none">Map</a>
+      <a href="#1a" style="display:flex;align-items:center;min-height:44px;padding:0 16px;color:#4E5651;text-decoration:none">Timeline</a>
+      <a href="#1a" style="display:flex;align-items:center;min-height:44px;padding:0 16px;color:#4E5651;text-decoration:none">Highlights</a>
+    </nav>
+    <span style="display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid #1A1E1C;font-weight:600;font-size:15px"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 017 0v2M3 7h10v7H3z" fill="none" stroke="currentColor" stroke-width="1.7"></path></svg>Family only</span>
+  </header>
+  <main style="max-width:1248px;margin:0 auto;padding:48px 48px 64px;display:flex;flex-direction:column;gap:64px">
+    <section style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center">
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <span style="font:600 15px/1.2 'Atkinson Hyperlegible Mono',monospace;color:#B03A0A;letter-spacing:.03em">WEEK 41 · MONTH 10 OF 24</span>
+        <h1 style="margin:0;font:700 64px/1.02 'Bricolage Grotesque',sans-serif;letter-spacing:-.025em;text-wrap:balance">A baptism, a flooded street, and tamales</h1>
+        <span style="font:400 16px/1.4 'Atkinson Hyperlegible Mono',monospace;color:#4E5651">P-day letter · Monday, Nov 30 · San Manuel area</span>
+        <p style="margin:0;font-size:20px;max-width:520px">Hola familia! It rained so hard on Tuesday that we taught a lesson standing on chairs. Then Saturday happened, and I don’t think I’ll ever forget it.</p>
+        <div style="display:flex;gap:12px;padding-top:4px"><a href="#1a" style="display:inline-flex;align-items:center;min-height:54px;padding:0 26px;border-radius:10px;background:#1A1E1C;color:#F3EFE6;text-decoration:none;font-weight:700">Read this week’s letter</a><a href="#1a" style="display:inline-flex;align-items:center;min-height:54px;padding:0 26px;border-radius:10px;border:1.5px solid #1A1E1C;color:#1A1E1C;text-decoration:none;font-weight:700">See his areas</a></div>
+      </div>
+      <div style="height:480px;border-radius:12px;background:repeating-linear-gradient(135deg,#E3DCCD 0 14px,#DAD2C1 14px 28px);display:flex;align-items:flex-end;padding:16px"><span style="font:400 13px ui-monospace,monospace;color:#4E5651">photo · lead picture from this week’s letter</span></div>
+    </section>
+    <section style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:56px;align-items:start">
+      <div aria-label="Right now" style="border:1px solid #D9D2C3;border-radius:12px;overflow:hidden;background:#FBF9F4">
+        <div style="position:relative;height:210px">
+          <svg viewBox="0 0 800 400" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Schematic map of the three areas; San Manuel is highlighted"><rect width="800" height="400" fill="#EAE4D6"></rect><path d="M0 210H800M400 0V400M120 400L640 0" stroke="#FBF9F4" stroke-width="5" fill="none"></path><path d="M60 110L210 90L250 190L210 280L80 290Z" fill="#E0D8C8" stroke="#4E5651" stroke-width="2"></path><path d="M480 40L650 70L700 170L570 210L480 150Z" fill="#E0D8C8" stroke="#4E5651" stroke-width="2"></path><path d="M350 220L500 200L560 300L470 370L340 340Z" fill="#F6DCCB" stroke="#C2410C" stroke-width="5"></path><g font-family="Atkinson Hyperlegible Mono, monospace" font-size="24" fill="#1A1E1C"><text x="88" y="200">Cholula</text><text x="510" y="130">Amalucan</text></g></svg>
+          <span style="position:absolute;left:12px;top:12px;padding:7px 12px;border-radius:8px;background:#1A1E1C;color:#F3EFE6;font-weight:600;font-size:16px">Serving now: San Manuel</span>
+          <span style="position:absolute;right:10px;bottom:8px;padding:3px 8px;border-radius:6px;background:#FBF9F4;font-size:14px;color:#4E5651">Approximate areas</span>
+        </div>
+        <dl style="margin:0;display:flex;flex-direction:column"><sc-for list="{{now}}" as="n" hint-placeholder-count="4"><div style="display:flex;justify-content:space-between;gap:16px;padding:12px 18px;border-top:1px solid #D9D2C3"><dt style="font-size:16px;color:#4E5651">{{n.k}}</dt><dd style="margin:0;font-weight:600;text-align:right">{{n.v}}</dd></div></sc-for></dl>
+      </div>
+      <div aria-label="Mission progress" style="display:flex;flex-direction:column;gap:16px">
+        <h2 style="margin:0;font:700 32px/1.1 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em">The mission so far</h2>
+        <div style="position:relative;padding-top:36px">
+          <sc-for list="{{stars}}" as="m" hint-placeholder-count="3"><span style="position:absolute;top:0;left:{{m.left}}%;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;background:#1A1E1C;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="-8 -8 16 16" aria-hidden="true"><path d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" fill="#F2B705"></path></svg></span></sc-for>
+          <div style="display:flex;gap:3px;height:22px"><sc-for list="{{blocksA}}" as="b" hint-placeholder-count="17"><span style="flex:{{b.w}};border-radius:4px;background:{{b.c}}"></span></sc-for></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;gap:16px;font:400 15px 'Atkinson Hyperlegible Mono',monospace;color:#4E5651"><span style="white-space:nowrap">MTC · Feb 2026</span><span style="white-space:nowrap">Home · Feb 2028</span></div><p style="margin:0;font-size:17px;color:#4E5651">Each block is one transfer (6 weeks). A star marks a baptism.</p>
+        <div style="margin-top:8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#D9D2C3;border:1px solid #D9D2C3;border-radius:12px;overflow:hidden"><sc-for list="{{stats}}" as="s" hint-placeholder-count="4"><div style="background:#F3EFE6;padding:18px 20px;display:flex;flex-direction:column;gap:4px"><span style="font:700 40px/1 'Bricolage Grotesque',sans-serif">{{s.v}}</span><span style="font-size:16px;color:#4E5651">{{s.l}}</span></div></sc-for></div>
+      </div>
+    </section>
+    <section style="display:flex;flex-direction:column;gap:20px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font:700 32px/1.1 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em">Hallmark moments</h2><a href="#1a" style="display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-weight:600;color:#B03A0A">Play the highlights</a></div>
+      <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px">
+        <sc-for list="{{hallmarks}}" as="h" hint-placeholder-count="6"><a href="#1a" style="display:flex;flex-direction:column;gap:6px;text-decoration:none;color:#1A1E1C">
+          <span style="position:relative;height:140px;border-radius:8px;background:repeating-linear-gradient(135deg,#E3DCCD 0 12px,#DAD2C1 12px 24px);display:flex;align-items:flex-end;padding:10px"><span style="font:400 12px ui-monospace,monospace;color:#4E5651">{{h.ph}}</span>
+            <sc-if value="{{h.starred}}" hint-placeholder-val="{{false}}"><span style="position:absolute;top:8px;left:8px;width:30px;height:30px;border-radius:50%;background:#1A1E1C;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="-8 -8 16 16" aria-label="Starred"><path d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" fill="#F2B705"></path></svg></span></sc-if>
+            <sc-if value="{{h.family}}" hint-placeholder-val="{{false}}"><span style="position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:999px;background:#FBF9F4;font-weight:600;font-size:14px"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 017 0v2M3 7h10v7H3z" fill="none" stroke="currentColor" stroke-width="1.7"></path></svg>Family</span></sc-if>
+          </span>
+          <span style="font-weight:700;font-size:18px;line-height:1.25">{{h.title}}</span><span style="font:400 15px 'Atkinson Hyperlegible Mono',monospace;color:#4E5651">{{h.date}}</span>
+        </a></sc-for>
+      </div>
+    </section>
+    <section style="display:flex;flex-direction:column;gap:20px">
+      <h2 style="margin:0;font:700 32px/1.1 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em">This week’s photos</h2>
+      <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px"><sc-for list="{{photos}}" as="p" hint-placeholder-count="6"><figure style="margin:0;display:flex;flex-direction:column;gap:6px"><div style="height:170px;border-radius:6px;background:repeating-linear-gradient(135deg,#E3DCCD 0 12px,#DAD2C1 12px 24px)"></div><figcaption style="font-size:16px;line-height:1.3;color:#4E5651">{{p.cap}}</figcaption></figure></sc-for></div>
+    </section>
+  </main>
+  <footer style="background:#1A1E1C;color:#E6E0D3;font-size:16px"><div style="max-width:1248px;margin:0 auto;padding:24px 48px;display:flex;justify-content:space-between;gap:24px"><span>Places are shown at neighborhood level. Homes and the apartment are never pinned.</span><span style="color:#B9B3A6">Updated each P-day · last Mon, Nov 30</span></div></footer>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ============ 1b ============ -->
+<div class="dv-opt" id="1b">
+<div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a>Keepsake — warm family album</div>
+<div style="display:flex;gap:28px;align-items:flex-start">
+<div style="width:300px;flex:none;display:flex;flex-direction:column;gap:16px;font:400 14px/1.5 system-ui,sans-serif;color:#1a1a1a">
+  <span style="font:400 34px/1 'Young Serif',serif">Keepsake</span>
+  <span>Mood: the album on the kitchen table — photos as prints, the letter on stationery, facts written as sentences rather than dashboards.</span>
+  <div style="display:flex;flex-direction:column;gap:6px;font-size:13px">
+    <span style="display:flex;align-items:center;gap:10px"><span style="width:22px;height:22px;border-radius:50%;background:#FAF4EA;border:1px solid #E6DACA"></span>Cream #FAF4EA — page</span>
+    <span style="display:flex;align-items:center;gap:10px"><span style="width:22px;height:22px;border-radius:50%;background:#FFFDF8;border:1px solid #E6DACA"></span>Print white #FFFDF8 — cards, photo borders</span>
+    <span style="display:flex;align-items:center;gap:10px"><span style="width:22px;height:22px;border-radius:50%;background:#2A211C"></span>Walnut #2A211C — text</span>
+    <span style="display:flex;align-items:center;gap:10px"><span style="width:22px;height:22px;border-radius:50%;background:#5F5148"></span>Umber #5F5148 — secondary text</span>
+    <span style="display:flex;align-items:center;gap:10px"><span style="width:22px;height:22px;border-radius:50%;background:#A4472F"></span>Clay #A4472F — the swappable accent</span>
+    <span style="display:flex;align-items:center;gap:10px"><span style="width:22px;height:22px;border-radius:50%;background:#E3B341"></span>Foil #E3B341 — hallmark seal, walnut star</span>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:4px;font-size:13px">
+    <span style="font:400 21px/1.2 'Young Serif',serif">Young Serif</span>
+    <span style="font:400 17px/1.3 Literata,serif">Literata — letter and body</span>
+    <span style="font:600 14px/1.3 Figtree,sans-serif">Figtree — labels and buttons</span>
+    <span style="color:rgba(0,0,0,.6)">All OFL. No mono at all; dates are written out.</span>
+  </div>
+  <span style="color:rgba(0,0,0,.6)">Print tilt is ±1.5° max and purely decorative (CSS transform on a grid item).</span>
+</div>
+
+<div class="dv-card" style="width:390px;flex:none">
+<div data-screen-label="1b phone This week" style="background:#FAF4EA;color:#2A211C;font:400 18px/1.6 Literata,Georgia,serif">
+  <header style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px">
+    <a href="#1b" style="display:flex;flex-direction:column;justify-content:center;gap:1px;min-height:48px;text-decoration:none;color:#2A211C"><span style="font:400 22px/1.1 'Young Serif',serif">Elder Whitaker</span><span style="font:500 14px/1.3 Figtree,sans-serif;color:#5F5148">Mexico Puebla Mission</span></a>
+    <span style="display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:999px;background:#F3DDD2;color:#7A2E1B;font:600 14px Figtree,sans-serif;white-space:nowrap"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 017 0v2M3 7h10v7H3z" fill="none" stroke="currentColor" stroke-width="1.7"></path></svg>Family only</span>
+  </header>
+  <section style="padding:10px 20px 30px;display:flex;flex-direction:column;gap:18px">
+    <span style="font:700 14px/1.2 Figtree,sans-serif;color:#A4472F;letter-spacing:.07em;text-transform:uppercase">Week 41 · Monday, November 30</span>
+    <h1 style="margin:0;font:400 35px/1.12 'Young Serif',serif;text-wrap:balance">A baptism, a flooded street, and tamales</h1>
+    <figure style="margin:4px 4px 0;padding:10px 10px 12px;background:#FFFDF8;box-shadow:0 1px 2px rgba(42,33,28,.14),0 10px 26px rgba(42,33,28,.12);transform:rotate(-1.4deg);display:flex;flex-direction:column;gap:10px">
+      <div style="height:250px;background:repeating-linear-gradient(135deg,#EADFCF 0 12px,#E2D5C2 12px 24px);display:flex;align-items:flex-end;padding:10px"><span style="font:400 12px ui-monospace,monospace;color:#5F5148">photo · lead picture from this week’s letter</span></div>
+      <figcaption style="font-style:italic;font-size:17px;line-height:1.3">Saturday, at the chapel in San Manuel</figcaption>
+    </figure>
+    <div style="margin-top:6px;padding:20px 20px 22px;background:#FFFDF8;border:1px solid #E6DACA;border-radius:6px;display:flex;flex-direction:column;gap:12px">
+      <span style="font:400 23px/1.2 'Young Serif',serif">Hola familia!</span>
+      <p style="margin:0">It rained so hard on Tuesday that we taught a lesson standing on chairs. Then Saturday happened, and I don’t think I’ll ever forget it …</p>
+      <a href="#1b" style="margin-top:4px;display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:10px;background:#A4472F;color:#FFFDF8;text-decoration:none;font:700 18px Figtree,sans-serif">Keep reading the letter</a>
+    </div>
+  </section>
+  <section aria-label="Right now" style="margin:0 20px;padding:20px;background:#FFFDF8;border:1px solid #E6DACA;border-radius:6px;display:flex;flex-direction:column;gap:6px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+      <div style="display:flex;flex-direction:column;gap:2px"><span style="font:700 14px Figtree,sans-serif;color:#5F5148;letter-spacing:.07em;text-transform:uppercase">Where he is now</span><span style="font:400 28px/1.15 'Young Serif',serif">San Manuel</span><span style="font:500 16px Figtree,sans-serif;color:#5F5148">an area of Puebla, Mexico</span></div>
+      <span aria-hidden="true" style="flex:none;width:78px;height:78px;border-radius:50%;border:2px dashed #A4472F;color:#A4472F;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(9deg);font:700 12px/1.2 Figtree,sans-serif;letter-spacing:.06em;text-align:center"><span>PUEBLA</span><span style="font:400 20px/1.1 'Young Serif',serif;letter-spacing:0">Wk 41</span><span>2026</span></span>
+    </div>
+    <dl style="margin:8px 0 0;display:flex;flex-direction:column">
+      <sc-for list="{{nowB}}" as="n" hint-placeholder-count="4"><div style="display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid #E6DACA"><dt style="font:500 16px Figtree,sans-serif;color:#5F5148">{{n.k}}</dt><dd style="margin:0;font:600 17px Figtree,sans-serif;text-align:right">{{n.v}}</dd></div></sc-for>
+    </dl>
+  </section>
+  <section aria-label="Mission progress" style="padding:36px 20px 0;display:flex;flex-direction:column;gap:14px">
+    <h2 style="margin:0;font:400 27px/1.15 'Young Serif',serif">Ten months in, fourteen to go</h2>
+    <div style="display:flex;gap:4px;align-items:flex-end">
+      <sc-for list="{{beads}}" as="b" hint-placeholder-count="17"><span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><span style="height:20px;display:flex;align-items:center"><sc-if value="{{b.star}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="8" fill="#E3B341"></circle><path transform="scale(.7)" d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" fill="#2A211C"></path></svg></sc-if></span><span style="width:100%;aspect-ratio:1;border-radius:50%;box-sizing:border-box;border:2px solid {{b.bd}};background:{{b.bg}}"></span></span></sc-for>
+    </div>
+    <div style="display:flex;justify-content:space-between;font:500 15px Figtree,sans-serif;color:#5F5148"><span>February 2026</span><span>Home, February 2028</span></div>
+    <p style="margin:4px 0 0;font-size:19px;line-height:1.5">Three areas, four companions, <span style="white-space:nowrap">three baptisms</span> and forty-one letters home so far. Each bead is one transfer.</p>
+  </section>
+  <section style="padding:36px 0 0;display:flex;flex-direction:column;gap:14px">
+    <div style="padding:0 20px;display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 style="margin:0;font:400 27px/1.15 'Young Serif',serif">Hallmark moments</h2><a href="#1b" style="display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font:700 17px Figtree,sans-serif;color:#A4472F;white-space:nowrap">Play all</a></div>
+    <div style="display:flex;gap:14px;overflow-x:auto;padding:4px 20px 16px">
+      <sc-for list="{{hallmarks}}" as="h" hint-placeholder-count="4"><a href="#1b" style="flex:none;width:204px;padding:8px 8px 12px;background:#FFFDF8;box-shadow:0 1px 2px rgba(42,33,28,.14),0 6px 16px rgba(42,33,28,.10);display:flex;flex-direction:column;gap:6px;text-decoration:none;color:#2A211C">
+        <span style="position:relative;height:140px;background:repeating-linear-gradient(135deg,#EADFCF 0 12px,#E2D5C2 12px 24px);display:flex;align-items:flex-end;padding:8px"><span style="font:400 12px ui-monospace,monospace;color:#5F5148">{{h.ph}}</span>
+          <sc-if value="{{h.starred}}" hint-placeholder-val="{{false}}"><svg width="34" height="34" viewBox="-8 -8 16 16" aria-label="Starred" style="position:absolute;top:-6px;left:-6px"><circle r="8" fill="#E3B341"></circle><path transform="scale(.7)" d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" fill="#2A211C"></path></svg></sc-if>
+          <sc-if value="{{h.family}}" hint-placeholder-val="{{false}}"><span style="position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:999px;background:#F3DDD2;color:#7A2E1B;font:600 14px Figtree,sans-serif"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 017 0v2M3 7h10v7H3z" fill="none" stroke="currentColor" stroke-width="1.7"></path></svg>Family</span></sc-if>
+        </span>
+        <span style="font:400 19px/1.25 'Young Serif',serif">{{h.title}}</span><span style="font:500 15px Figtree,sans-serif;color:#5F5148">{{h.date}}</span>
+      </a></sc-for>
+    </div>
+  </section>
+  <section style="padding:28px 20px 0;display:flex;flex-direction:column;gap:16px">
+    <h2 style="margin:0;font:400 27px/1.15 'Young Serif',serif">This week’s photos</h2>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px">
+      <sc-for list="{{photos}}" as="p" hint-placeholder-count="6"><figure style="margin:0;padding:7px 7px 9px;background:#FFFDF8;box-shadow:0 1px 2px rgba(42,33,28,.14),0 6px 16px rgba(42,33,28,.10);transform:rotate({{p.rot}}deg);display:flex;flex-direction:column;gap:6px"><div style="height:118px;background:repeating-linear-gradient(135deg,#EADFCF 0 12px,#E2D5C2 12px 24px)"></div><figcaption style="font-style:italic;font-size:16px;line-height:1.3">{{p.cap}}</figcaption></figure></sc-for>
+    </div>
+  </section>
+  <footer style="margin-top:36px;padding:22px 20px;border-top:1px solid #E6DACA;font:500 16px/1.5 Figtree,sans-serif;color:#5F5148;display:flex;flex-direction:column;gap:8px"><span style="display:flex;gap:10px;color:#2A211C"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M4.5 7V5a3.5 3.5 0 017 0v2M3 7h10v7H3z" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg>Places are shown at neighborhood level. Homes and the apartment are never pinned.</span><span>New letter each P-day · last Monday, Nov 30</span></footer>
+  <nav aria-label="Main" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px 8px;background:#FFFDF8;border-top:1px solid #E6DACA;font-family:Figtree,sans-serif">
+    <a href="#1b" aria-current="page" style="display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:10px;background:#F3DDD2;color:#7A2E1B;font-weight:700;font-size:15px;text-decoration:none">This week</a>
+    <a href="#1b" style="display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:10px;color:#5F5148;font-weight:600;font-size:15px;text-decoration:none">Map</a>
+    <a href="#1b" style="display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:10px;color:#5F5148;font-weight:600;font-size:15px;text-decoration:none">Timeline</a>
+    <a href="#1b" style="display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:10px;color:#5F5148;font-weight:600;font-size:15px;text-decoration:none">Highlights</a>
+  </nav>
+</div>
+</div>
+
+<div class="dv-card" style="width:1440px;flex:none">
+<div data-screen-label="1b desktop This week" style="background:#FAF4EA;color:#2A211C;font:400 19px/1.6 Literata,Georgia,serif">
+  <header style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:24px;padding:18px 56px;border-bottom:1px solid #E6DACA">
+    <a href="#1b" style="display:flex;flex-direction:column;gap:1px;text-decoration:none;color:#2A211C"><span style="font:400 25px/1.1 'Young Serif',serif">Elder Whitaker</span><span style="font:500 15px/1.3 Figtree,sans-serif;color:#5F5148">Mexico Puebla Mission</span></a>
+    <nav aria-label="Main" style="display:flex;gap:6px;font:600 17px Figtree,sans-serif">
+      <a href="#1b" aria-current="page" style="display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:#F3DDD2;color:#7A2E1B;font-weight:700;text-decoration:none">This week</a>
+      <a href="#1b" style="display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;color:#5F5148;text-decoration:none">Map</a>
+      <a href="#1b" style="display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;color:#5F5148;text-decoration:none">Timeline</a>
+      <a href="#1b" style="display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;color:#5F5148;text-decoration:none">Highlights</a>
+    </nav>
+    <span style="justify-self:end;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 14px;border-radius:999px;background:#F3DDD2;color:#7A2E1B;font:600 15px Figtree,sans-serif"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 017 0v2M3 7h10v7H3z" fill="none" stroke="currentColor" stroke-width="1.7"></path></svg>Family only</span>
+  </header>
+  <main style="max-width:1216px;margin:0 auto;padding:60px 56px 72px;display:flex;flex-direction:column;gap:76px">
+    <section style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:72px;align-items:center">
+      <div style="position:relative;padding:0 0 56px 0">
+        <figure style="margin:0;width:86%;padding:14px 14px 16px;background:#FFFDF8;box-shadow:0 1px 2px rgba(42,33,28,.14),0 16px 40px rgba(42,33,28,.14);transform:rotate(-1.5deg);display:flex;flex-direction:column;gap:12px">
+          <div style="height:400px;background:repeating-linear-gradient(135deg,#EADFCF 0 14px,#E2D5C2 14px 28px);display:flex;align-items:flex-end;padding:12px"><span style="font:400 13px ui-monospace,monospace;color:#5F5148">photo · lead picture from this week’s letter</span></div>
+          <figcaption style="font-style:italic;font-size:19px;line-height:1.3">Saturday, at the chapel in San Manuel</figcaption>
+        </figure>
+        <figure style="margin:0;position:absolute;right:0;bottom:0;width:38%;padding:9px 9px 11px;background:#FFFDF8;box-shadow:0 1px 2px rgba(42,33,28,.14),0 12px 30px rgba(42,33,28,.16);transform:rotate(2.2deg);display:flex;flex-direction:column;gap:8px">
+          <div style="height:170px;background:repeating-linear-gradient(135deg,#E6D9C6 0 12px,#DDCFB9 12px 24px);display:flex;align-items:flex-end;padding:8px"><span style="font:400 12px ui-monospace,monospace;color:#5F5148">photo · flooded street</span></div>
+          <figcaption style="font-style:italic;font-size:16px;line-height:1.3">Tuesday’s lesson</figcaption>
+        </figure>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:22px">
+        <span style="font:700 15px/1.2 Figtree,sans-serif;color:#A4472F;letter-spacing:.07em;text-transform:uppercase">Week 41 · Monday, November 30</span>
+        <h1 style="margin:0;font:400 58px/1.08 'Young Serif',serif;text-wrap:balance">A baptism, a flooded street, and tamales</h1>
+        <div style="padding:26px 28px 28px;background:#FFFDF8;border:1px solid #E6DACA;border-radius:6px;display:flex;flex-direction:column;gap:12px">
+          <span style="font:400 25px/1.2 'Young Serif',serif">Hola familia!</span>
+          <p style="margin:0;font-size:20px">It rained so hard on Tuesday that we taught a lesson standing on chairs. Then Saturday happened, and I don’t think I’ll ever forget it …</p>
+          <a href="#1b" style="align-self:flex-start;margin-top:6px;display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border-radius:10px;background:#A4472F;color:#FFFDF8;text-decoration:none;font:700 18px Figtree,sans-serif">Keep reading the letter</a>
+        </div>
+      </div>
+    </section>
+    <section style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:72px;align-items:start">
+      <div aria-label="Right now" style="padding:26px 28px;background:#FFFDF8;border:1px solid #E6DACA;border-radius:6px;display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+          <div style="display:flex;flex-direction:column;gap:2px"><span style="font:700 14px Figtree,sans-serif;color:#5F5148;letter-spacing:.07em;text-transform:uppercase">Where he is now</span><span style="font:400 34px/1.15 'Young Serif',serif">San Manuel</span><span style="font:500 17px Figtree,sans-serif;color:#5F5148">an area of Puebla, Mexico</span></div>
+          <span aria-hidden="true" style="flex:none;width:88px;height:88px;border-radius:50%;border:2px dashed #A4472F;color:#A4472F;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(9deg);font:700 13px/1.2 Figtree,sans-serif;letter-spacing:.06em"><span>PUEBLA</span><span style="font:400 22px/1.1 'Young Serif',serif;letter-spacing:0">Wk 41</span><span>2026</span></span>
+        </div>
+        <dl style="margin:10px 0 0;display:flex;flex-direction:column"><sc-for list="{{nowB}}" as="n" hint-placeholder-count="4"><div style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid #E6DACA"><dt style="font:500 17px Figtree,sans-serif;color:#5F5148">{{n.k}}</dt><dd style="margin:0;font:600 18px Figtree,sans-serif;text-align:right">{{n.v}}</dd></div></sc-for></dl>
+      </div>
+      <div aria-label="Mission progress" style="display:flex;flex-direction:column;gap:18px;padding-top:8px">
+        <h2 style="margin:0;font:400 38px/1.15 'Young Serif',serif">Ten months in, fourteen to go</h2>
+        <div style="display:flex;gap:10px;align-items:flex-end">
+          <sc-for list="{{beads}}" as="b" hint-placeholder-count="17"><span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px"><span style="height:28px;display:flex;align-items:center"><sc-if value="{{b.star}}" hint-placeholder-val="{{false}}"><svg width="28" height="28" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="8" fill="#E3B341"></circle><path transform="scale(.7)" d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" fill="#2A211C"></path></svg></sc-if></span><span style="width:100%;aspect-ratio:1;border-radius:50%;box-sizing:border-box;border:2.5px solid {{b.bd}};background:{{b.bg}}"></span></span></sc-for>
+        </div>
+        <div style="display:flex;justify-content:space-between;font:500 16px Figtree,sans-serif;color:#5F5148"><span>February 2026</span><span>Each bead is one transfer · a gold seal marks a baptism</span><span>Home, February 2028</span></div>
+        <p style="margin:6px 0 0;font-size:24px;line-height:1.45;max-width:620px">Three areas, four companions, three baptisms and forty-one letters home so far.</p>
+      </div>
+    </section>
+    <section style="display:flex;flex-direction:column;gap:24px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font:400 38px/1.15 'Young Serif',serif">Hallmark moments</h2><a href="#1b" style="display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font:700 18px Figtree,sans-serif;color:#A4472F">Play the highlights</a></div>
+      <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px">
+        <sc-for list="{{hallmarks}}" as="h" hint-placeholder-count="6"><a href="#1b" style="padding:8px 8px 12px;background:#FFFDF8;box-shadow:0 1px 2px rgba(42,33,28,.14),0 6px 16px rgba(42,33,28,.10);display:flex;flex-direction:column;gap:6px;text-decoration:none;color:#2A211C">
+          <span style="position:relative;height:130px;background:repeating-linear-gradient(135deg,#EADFCF 0 12px,#E2D5C2 12px 24px);display:flex;align-items:flex-end;padding:8px"><span style="font:400 12px ui-monospace,monospace;color:#5F5148">{{h.ph}}</span>
+            <sc-if value="{{h.starred}}" hint-placeholder-val="{{false}}"><svg width="36" height="36" viewBox="-8 -8 16 16" aria-label="Starred" style="position:absolute;top:-8px;left:-8px"><circle r="8" fill="#E3B341"></circle><path transform="scale(.7)" d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" fill="#2A211C"></path></svg></sc-if>
+            <sc-if value="{{h.family}}" hint-placeholder-val="{{false}}"><span style="position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:999px;background:#F3DDD2;color:#7A2E1B;font:600 14px Figtree,sans-serif"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 017 0v2M3 7h10v7H3z" fill="none" stroke="currentColor" stroke-width="1.7"></path></svg>Family</span></sc-if>
+          </span>
+          <span style="font:400 19px/1.25 'Young Serif',serif">{{h.title}}</span><span style="font:500 15px Figtree,sans-serif;color:#5F5148">{{h.date}}</span>
+        </a></sc-for>
+      </div>
+    </section>
+    <section style="display:flex;flex-direction:column;gap:24px">
+      <h2 style="margin:0;font:400 38px/1.15 'Young Serif',serif">This week’s photos</h2>
+      <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px"><sc-for list="{{photos}}" as="p" hint-placeholder-count="6"><figure style="margin:0;padding:8px 8px 10px;background:#FFFDF8;box-shadow:0 1px 2px rgba(42,33,28,.14),0 6px 16px rgba(42,33,28,.10);transform:rotate({{p.rot}}deg);display:flex;flex-direction:column;gap:6px"><div style="height:150px;background:repeating-linear-gradient(135deg,#EADFCF 0 12px,#E2D5C2 12px 24px)"></div><figcaption style="font-style:italic;font-size:17px;line-height:1.3">{{p.cap}}</figcaption></figure></sc-for></div>
+    </section>
+  </main>
+  <footer style="border-top:1px solid #E6DACA;font:500 16px/1.5 Figtree,sans-serif;color:#5F5148"><div style="max-width:1216px;margin:0 auto;padding:24px 56px;display:flex;justify-content:space-between;gap:24px"><span style="display:flex;gap:10px;align-items:center;color:#2A211C"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 017 0v2M3 7h10v7H3z" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg>Places are shown at neighborhood level. Homes and the apartment are never pinned.</span><span>New letter each P-day · last Monday, Nov 30</span></div></footer>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ============ 1c ============ -->
+<div class="dv-opt" id="1c">
+<div class="dv-olabel"><a class="dv-oid" href="#1c">1c</a>Starlight — dark, cinematic</div>
+<div style="display:flex;gap:28px;align-items:flex-start">
+<div style="width:300px;flex:none;display:flex;flex-direction:column;gap:16px;font:400 14px/1.5 system-ui,sans-serif;color:#1a1a1a">
+  <span style="font:400 42px/1 'Instrument Serif',serif">Starlight</span>
+  <span>Mood: an evening slideshow in the living room — photos fill the screen, and the mission is a sky that gains a star with every hallmark.</span>
+  <div style="display:flex;flex-direction:column;gap:6px;font-size:13px">
+    <span style="display:flex;align-items:center;gap:10px"><span style="width:22px;height:22px;border-radius:50%;background:#0F1626"></span>Night #0F1626 — page</span>
+    <span style="display:flex;align-items:center;gap:10px"><span style="width:22px;height:22px;border-radius:50%;background:#1A2338"></span>Dusk #1A2338 — cards</span>
+    <span style="display:flex;align-items:center;gap:10px"><span style="width:22px;height:22px;border-radius:50%;background:#F4EFE4;border:1px solid #ccc"></span>Moon #F4EFE4 — text (15:1)</span>
+    <span style="display:flex;align-items:center;gap:10px"><span style="width:22px;height:22px;border-radius:50%;background:#B6BDCC"></span>Haze #B6BDCC — secondary text (9:1)</span>
+    <span style="display:flex;align-items:center;gap:10px"><span style="width:22px;height:22px;border-radius:50%;background:#F4A27A"></span>Dawn #F4A27A — the swappable accent</span>
+    <span style="display:flex;align-items:center;gap:10px"><span style="width:22px;height:22px;border-radius:50%;background:#F5C451"></span>Star #F5C451 — hallmarks</span>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:4px;font-size:13px">
+    <span style="font:400 28px/1.1 'Instrument Serif',serif">Instrument Serif</span>
+    <span style="font:400 17px/1.3 'Instrument Sans',sans-serif">Instrument Sans — body and labels</span>
+    <span style="color:rgba(0,0,0,.6)">Both OFL. Two families only.</span>
+  </div>
+  <span style="color:rgba(0,0,0,.6)">Trade-off: gorgeous for photos and the replay; long letters on dark tire some older eyes, so round 2 would give the letter page a light “paper” reading mode.</span>
+</div>
+
+<div class="dv-card" style="width:390px;flex:none">
+<div data-screen-label="1c phone This week" style="background:#0F1626;color:#F4EFE4;font:400 18px/1.55 'Instrument Sans',system-ui,sans-serif">
+  <header style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px">
+    <a href="#1c" style="display:flex;flex-direction:column;justify-content:center;min-height:48px;text-decoration:none;color:#F4EFE4"><span style="font:400 26px/1.05 'Instrument Serif',serif">Elder Whitaker</span><span style="font-size:14px;line-height:1.3;color:#B6BDCC">Mexico Puebla Mission</span></a>
+    <span style="display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:999px;border:1.5px solid #B6BDCC;font-weight:600;font-size:14px;white-space:nowrap"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 017 0v2M3 7h10v7H3z" fill="none" stroke="currentColor" stroke-width="1.7"></path></svg>Family only</span>
+  </header>
+  <section style="display:flex;flex-direction:column">
+    <div style="position:relative;height:440px;background:repeating-linear-gradient(135deg,#1C2742 0 14px,#222E4D 14px 28px)">
+      <span style="position:absolute;left:20px;top:16px;font:400 12px ui-monospace,monospace;color:#8E99B3">photo · full-bleed lead picture</span>
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,22,38,0) 28%,rgba(15,22,38,.9) 72%,#0F1626 100%)"></div>
+      <div style="position:absolute;left:20px;right:20px;bottom:0;display:flex;flex-direction:column;gap:10px">
+        <span style="font-weight:600;font-size:14px;letter-spacing:.08em;color:#F4A27A">WEEK 41 · MONTH 10 OF 24</span>
+        <h1 style="margin:0;font:400 46px/1 'Instrument Serif',serif;text-wrap:balance">A baptism, a flooded street, and tamales</h1>
+      </div>
+    </div>
+    <div style="padding:16px 20px 32px;display:flex;flex-direction:column;gap:16px">
+      <span style="font-size:16px;color:#B6BDCC">P-day letter · Monday, Nov 30 · San Manuel</span>
+      <p style="margin:0">Hola familia! It rained so hard on Tuesday that we taught a lesson standing on chairs. Then Saturday happened, and I don’t think I’ll ever forget it.</p>
+      <a href="#1c" style="display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:999px;background:#F4A27A;color:#0F1626;text-decoration:none;font-weight:600;font-size:18px">Read this week’s letter</a>
+    </div>
+  </section>
+  <section aria-label="Right now" style="margin:0 20px;padding:20px;border-radius:16px;background:#1A2338;display:flex;flex-direction:column;gap:4px">
+    <span style="font-weight:600;font-size:14px;letter-spacing:.08em;color:#B6BDCC">RIGHT NOW IN PUEBLA</span>
+    <span style="font:400 54px/1 'Instrument Serif',serif">9:17 <span style="font-size:30px">AM</span></span>
+    <dl style="margin:12px 0 0;display:flex;flex-direction:column"><sc-for list="{{nowC}}" as="n" hint-placeholder-count="4"><div style="display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid #2E3A55"><dt style="font-size:16px;color:#B6BDCC">{{n.k}}</dt><dd style="margin:0;font-weight:600;text-align:right">{{n.v}}</dd></div></sc-for></dl>
+  </section>
+  <section aria-label="Mission progress" style="padding:38px 20px 0;display:flex;flex-direction:column;gap:6px">
+    <h2 style="margin:0;font:400 34px/1.05 'Instrument Serif',serif">The mission so far</h2>
+    <div style="position:relative;height:96px">
+      <sc-for list="{{sky}}" as="s" hint-placeholder-count="7"><span style="position:absolute;left:{{s.left}}%;bottom:8px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center"><svg width="{{s.size}}" height="{{s.size}}" viewBox="-8 -8 16 16" aria-hidden="true"><path d="{{s.d}}" fill="{{s.fill}}"></path></svg><span style="width:1px;height:{{s.h}}px;background:#2E3A55"></span></span></sc-for>
+      <div style="position:absolute;left:0;right:0;bottom:0;display:flex;gap:2px;height:8px"><sc-for list="{{blocksC}}" as="b" hint-placeholder-count="17"><span style="flex:{{b.w}};border-radius:2px;background:{{b.c}}"></span></sc-for></div>
+    </div>
+    <div style="position:relative;height:26px"><span style="position:absolute;left:39.9%;top:4px;padding-left:8px;border-left:2px solid #F4A27A;font-weight:600;font-size:15px;line-height:1.3;color:#F4A27A;white-space:nowrap">Today · week 42 of 104</span></div>
+    <p style="margin:6px 0 0;font-size:17px;color:#B6BDCC">Each segment is one transfer. Gold stars are baptisms; small dots are other hallmarks.</p>
+    <div style="margin-top:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px"><sc-for list="{{statsC}}" as="s" hint-placeholder-count="4"><div style="display:flex;flex-direction:column;gap:2px;padding-top:10px;border-top:1px solid #2E3A55"><span style="font:400 44px/1 'Instrument Serif',serif">{{s.v}}</span><span style="font-size:15px;line-height:1.25;color:#B6BDCC">{{s.l}}</span></div></sc-for></div>
+  </section>
+  <section style="padding:38px 0 0;display:flex;flex-direction:column;gap:14px">
+    <div style="padding:0 20px;display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 style="margin:0;font:400 34px/1.05 'Instrument Serif',serif">Hallmark moments</h2><a href="#1c" style="display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-weight:600;font-size:17px;color:#F4A27A;white-space:nowrap">Play all</a></div>
+    <div style="display:flex;gap:10px;overflow-x:auto;padding:0 20px 6px">
+      <sc-for list="{{hallmarks}}" as="h" hint-placeholder-count="4"><a href="#1c" style="position:relative;flex:none;width:210px;height:280px;border-radius:14px;overflow:hidden;background:repeating-linear-gradient(135deg,#1C2742 0 12px,#222E4D 12px 24px);text-decoration:none;color:#F4EFE4">
+        <span style="position:absolute;left:12px;top:48px;font:400 12px ui-monospace,monospace;color:#8E99B3">{{h.ph}}</span>
+        <span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,22,38,0) 35%,rgba(15,22,38,.95) 82%)"></span>
+        <sc-if value="{{h.starred}}" hint-placeholder-val="{{false}}"><svg width="26" height="26" viewBox="-8 -8 16 16" aria-label="Starred" style="position:absolute;top:12px;left:12px"><path d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" fill="#F5C451"></path></svg></sc-if>
+        <sc-if value="{{h.family}}" hint-placeholder-val="{{false}}"><span style="position:absolute;top:10px;right:10px;display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:#0F1626;font-weight:600;font-size:14px"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 017 0v2M3 7h10v7H3z" fill="none" stroke="currentColor" stroke-width="1.7"></path></svg>Family</span></sc-if>
+        <span style="position:absolute;left:14px;right:14px;bottom:14px;display:flex;flex-direction:column;gap:4px"><span style="font:400 26px/1.05 'Instrument Serif',serif">{{h.title}}</span><span style="font-size:15px;color:#B6BDCC">{{h.date}}</span></span>
+      </a></sc-for>
+    </div>
+  </section>
+  <section style="padding:38px 20px 0;display:flex;flex-direction:column;gap:14px">
+    <h2 style="margin:0;font:400 34px/1.05 'Instrument Serif',serif">This week’s photos</h2>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 6px"><sc-for list="{{photos}}" as="p" hint-placeholder-count="6"><figure style="margin:0;display:flex;flex-direction:column;gap:5px"><div style="height:150px;border-radius:8px;background:repeating-linear-gradient(135deg,#1C2742 0 12px,#222E4D 12px 24px)"></div><figcaption style="font-size:15px;line-height:1.3;color:#B6BDCC">{{p.cap}}</figcaption></figure></sc-for></div>
+  </section>
+  <footer style="margin-top:36px;padding:20px;border-top:1px solid #2E3A55;font-size:16px;line-height:1.5;color:#B6BDCC;display:flex;flex-direction:column;gap:8px"><span style="color:#F4EFE4">Places are shown at neighborhood level. Homes and the apartment are never pinned.</span><span>Updated each P-day · last Mon, Nov 30</span></footer>
+  <nav aria-label="Main" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#1A2338;border-top:1px solid #2E3A55">
+    <a href="#1c" aria-current="page" style="display:flex;align-items:center;justify-content:center;min-height:60px;font-weight:600;font-size:15px;color:#F4A27A;text-decoration:none;box-shadow:inset 0 3px 0 #F4A27A">This week</a>
+    <a href="#1c" style="display:flex;align-items:center;justify-content:center;min-height:60px;font-weight:500;font-size:15px;color:#B6BDCC;text-decoration:none">Map</a>
+    <a href="#1c" style="display:flex;align-items:center;justify-content:center;min-height:60px;font-weight:500;font-size:15px;color:#B6BDCC;text-decoration:none">Timeline</a>
+    <a href="#1c" style="display:flex;align-items:center;justify-content:center;min-height:60px;font-weight:500;font-size:15px;color:#B6BDCC;text-decoration:none">Highlights</a>
+  </nav>
+</div>
+</div>
+
+<div class="dv-card" style="width:1440px;flex:none">
+<div data-screen-label="1c desktop This week" style="background:#0F1626;color:#F4EFE4;font:400 19px/1.55 'Instrument Sans',system-ui,sans-serif">
+  <section style="position:relative;height:700px;background:repeating-linear-gradient(135deg,#1C2742 0 16px,#222E4D 16px 32px);display:flex;flex-direction:column">
+    <span style="position:absolute;right:56px;top:110px;font:400 13px ui-monospace,monospace;color:#8E99B3">photo · full-bleed lead picture from this week’s letter</span>
+    <div style="position:absolute;inset:0;background:linear-gradient(90deg,#0F1626 0%,rgba(15,22,38,.88) 36%,rgba(15,22,38,0) 68%),linear-gradient(180deg,rgba(15,22,38,.75) 0%,rgba(15,22,38,0) 22%,rgba(15,22,38,0) 80%,#0F1626 100%)"></div>
+    <header style="position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 56px">
+      <a href="#1c" style="display:flex;flex-direction:column;text-decoration:none;color:#F4EFE4"><span style="font:400 30px/1.05 'Instrument Serif',serif">Elder Whitaker</span><span style="font-size:15px;line-height:1.3;color:#B6BDCC">Mexico Puebla Mission</span></a>
+      <nav aria-label="Main" style="display:flex;gap:6px;font-weight:500;font-size:17px">
+        <a href="#1c" aria-current="page" style="display:flex;align-items:center;min-height:44px;padding:0 16px;color:#F4A27A;font-weight:600;text-decoration:none;box-shadow:inset 0 -2px 0 #F4A27A">This week</a>
+        <a href="#1c" style="display:flex;align-items:center;min-height:44px;padding:0 16px;color:#F4EFE4;text-decoration:none">Map</a>
+        <a href="#1c" style="display:flex;align-items:center;min-height:44px;padding:0 16px;color:#F4EFE4;text-decoration:none">Timeline</a>
+        <a href="#1c" style="display:flex;align-items:center;min-height:44px;padding:0 16px;color:#F4EFE4;text-decoration:none">Highlights</a>
+      </nav>
+      <span style="display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid #B6BDCC;background:#0F1626;font-weight:600;font-size:15px"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 017 0v2M3 7h10v7H3z" fill="none" stroke="currentColor" stroke-width="1.7"></path></svg>Family only</span>
+    </header>
+    <div style="position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:20px;padding:0 56px 64px;max-width:640px">
+      <span style="font-weight:600;font-size:15px;letter-spacing:.08em;color:#F4A27A">WEEK 41 · MONTH 10 OF 24</span>
+      <h1 style="margin:0;font:400 92px/.96 'Instrument Serif',serif;text-wrap:balance">A baptism, a flooded street, and tamales</h1>
+      <span style="font-size:17px;color:#B6BDCC">P-day letter · Monday, Nov 30 · San Manuel area</span>
+      <p style="margin:0;font-size:21px;max-width:540px">Hola familia! It rained so hard on Tuesday that we taught a lesson standing on chairs. Then Saturday happened, and I don’t think I’ll ever forget it.</p>
+      <div style="display:flex;gap:12px;padding-top:6px"><a href="#1c" style="display:inline-flex;align-items:center;min-height:56px;padding:0 30px;border-radius:999px;background:#F4A27A;color:#0F1626;text-decoration:none;font-weight:600">Read this week’s letter</a><a href="#1c" style="display:inline-flex;align-items:center;min-height:56px;padding:0 30px;border-radius:999px;border:1.5px solid #F4EFE4;color:#F4EFE4;text-decoration:none;font-weight:600">Play the highlights</a></div>
+    </div>
+  </section>
+  <main style="max-width:1328px;margin:0 auto;padding:24px 56px 72px;display:flex;flex-direction:column;gap:72px">
+    <section style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:64px;align-items:start">
+      <div aria-label="Right now" style="padding:26px 28px;border-radius:18px;background:#1A2338;display:flex;flex-direction:column;gap:4px">
+        <span style="font-weight:600;font-size:14px;letter-spacing:.08em;color:#B6BDCC">RIGHT NOW IN PUEBLA</span>
+        <span style="font:400 68px/1 'Instrument Serif',serif">9:17 <span style="font-size:36px">AM</span></span>
+        <dl style="margin:14px 0 0;display:flex;flex-direction:column"><sc-for list="{{nowC}}" as="n" hint-placeholder-count="4"><div style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid #2E3A55"><dt style="font-size:17px;color:#B6BDCC">{{n.k}}</dt><dd style="margin:0;font-weight:600;text-align:right">{{n.v}}</dd></div></sc-for></dl>
+      </div>
+      <div aria-label="Mission progress" style="display:flex;flex-direction:column;gap:8px">
+        <h2 style="margin:0;font:400 48px/1.05 'Instrument Serif',serif">The mission so far</h2>
+        <div style="position:relative;height:120px">
+          <sc-for list="{{skyL}}" as="s" hint-placeholder-count="7"><span style="position:absolute;left:{{s.left}}%;bottom:10px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center"><svg width="{{s.size}}" height="{{s.size}}" viewBox="-8 -8 16 16" aria-hidden="true"><path d="{{s.d}}" fill="{{s.fill}}"></path></svg><span style="width:1px;height:{{s.h}}px;background:#2E3A55"></span></span></sc-for>
+          <div style="position:absolute;left:0;right:0;bottom:0;display:flex;gap:3px;height:10px"><sc-for list="{{blocksC}}" as="b" hint-placeholder-count="17"><span style="flex:{{b.w}};border-radius:3px;background:{{b.c}}"></span></sc-for></div>
+        </div>
+        <div style="position:relative;height:28px"><span style="position:absolute;left:39.9%;top:4px;padding-left:8px;border-left:2px solid #F4A27A;font-weight:600;font-size:16px;line-height:1.3;color:#F4A27A;white-space:nowrap">Today · week 42 of 104</span><span style="position:absolute;left:0;top:6px;font-size:16px;color:#B6BDCC">MTC · Feb 2026</span><span style="position:absolute;right:0;top:6px;font-size:16px;color:#B6BDCC">Home · Feb 2028</span></div>
+        <p style="margin:6px 0 0;font-size:17px;color:#B6BDCC">Each segment is one transfer. Gold stars are baptisms; small dots are other hallmarks.</p>
+        <div style="margin-top:20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px"><sc-for list="{{statsC}}" as="s" hint-placeholder-count="4"><div style="display:flex;flex-direction:column;gap:2px;padding-top:14px;border-top:1px solid #2E3A55"><span style="font:400 64px/1 'Instrument Serif',serif">{{s.v}}</span><span style="font-size:17px;color:#B6BDCC">{{s.l}}</span></div></sc-for></div>
+      </div>
+    </section>
+    <section style="display:flex;flex-direction:column;gap:22px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font:400 48px/1.05 'Instrument Serif',serif">Hallmark moments</h2><a href="#1c" style="display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-weight:600;color:#F4A27A">Play the highlights</a></div>
+      <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px">
+        <sc-for list="{{hallmarks}}" as="h" hint-placeholder-count="6"><a href="#1c" style="position:relative;height:300px;border-radius:14px;overflow:hidden;background:repeating-linear-gradient(135deg,#1C2742 0 12px,#222E4D 12px 24px);text-decoration:none;color:#F4EFE4">
+          <span style="position:absolute;left:12px;top:48px;font:400 12px ui-monospace,monospace;color:#8E99B3">{{h.ph}}</span>
+          <span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,22,38,0) 35%,rgba(15,22,38,.95) 82%)"></span>
+          <sc-if value="{{h.starred}}" hint-placeholder-val="{{false}}"><svg width="26" height="26" viewBox="-8 -8 16 16" aria-label="Starred" style="position:absolute;top:12px;left:12px"><path d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" fill="#F5C451"></path></svg></sc-if>
+          <sc-if value="{{h.family}}" hint-placeholder-val="{{false}}"><span style="position:absolute;top:10px;right:10px;display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:#0F1626;font-weight:600;font-size:14px"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 017 0v2M3 7h10v7H3z" fill="none" stroke="currentColor" stroke-width="1.7"></path></svg>Family</span></sc-if>
+          <span style="position:absolute;left:14px;right:14px;bottom:14px;display:flex;flex-direction:column;gap:4px"><span style="font:400 27px/1.05 'Instrument Serif',serif">{{h.title}}</span><span style="font-size:15px;color:#B6BDCC">{{h.date}}</span></span>
+        </a></sc-for>
+      </div>
+    </section>
+    <section style="display:flex;flex-direction:column;gap:22px">
+      <h2 style="margin:0;font:400 48px/1.05 'Instrument Serif',serif">This week’s photos</h2>
+      <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px"><sc-for list="{{photos}}" as="p" hint-placeholder-count="6"><figure style="margin:0;display:flex;flex-direction:column;gap:6px"><div style="height:190px;border-radius:8px;background:repeating-linear-gradient(135deg,#1C2742 0 12px,#222E4D 12px 24px)"></div><figcaption style="font-size:16px;line-height:1.3;color:#B6BDCC">{{p.cap}}</figcaption></figure></sc-for></div>
+    </section>
+  </main>
+  <footer style="border-top:1px solid #2E3A55;font-size:16px;color:#B6BDCC"><div style="max-width:1328px;margin:0 auto;padding:24px 56px;display:flex;justify-content:space-between;gap:24px"><span style="color:#F4EFE4">Places are shown at neighborhood level. Homes and the apartment are never pinned.</span><span>Updated each P-day · last Mon, Nov 30</span></div></footer>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+<p class="dv-next">Try next: “go with <a class="dv-oid" href="#1b">1b</a>” · “<a class="dv-oid" href="#1a">1a</a> but with the serif headlines from <a class="dv-oid" href="#1b">1b</a>” · “<a class="dv-oid" href="#1b">1b</a> with the mini-map from <a class="dv-oid" href="#1a">1a</a> in the ‘where he is now’ card”</p>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showTheme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Both&quot;,&quot;Keepsake&quot;,&quot;Starlight&quot;],&quot;default&quot;:&quot;Both&quot;,&quot;tsType&quot;:&quot;'Both'|'Keepsake'|'Starlight'&quot;,&quot;section&quot;:&quot;Round 2&quot;},&quot;starlightLetter&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Paper&quot;,&quot;Night&quot;],&quot;default&quot;:&quot;Paper&quot;,&quot;tsType&quot;:&quot;'Paper'|'Night'&quot;,&quot;section&quot;:&quot;Round 2&quot;},&quot;tiltPrints&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Round 2&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const STAR = 'M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z';
+    const DOT = 'M0-3A3 3 0 1 0 0 3A3 3 0 1 0 0-3Z';
+    const blocks = (mtc, done, cur, todo) => {
+      const b = [{ w: 6, c: mtc }];
+      for (let t = 1; t <= 16; t++) b.push({ w: t === 16 ? 8 : 6, c: t < 6 ? done : t === 6 ? cur : todo });
+      return b;
+    };
+    const beads = [];
+    for (let i = 0; i <= 16; i++) beads.push({ bg: i < 6 ? '#A4472F' : i === 6 ? '#F3DDD2' : 'transparent', bd: i <= 6 ? '#A4472F' : '#CDBDA8', star: i === 2 || i === 4 || i === 6 });
+    const sky = (k) => [
+      { left: 0.6, h: 14 * k, size: 12, d: DOT, fill: '#B6BDCC' },
+      { left: 5.8, h: 30 * k, size: 12, d: DOT, fill: '#B6BDCC' },
+      { left: 11.0, h: 16 * k, size: 12, d: DOT, fill: '#B6BDCC' },
+      { left: 13.4, h: 50 * k, size: 22 * k, d: STAR, fill: '#F5C451' },
+      { left: 25.4, h: 34 * k, size: 22 * k, d: STAR, fill: '#F5C451' },
+      { left: 34.6, h: 18 * k, size: 12, d: DOT, fill: '#B6BDCC' },
+      { left: 38.9, h: 56 * k, size: 22 * k, d: STAR, fill: '#F5C451' }
+    ];
+    const base = [
+      { k: 'Companion', v: 'Elder Ortiz' },
+      { k: 'Transfer', v: '6 · week 5 of 6' },
+      { k: 'Next P-day', v: 'Monday, Dec 7' }
+    ];
+    const V = (n) => 'var(--' + n + ')';
+    const beadsV = [];
+    for (let i = 0; i <= 16; i++) beadsV.push({ bg: i < 6 ? V('accent') : i === 6 ? V('tint') : 'transparent', bd: i <= 6 ? V('accent') : V('upcoming'), star: i === 2 || i === 4 || i === 6 });
+    const skyV = (k) => sky(k).map((s) => Object.assign({}, s, { fill: s.d === STAR ? V('star') : V('ink-2') }));
+    const show = this.props.showTheme ?? 'Both';
+    const reading = (this.props.starlightLetter ?? 'Paper') === 'Night' ? 'night' : 'paper';
+    const flat = (this.props.tiltPrints ?? true) ? '0' : '1';
+    const acc = (list) => list.map((a, i) => ({ n: a[0], c: a[1], bd: i === 0 ? V('ink') : V('line'), on: i === 0 }));
+    const themes = [
+      { id: '2a', href: '#2a', key: 'keepsake', name: 'Keepsake', note: 'default theme · warm family album', isK: true, isS: false, reading: 'paper', flat: flat, kBd: V('accent'), sBd: V('line'), accents: acc([['Clay', '#A4472F'], ['Pine', '#2F6B4F'], ['Harbor', '#2C5F8A'], ['Plum', '#7A3B6B']]) },
+      { id: '2b', href: '#2b', key: 'starlight', name: 'Starlight', note: 'optional theme · dark, cinematic · letters open on light paper', isK: false, isS: true, reading: reading, flat: flat, kBd: V('line'), sBd: V('accent'), accents: acc([['Dawn', '#F4A27A'], ['Mint', '#8FD3B0'], ['Sky', '#8FB8F4'], ['Lilac', '#C9A7F0']]) }
+    ].filter((t) => show === 'Both' || show === t.name);
+    const KT = { 'page': '#FAF4EA', 'card': '#FFFDF8', 'ink': '#2A211C', 'ink-2': '#5F5148', 'line': '#E6DACA', 'upcoming': '#CDBDA8', 'accent': '#A4472F', 'on-accent': '#FFFDF8', 'tint': '#F3DDD2', 'on-tint': '#7A2E1B', 'star': '#E3B341', 'star-ink': '#2A211C', 'read-bg': '#FFFDF8', 'read-ink': '#2A211C', 'read-ink-2': '#5F5148', 'read-accent': '#A4472F', 'f-display': "'Young Serif', Georgia, serif", 'f-body': 'Literata, Georgia, serif', 'f-ui': 'Figtree, system-ui, sans-serif', 'w-strong': '700', 'scale': '1', 'r-card': '6px', 'r-btn': '10px', 'r-photo': '0px', 'print-pad': '8px', 'tilt': '1', 'caption-style': 'italic' };
+    const ST = { 'page': '#0F1626', 'card': '#1A2338', 'ink': '#F4EFE4', 'ink-2': '#B6BDCC', 'line': '#2E3A55', 'upcoming': '#3A4868', 'accent': '#F4A27A', 'on-accent': '#0F1626', 'tint': 'rgba(244,162,122,.16)', 'on-tint': '#F4A27A', 'star': '#F5C451', 'star-ink': '#0F1626', 'read-bg': '#F4EFE4', 'read-ink': '#0F1626', 'read-ink-2': '#4A5268', 'read-accent': '#9A4A22', 'f-display': "'Instrument Serif', Georgia, serif", 'f-body': "'Instrument Sans', system-ui, sans-serif", 'f-ui': "'Instrument Sans', system-ui, sans-serif", 'w-strong': '600', 'scale': '1.22', 'r-card': '16px', 'r-btn': '999px', 'r-photo': '10px', 'print-pad': '0px', 'tilt': '0', 'caption-style': 'normal' };
+    const isCol = (v) => v[0] === '#' || v.indexOf('rgba') === 0;
+    const css = (sel, o) => sel + ' {\n' + Object.keys(o).map((k) => '  --' + k + ': ' + o[k] + ';').join('\n') + '\n}';
+    const L = (title, meta) => ({ letter: true, hallmark: false, title: title, meta: meta });
+    const H = (title, meta) => ({ letter: false, hallmark: true, title: title, meta: meta });
+    const chip = (l, on) => ({ l: l, bg: on ? V('accent') : 'transparent', c: on ? V('on-accent') : V('ink'), bd: on ? V('accent') : V('line') });
+    const step = (n, title, sub, st) => ({ n: n, title: title, sub: sub, done: st === 'done', bg: st === 'cur' ? V('tint') : 'transparent', nb: st === 'todo' ? 'transparent' : V('accent'), nc: st === 'todo' ? V('ink-2') : V('on-accent'), nbd: st === 'todo' ? V('upcoming') : V('accent') });
+    return {
+      themes: themes,
+      beadsV: beadsV,
+      skyV: skyV(1),
+      skyVL: skyV(1.25),
+      blocksV: blocks(V('ink-2'), V('accent'), V('tint'), V('upcoming')),
+      wave: [8, 14, 22, 12, 18, 26, 16, 10, 20, 28, 14, 8, 18, 24, 12, 16, 22, 10, 14, 20, 9, 15, 23, 11, 17, 8].map((h) => ({ h: h })),
+      legend: [
+        { n: '1', name: 'Amalucan', meta: 'Transfers 1–2 · Apr 1 – Jun 23' },
+        { n: '2', name: 'Cholula', meta: 'Transfers 3–4 · Jun 24 – Sep 15' },
+        { n: '3', name: 'San Manuel', meta: 'Transfers 5–6 · since Sep 16 · serving now' }
+      ],
+      tl: [
+        { title: 'Transfer 6 · San Manuel', meta: 'Oct 28 – Dec 8 · with Elder Ortiz', items: [H('Javier’s baptism', 'Hallmark · Saturday, Nov 28'), L('A baptism, a flooded street, and tamales', 'Week 41 · Monday, Nov 30'), L('Thanksgiving, Puebla style', 'Week 40 · Monday, Nov 23'), L('Día de Muertos from the roof', 'Week 37 · Monday, Nov 2')] },
+        { title: 'Transfer 5 · San Manuel', meta: 'Sep 16 – Oct 27 · with Elder Souza', items: [H('New area: San Manuel', 'Hallmark · Wednesday, Sep 16'), L('Learning the bus routes again', 'Week 31 · Monday, Sep 21')] }
+      ],
+      tlRest: [
+        { title: 'Transfer 4 · Cholula', meta: '6 letters · 1 hallmark' },
+        { title: 'Transfer 3 · Cholula', meta: '6 letters · 1 hallmark' },
+        { title: 'Transfer 2 · Amalucan', meta: '6 letters · 2 hallmarks' },
+        { title: 'Transfer 1 · Amalucan', meta: '6 letters · 1 hallmark' },
+        { title: 'MTC', meta: '6 letters · 1 hallmark' },
+        { title: 'The call', meta: '1 hallmark' }
+      ],
+      chapters: [chip('The call'), chip('MTC'), chip('Transfer 1'), chip('Transfer 2'), chip('Transfer 3'), chip('Transfer 4', true), chip('Transfer 5'), chip('Transfer 6')],
+      steps: [
+        step('1', 'The journey', 'Elder Whitaker · Mexico Puebla Mission', 'done'),
+        step('2', 'Library folder', '~/Journeys/Elder Whitaker', 'done'),
+        step('3', 'Offline map', 'Puebla area saved', 'done'),
+        step('4', 'Photos and letters', 'Inbox folder · Google Photos', 'done'),
+        step('5', 'Name and look', 'Title, theme and accent', 'cur'),
+        step('6', 'Privacy defaults', 'Next', 'todo')
+      ],
+      tokenRows: Object.keys(KT).map((k) => ({ name: '--' + k, k: KT[k], s: ST[k], kc: isCol(KT[k]) ? KT[k] : 'transparent', sc: isCol(ST[k]) ? ST[k] : 'transparent', sw: isCol(KT[k]) ? 'block' : 'none' })),
+      tokenCss: css(':root, [data-theme="keepsake"]', KT) + '\n\n' + css('[data-theme="starlight"]', ST) + '\n\n/* optional: Starlight letters stay dark */\n[data-theme="starlight"][data-reading="night"] {\n  --read-bg: #1A2338;\n  --read-ink: #F4EFE4;\n  --read-ink-2: #B6BDCC;\n  --read-accent: #F4A27A;\n}',
+      now: [{ k: 'Local time', v: '9:17 AM' }].concat(base),
+      nowB: base.concat([{ k: 'His local time', v: '9:17 in the morning' }]),
+      nowC: [{ k: 'Area', v: 'San Manuel' }].concat(base),
+      stars: [{ left: 11.9 }, { left: 25.4 }, { left: 38.9 }],
+      blocksA: blocks('#1A1E1C', '#C2410C', '#E8906B', '#DDD6C8'),
+      blocksC: blocks('#B6BDCC', '#F4EFE4', '#F4A27A', '#2E3A55'),
+      beads: beads,
+      sky: sky(1),
+      skyL: sky(1.25),
+      stats: [{ v: '10', l: 'months served' }, { v: '3', l: 'areas' }, { v: '3', l: 'baptisms' }, { v: '41', l: 'weekly letters' }],
+      statsC: [{ v: '10', l: 'months' }, { v: '3', l: 'areas' }, { v: '3', l: 'baptisms' }, { v: '41', l: 'letters' }],
+      hallmarks: [
+        { title: 'Javier’s baptism', date: 'Nov 28 · this week', ph: 'photo · baptism', starred: true, family: true },
+        { title: 'The Hernández family’s baptism', date: 'Aug 22 · Cholula', ph: 'photo · baptism', starred: true, family: true },
+        { title: 'Marisol’s baptism', date: 'May 16 · Amalucan', ph: 'photo · baptism', starred: true, family: true },
+        { title: 'Mother’s Day call home', date: 'May 10', ph: 'photo · video call', starred: false, family: false },
+        { title: 'Arrived in Puebla', date: 'Apr 1 · met his trainer', ph: 'photo · arrival', starred: false, family: false },
+        { title: 'Christmas call home', date: 'Dec 25 · coming up', ph: 'not yet', starred: false, family: false }
+      ],
+      photos: [
+        { cap: 'Saturday · the baptism', rot: -1.4 },
+        { cap: 'Tuesday · flooded street', rot: 1 },
+        { cap: 'Thursday · tamales', rot: 0.8 },
+        { cap: 'Wednesday · district meeting', rot: -1 },
+        { cap: 'Friday · the volcano at dusk', rot: -0.7 },
+        { cap: 'Sunday · walking to church', rot: 1.3 }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

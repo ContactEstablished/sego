@@ -1,0 +1,20 @@
+{
+  "name": "journey-studio",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Journey Studio: local-first desktop app that turns a long journey into a follow-along website.",
+  "workspaces": [
+    "apps/web",
+    "apps/desktop"
+  ],
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "sync-config": "node scripts/sync-config.mjs",
+    "dev:web": "npm run dev --workspace apps/web",
+    "build:web": "npm run build --workspace apps/web",
+    "test:web": "npm test --workspace apps/web",
+    "tauri": "npm run tauri --workspace apps/desktop --"
+  }
+}

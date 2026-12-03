@@ -1,65 +1,60 @@
 # Design reference
 
-The screens in `docs/design/screens/` were exported from a design canvas. Each `.dc.html` file is
-inline-styled HTML with a small script block of sample data. They **won't render on their own**
-(they expect the design tool's runtime, `support.js`). Read them as precise layout and style
-references: spacing, sizes, colors and structure. Rebuild them as Vue components with the
-tokens below. Don't copy the sample content (Elder Whitaker, Puebla, Javier, etc.).
+**Source of truth (Dec 2026): the Footsteps theme handoff** in
+`_docs/Footsteps missionary journey app/design_handoff_footsteps_themes/` — read its `README.md`
+for component specs, and open `Footsteps Directions.dc.html` (Round 2 is the spec). It replaces
+the earlier "Expedition log" look (Bricolage Grotesque / Inter / JetBrains Mono, ember accent),
+which is no longer used.
 
-| File | Screen |
+The screens in `docs/design/screens/*.dc.html` are still the **layout** reference for screens the
+handoff doesn't cover yet (Map desktop, Studio inbox, Setup steps other than 5). Read them for
+structure and content, then style them with the Footsteps tokens. They won't render on their own.
+Don't copy any sample content (Elder Whitaker, Puebla, Javier, etc.) — it is placeholder.
+
+## Where things live in code
+
+| Handoff file | In the app |
 |---|---|
-| `MissionHome.dc.html` | Site · This week (home) |
-| `MissionMap.dc.html` | Site · Map (city + whole journey toggle) |
-| `MissionTimeline.dc.html` | Site · Timeline by transfer, with filters |
-| `Letter.dc.html` | Site · Weekly letter |
-| `MissionReplay.dc.html` | Site · Highlights replay (dark) |
-| `Setup.dc.html` | Studio · First-run setup with live preview |
-| `MissionStudio.dc.html` | Studio · Inbox, tagging, export |
+| `tokens.css` | `apps/web/src/shared/theme/tokens.css` (copied verbatim — update both together) |
+| `assets/*.svg` | `apps/web/src/shared/assets/` |
+| App icons | `apps/desktop/src-tauri/icons/` (generated from `icon-keepsake.svg` with `tauri icon`) |
 
-## Look
+## Themes
 
-"Expedition log": map-paper background, ink text, one warm accent for the route and progress,
-monospace for dates/coordinates, starred hallmarks in gold on an ink badge.
+Two themes over one component set, chosen per journey in Studio (and optionally by followers):
 
-## Tokens
+- **Keepsake** (default) — warm family album: cream page, photos as white-bordered tilted prints,
+  Young Serif / Literata / Figtree.
+- **Starlight** — dark and cinematic: night page, borderless rounded photos, Instrument Serif /
+  Instrument Sans. Letters still open on light paper (`data-reading="night"` keeps them dark).
 
-| Token | Value | Use |
+Mechanics (see handoff README "How theming works"):
+
+- Components read CSS custom properties only — no hard-coded colours, fonts or radii.
+- `data-theme="keepsake" | "starlight"` on `<html>` swaps the token set; `data-flat="1"` removes
+  print tilt (also applied under `prefers-reduced-motion`).
+- Display sizes are `calc(<px> * var(--scale))`.
+- Only the **Home hero** and the **Progress strip** render differently per theme.
+- White-label overrides `--accent`, `--accent-text`, `--on-accent`, `--tint`, `--on-tint` only.
+  `--star` never changes.
+
+## Type (all OFL, self-hosted via `@fontsource`, no CDN)
+
+| Role | Keepsake | Starlight |
 |---|---|---|
-| `--paper` | `#F4F1EA` | page background (site) |
-| `--paper-2` | `#EFEBE2` | studio background |
-| `--sand` | `#E6E0D3` | secondary buttons, empty progress |
-| `--line` | `#DDD6C8` | borders, dividers |
-| `--ink` | `#1B1F1D` | text, primary buttons, dark cards |
-| `--ink-2` | `#2E3431` | body text |
-| `--muted` | `#5A605C` | meta text (passes 4.5:1 on paper) |
-| `--accent` | `#E4572E` | route lines, progress, play buttons (ink text on it) |
-| `--accent-strong` | `#C2410C` | filled badges with white text |
-| `--link` | `#B23A17` | links on paper |
-| `--teal` | `#1F5C5B` | letters, MTC, secondary data |
-| `--gold` | `#F2B705` | star icon (only on ink) |
-| `--dark` | `#0E1412` | replay background |
-| Area fills | `#CFE0D8`, `#F3D9B8`, `#F8C9B4` (+ strokes `#1F5C5B`, `#8C5428`, `#C2410C`) | area polygons, cycle per area |
+| Display (`--f-display`) | Young Serif 400 | Instrument Serif 400 |
+| Body (`--f-body`) | Literata 400/600, italic 400 | Instrument Sans 400 |
+| UI (`--f-ui`) | Figtree 500/600/700 | Instrument Sans 500/600 |
 
-The accent is a theme setting (Ember `#E4572E`, Teal `#1F7A78`, Navy `#3A5BA8`, Plum `#8E4A7E`,
-each with a darker partner for text-on-fill).
+## Hard constraints
 
-## Type
+- Phone body text ≥ 17px; no text under 14px anywhere.
+- Text contrast ≥ 4.5:1 (3:1 for headline-scale only). Touch targets ≥ 44px.
+- Privacy cues are words plus an icon, never colour alone.
+- No Church branding or logos.
 
-- Display: **Bricolage Grotesque** 700, tight tracking (−0.02 to −0.03em): H1 58–72px, H2 26–32px.
-- Body: **Inter** 400/500/600, 15–19px, line-height 1.55–1.7 for letters.
-- Data: **JetBrains Mono** 400/500, 11–13px: dates, week numbers, counts, coordinates, labels in caps.
+## Open items (from the handoff)
 
-## Components to build
-
-- Pill nav (active = ink fill), primary (ink) / secondary (sand) / accent buttons, 44px+ targets
-- Star badge (ink circle + gold star), Visibility chip (lock + "FAMILY ONLY")
-- Photo tile (rounded 6px, caption in mono on a dark bottom band)
-- Mission progress bar: one block per chapter (MTC + transfers), markers above (stars, halfway flag)
-- Stats strip (hairline grid)
-- Timeline row: date column · node (diamond = letter, dot = media, ring = milestone, star = hallmark) · card
-- Transfer header band
-- Hallmark card (dark, gold label)
-- Audio note player with waveform
-- Map legend, area list rows with color swatches, transfer scrubber with stars
-- Setup form sections, accent swatch radio group, live preview card
-- Studio inbox grid with selectable tiles, tag panel, export panel
+- Accent alternates in the Studio picker are placeholders and not contrast-tested yet.
+- "Let followers switch themes" is a design assumption, not yet in `PRODUCT_SPEC.md`.
+- Desktop Map, Timeline, Highlights, the whole-journey map and most Studio screens are not designed.

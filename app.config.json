@@ -1,0 +1,12 @@
+{
+  "$comment": "White-label settings. The only place the app name, bundle id and app-data folder are defined. Run `node scripts/sync-config.mjs` after editing (the dev/package scripts do this for you).",
+  "appName": "Footsteps",
+  "bundleId": "com.example.journeystudio",
+  "appDataFolder": "JourneyStudio",
+  "version": "0.1.0",
+  "publisher": "Example Publisher",
+  "defaultTheme": "keepsake",
+  "defaultAccent": null,
+  "defaultTemplate": "mission",
+  "updaterUrl": null
+}
