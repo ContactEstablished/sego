@@ -1,0 +1,45 @@
+{
+  "key": "mission",
+  "name": "Full-time mission",
+  "personTitles": ["Elder", "Sister"],
+  "lengthMonthsOptions": [24, 18],
+  "defaults": {
+    "lengthMonths": 24,
+    "chapterLengthWeeks": 6,
+    "entryWeekday": "Monday"
+  },
+  "terms": {
+    "journey": "mission",
+    "chapter": "transfer",
+    "chapters": "transfers",
+    "place": "area",
+    "places": "areas",
+    "entry": "letter",
+    "entries": "letters",
+    "entryDay": "P-day",
+    "companion": "companion",
+    "training": "MTC",
+    "trainingLong": "Missionary Training Center",
+    "homecoming": "homecoming",
+    "hallmark": "hallmark",
+    "hallmarks": "hallmarks"
+  },
+  "preChapters": [
+    { "kind": "Call", "name": "The call" },
+    { "kind": "Training", "name": "MTC" }
+  ],
+  "hallmarkTypes": [
+    { "key": "call-opened", "label": "Mission call opened", "starredByDefault": true },
+    { "key": "entered-training", "label": "Entered the MTC", "starredByDefault": false },
+    { "key": "arrived", "label": "Arrived in the mission", "starredByDefault": false },
+    { "key": "transfer", "label": "Transfer", "starredByDefault": false },
+    { "key": "new-companion", "label": "New companion", "starredByDefault": false },
+    { "key": "leadership-calling", "label": "Leadership calling", "starredByDefault": false },
+    { "key": "baptism", "label": "Baptism", "starredByDefault": true, "defaultVisibility": "Family" },
+    { "key": "holiday-call", "label": "Holiday call home", "starredByDefault": false },
+    { "key": "zone-conference", "label": "Zone conference", "starredByDefault": false },
+    { "key": "halfway", "label": "Halfway point", "starredByDefault": false, "computed": true },
+    { "key": "homecoming", "label": "Homecoming", "starredByDefault": true },
+    { "key": "custom", "label": "Custom", "starredByDefault": false }
+  ]
+}

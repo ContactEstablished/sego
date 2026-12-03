@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Local studio — import, tag, export</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#EFEBE2}
+a{color:#B23A17}a:hover{color:#7E2810}
+.ph{position:relative;overflow:hidden;border-radius:6px;background:#D7E0DC}
+.ph::before{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;background:#6F8279;clip-path:polygon(0 100%,0 55%,18% 30%,32% 52%,50% 10%,68% 48%,82% 32%,100% 58%,100% 100%)}
+.ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24%;background:#3E4F47}
+.ph.water{background:#DDE7EA}.ph.water::before{background:#9FB9C0;clip-path:polygon(0 100%,0 60%,100% 60%,100% 100%)}.ph.water::after{background:#2F5D6B}
+.ph.dusk{background:#E9B48A}.ph.dusk::before{background:#7B4B5A}.ph.dusk::after{background:#3A2A35}
+.ph.city{background:#C9D2DA}.ph.city::before{background:#55606B;clip-path:polygon(0 100%,0 40%,10% 40%,10% 20%,18% 20%,18% 50%,30% 50%,30% 8%,38% 8%,38% 45%,52% 45%,52% 25%,62% 25%,62% 55%,75% 55%,75% 15%,84% 15%,84% 48%,100% 48%,100% 100%)}.ph.city::after{background:#2C333A}
+.ph.warm{background:#F0D9B5}.ph.warm::before{background:#D59A62;clip-path:polygon(0 100%,0 70%,25% 52%,45% 64%,70% 40%,100% 62%,100% 100%)}.ph.warm::after{background:#8C5428}
+.ph .cap{position:absolute;left:6px;right:6px;bottom:5px;z-index:1;font:500 10px/1.2 'JetBrains Mono',monospace;color:#fff}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#EFEBE2;color:#1B1F1D;font-family:Inter,system-ui,sans-serif;display:flex;flex-wrap:wrap;align-items:stretch">
+
+  <nav aria-label="Studio" style="flex:1 1 210px;max-width:230px;box-sizing:border-box;background:#1B1F1D;color:#F4F1EA;padding:20px 14px;display:flex;flex-direction:column;gap:4px">
+    <span style="display:flex;align-items:center;gap:10px;padding:0 8px 6px;font:700 17px 'Bricolage Grotesque',sans-serif"><svg width="24" height="24" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="none" stroke="#F4F1EA" stroke-width="2"></circle><path d="M6 18c4-2 5-8 9-8s4 6 7 3" fill="none" stroke="#E4572E" stroke-width="2.5" stroke-linecap="round"></path></svg>Journey Studio</span>
+    <span style="padding:0 8px 16px;font:400 11px 'JetBrains Mono',monospace;color:#A9A396">Elder Whitaker</span>
+    <sc-for list="{{nav}}" as="n" hint-placeholder-count="7">
+      <a href="#" style="display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;background:{{n.bg}};color:#F4F1EA;text-decoration:none;font-size:15px;font-weight:500"><span>{{n.label}}</span><span style="font:400 12px 'JetBrains Mono',monospace;color:#C9C3B6">{{n.badge}}</span></a>
+    </sc-for>
+    <a href="MissionHome.dc.html" style="margin-top:auto;display:flex;align-items:center;min-height:44px;padding:0 12px;color:#F4A585;font-size:14px">Preview the site →</a>
+  </nav>
+
+  <main style="flex:999 1 720px;min-width:0;padding:24px 28px 40px;display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+      <h1 style="margin:0;font:700 32px/1.1 'Bricolage Grotesque',sans-serif;letter-spacing:-0.02em">Inbox</h1>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:10px;background:#fff;border:1px solid #DDD6C8;font:400 12px 'JetBrains Mono',monospace;color:#2E3431">
+        <span>~/Journeys/Elder Whitaker · 14.2 GB · localhost:5180</span>
+        <button type="button" style="min-height:36px;padding:0 12px;border-radius:8px;border:1px solid #CFC8B8;background:#F4F1EA;font:600 13px Inter,sans-serif;cursor:pointer">Open folder</button>
+      </div>
+    </div>
+
+    <section aria-label="Bring things in" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px">
+      <sc-for list="{{sources}}" as="s" hint-placeholder-count="4">
+        <div style="background:#fff;border:1px solid #DDD6C8;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px">
+          <span style="font:700 16px 'Bricolage Grotesque',sans-serif">{{s.title}}</span>
+          <span style="font:400 11px 'JetBrains Mono',monospace;color:#5A605C">{{s.status}}</span>
+          <button type="button" style="align-self:flex-start;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #1B1F1D;background:{{s.bg}};color:{{s.fg}};font:600 13px Inter,sans-serif;cursor:pointer">{{s.action}}</button>
+        </div>
+      </sc-for>
+    </section>
+
+    <section aria-label="Where locations come from" style="background:#fff;border:1px solid #DDD6C8;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;height:12px;border-radius:999px;overflow:hidden;gap:2px"><span style="flex:812;background:#1B1F1D"></span><span style="flex:448;background:#1F5C5B"></span><span style="flex:24;background:#E4572E"></span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px 22px;font:400 12px 'JetBrains Mono',monospace;color:#2E3431">
+        <span>■ 812 exact GPS</span><span style="color:#1F5C5B">■ 448 placed in the area he served that day</span><span style="color:#B23A17">■ 24 need a look</span>
+      </div>
+    </section>
+
+    <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+      <section aria-label="New items" style="flex:3 1 440px;min-width:0;background:#fff;border:1px solid #DDD6C8;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px">
+          <span style="font:700 18px 'Bricolage Grotesque',sans-serif">31 new · week of Nov 23 – 30</span>
+          <span style="font:500 12px 'JetBrains Mono',monospace;color:#B23A17">{{selCount}} selected</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:10px;background:#FBE3D8;font-size:13px;line-height:1.5">
+          <span style="font-weight:600">Looks like a baptism: 24 photos, Sat Nov 28, 18:05–19:20, at the San Manuel chapel</span>
+          <span style="color:#2E3431">Suggested: star as a hallmark, keep Family only, add to the Week 41 letter.</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px">
+          <sc-for list="{{thumbs}}" as="t" hint-placeholder-count="12">
+            <button type="button" aria-pressed="{{t.pressed}}" aria-label="{{t.aria}}" onClick="{{t.toggle}}" style="position:relative;padding:0;border:3px solid {{t.border}};border-radius:9px;background:transparent;cursor:pointer;height:92px;overflow:hidden">
+              <span class="ph {{t.cls}}" style="display:block;position:absolute;inset:0;border-radius:6px"><span class="cap">{{t.cap}}</span></span>
+              <sc-if value="{{t.star}}" hint-placeholder-val="{{false}}"><span style="position:absolute;top:5px;left:5px;z-index:2;width:22px;height:22px;border-radius:50%;background:#1B1F1D;display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="-8 -8 16 16" aria-hidden="true"><path d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" fill="#F2B705"></path></svg></span></sc-if>
+              <span style="position:absolute;top:5px;right:5px;z-index:2;width:18px;height:18px;border-radius:50%;background:{{t.dot}};border:2px solid #fff"></span>
+            </button>
+          </sc-for>
+        </div>
+      </section>
+
+      <aside style="flex:2 1 320px;min-width:0;display:flex;flex-direction:column;gap:16px">
+        <section aria-label="Tag selection" style="background:#fff;border:1px solid #DDD6C8;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:14px">
+          <span style="font:700 18px 'Bricolage Grotesque',sans-serif">Tag the {{selCount}} selected</span>
+          <button type="button" aria-pressed="{{starPressed}}" onClick="{{toggleStar}}" style="display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border-radius:999px;border:2px solid #1B1F1D;background:{{starBg}};color:{{starFg}};font:600 15px Inter,sans-serif;cursor:pointer"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><path d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" fill="#F2B705" stroke="#1B1F1D" stroke-width="1"></path></svg>{{starText}}</button>
+          <label style="display:flex;flex-direction:column;gap:6px;font:400 12px 'JetBrains Mono',monospace;color:#5A605C">Hallmark type
+            <select style="height:44px;border-radius:8px;border:1px solid #CFC8B8;background:#fff;padding:0 10px;font:500 15px Inter,sans-serif;color:#1B1F1D"><option>Baptism</option><option>Transfer</option><option>New companion</option><option>Leadership calling</option><option>Holiday call home</option><option>Zone conference</option><option>Custom…</option></select>
+          </label>
+          <fieldset style="margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:6px">
+            <legend style="font:400 12px 'JetBrains Mono',monospace;color:#5A605C;padding-bottom:6px">Who can see them</legend>
+            <div style="display:flex;padding:4px;border-radius:999px;background:#ECE7DC">
+              <sc-for list="{{vis}}" as="v" hint-placeholder-count="3">
+                <button type="button" role="radio" aria-checked="{{v.checked}}" onClick="{{v.pick}}" style="flex:1;min-height:40px;border:0;border-radius:999px;background:{{v.bg}};color:{{v.fg}};font:600 13px Inter,sans-serif;cursor:pointer">{{v.label}}</button>
+              </sc-for>
+            </div>
+          </fieldset>
+          <label style="display:flex;flex-direction:column;gap:6px;font:400 12px 'JetBrains Mono',monospace;color:#5A605C">Add to letter
+            <select style="height:44px;border-radius:8px;border:1px solid #CFC8B8;background:#fff;padding:0 10px;font:500 15px Inter,sans-serif;color:#1B1F1D"><option>Week 41 · Nov 30</option><option>Week 40 · Nov 23</option><option>No letter (photo set)</option></select>
+          </label>
+          <button type="button" style="min-height:46px;border-radius:999px;border:0;background:#E4572E;color:#1B1F1D;font:600 15px Inter,sans-serif;cursor:pointer">Apply</button>
+        </section>
+
+        <section aria-label="Export" style="background:#1B1F1D;color:#F4F1EA;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px">
+          <span style="font:700 18px 'Bricolage Grotesque',sans-serif">Build the site</span>
+          <span style="font-size:13px;line-height:1.55;color:#C9C3B6">Writes a static website into exports/. Copy it to any web host, a USB drive, or zip it and share.</span>
+          <label style="display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.4;cursor:pointer"><input type="radio" name="edition" defaultChecked="{{true}}" style="width:18px;height:18px;margin:1px 0 0;accent-color:#E4572E"><span><strong>Family edition</strong><br><span style="color:#C9C3B6">everything except Private</span></span></label>
+          <label style="display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.4;cursor:pointer"><input type="radio" name="edition" style="width:18px;height:18px;margin:1px 0 0;accent-color:#E4572E"><span><strong>Public edition</strong><br><span style="color:#C9C3B6">no Family-only items, faces blurred</span></span></label>
+          <span style="font:400 11px 'JetBrains Mono',monospace;color:#A9A396">Last build: Nov 30 · exports/family-2026-11-30 · 1.1 GB</span>
+          <button type="button" style="min-height:46px;border-radius:999px;border:0;background:#F4F1EA;color:#1B1F1D;font:600 15px Inter,sans-serif;cursor:pointer">Build Family edition</button>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sel: { 0: true, 1: true, 2: true, 3: true, 4: true, 5: true }, star: false, vis: 1 };
+  }
+  renderVals() {
+    const sel = this.state.sel;
+    const st = this.state.star;
+    const src = [
+      ['water', 'Nov 28 18:05'], ['water', 'Nov 28 18:12'], ['', 'Nov 28 18:20'], ['water', 'Nov 28 18:41'], ['city', 'Nov 28 19:02'], ['water', 'Nov 28 19:20'],
+      ['city', 'Nov 24 15:10'], ['city', 'Nov 24 15:14'], ['warm', 'Nov 26 20:30'], ['dusk', 'Nov 25 09:00'], ['', 'Nov 27 07:45'], ['city', 'Nov 29 10:00']
+    ];
+    const visDefs = ['Public', 'Family only', 'Private'];
+    const navItems = [['Inbox', '31'], ['Letters', '41'], ['Hallmarks', '★ 14'], ['Areas & transfers', '6'], ['People & privacy', ''], ['Export', ''], ['Settings', '']];
+    return {
+      thumbs: src.map(([cls, cap], i) => ({
+        cls: cls, cap: cap, aria: 'Photo from ' + cap,
+        pressed: sel[i] ? 'true' : 'false',
+        border: sel[i] ? '#E4572E' : 'transparent',
+        dot: sel[i] ? '#E4572E' : 'rgba(27,31,29,0.35)',
+        star: st && !!sel[i],
+        toggle: () => this.setState({ sel: Object.assign({}, sel, { [i]: !sel[i] }) })
+      })),
+      selCount: Object.keys(sel).filter((k) => sel[k]).length,
+      starPressed: st ? 'true' : 'false',
+      starBg: st ? '#1B1F1D' : '#fff',
+      starFg: st ? '#F4F1EA' : '#1B1F1D',
+      starText: st ? 'Starred as a hallmark' : 'Star as a hallmark',
+      toggleStar: () => this.setState({ star: !st }),
+      vis: visDefs.map((l, i) => ({ label: l, checked: i === this.state.vis ? 'true' : 'false', bg: i === this.state.vis ? '#1B1F1D' : 'transparent', fg: i === this.state.vis ? '#F4F1EA' : '#1B1F1D', pick: () => this.setState({ vis: i }) })),
+      sources: [
+        { title: 'Google Photos', status: 'last pick: today 09:12 · 31 items', action: 'Pick photos', bg: '#1B1F1D', fg: '#F4F1EA' },
+        { title: 'Takeout zip', status: 'last: Oct 2 · restored GPS for 640', action: 'Import zip…', bg: 'transparent', fg: '#1B1F1D' },
+        { title: 'Inbox folder', status: 'watching inbox/ · 0 waiting', action: 'Open inbox/', bg: 'transparent', fg: '#1B1F1D' },
+        { title: 'Weekly letter', status: 'Week 41 imported Nov 30', action: 'Paste or drop .eml', bg: 'transparent', fg: '#1B1F1D' }
+      ],
+      nav: navItems.map(([l, b]) => ({ label: l, badge: b, bg: l === 'Inbox' ? '#333936' : 'transparent' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

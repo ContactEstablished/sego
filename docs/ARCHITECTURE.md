@@ -1,0 +1,249 @@
+# Architecture — Journey Studio
+
+## 1. Decision summary
+
+| Layer | Choice | Why |
+|---|---|---|
+| Desktop shell | **Tauri 2** (Rust, thin) | Native window on Mac/Windows using the OS webview (WebView2 / WKWebView); real installers (`.dmg`, NSIS `.exe`); signing + notarization support; built-in updater; small footprint. The Rust code is a few hundred lines of glue. |
+| Backend | **.NET 10 + ASP.NET Core** (self-contained sidecar) | Owner's primary stack; mature libraries for the hard parts (HEIC decoding, EXIF, .eml parsing, Google OAuth, EF Core/SQLite). |
+| Database | **SQLite via EF Core** | Single file inside the library folder; zero setup. |
+| Frontend | **Vue 3 + Vite + TypeScript** | Owner knows Vue; same code builds the studio UI and the exported static site. |
+| Maps | **MapLibre GL JS + PMTiles** | Offline vector map from one file per city; no tile server or API key. |
+| Images | **Magick.NET** | Ships native ImageMagick (with libheif) for Windows and macOS: reads iPhone HEIC, writes JPEG/WebP. |
+
+### Alternatives considered
+
+- **Pure Rust (Tauri with a Rust backend):** smallest download, but HEIC needs libheif bundled per
+  OS, and the owner is far more productive in .NET. The download-size win doesn't matter for an app
+  that stores gigabytes of photos.
+- **Pure .NET with Photino or opening the default browser:** one toolchain, but the upstream
+  Photino native layer has had little release activity, and a browser-tab app with a hidden server
+  confuses non-technical users ("is it running? how do I quit?").
+- **Electron + .NET sidecar:** proven, but ships its own Chromium (~150 MB+). Fallback if Tauri's
+  system-webview approach causes problems.
+
+Because the UI is a normal web app served by the backend, the shell can be swapped
+(Tauri → Electron → plain browser) without touching the backend or frontend.
+
+## 2. Process model
+
+```
+┌──────────────────────────── Tauri app (Rust) ────────────────────────────┐
+│ - single-instance lock, menus, window state, updater                      │
+│ - spawns sidecar:  journey-api --port 0 --parent-pid <pid>                │
+│ - reads stdout line:  READY http://127.0.0.1:53817 token=<random>         │
+│ - navigates the webview to http://127.0.0.1:53817/?t=<token>              │
+│ - on quit: asks the sidecar to shut down (POST /api/system/shutdown),     │
+│   then kills it after a timeout                                           │
+└──────────────────────────────────────┬───────────────────────────────────┘
+                                       │ HTTP on loopback only
+┌──────────────────────────── journey-api (.NET) ──────────────────────────┐
+│ Kestrel on 127.0.0.1:<random>  ·  serves /api/* and the built Vue app     │
+│ Background workers (Channels + BackgroundService): import, thumbnails,    │
+│ Takeout reconcile, map download, export                                   │
+│ EF Core → <library>/journey.db                                            │
+│ Exits if the parent PID disappears                                        │
+└──────────────────────────────────────────────────────────────────────────┘
+```
+
+Security for a local server:
+- Bind to `127.0.0.1` only. Random port per launch.
+- Per-launch random token: the first request sets an HttpOnly, SameSite=Strict cookie; every
+  `/api/*` call requires it. Reject requests whose `Host` header isn't `127.0.0.1:<port>` or
+  `localhost:<port>` (DNS-rebinding defense).
+- No CORS.
+
+Dev mode: run the API and Vite dev server directly (no Tauri needed); Vite proxies `/api` to the
+API. A `--dev` flag on the API disables the token check for localhost.
+
+## 3. Repository layout
+
+```
+/
+├─ CLAUDE.md
+├─ README.md                 how to install (users) and how to develop (contributors)
+├─ app.config.json           white-label: appName, bundleId, defaultAccent, updater URL
+├─ apps/
+│  ├─ api/                   .NET solution (Journey.slnx)
+│  │  ├─ Journey.Api/        host: endpoints, static files, startup, sidecar handshake
+│  │  ├─ Journey.Core/       domain model, services, location rules, templates
+│  │  ├─ Journey.Data/       EF Core DbContext, migrations
+│  │  ├─ Journey.Ingest/     pipelines: inbox, picker, takeout, letters, derived images
+│  │  ├─ Journey.Export/     static site builder
+│  │  └─ tests/              xUnit projects
+│  ├─ web/                   Vue 3 + Vite + TS
+│  │  ├─ src/studio/         authoring app (entry: studio.html)
+│  │  ├─ src/site/           follower site (entry: index.html), static-data mode + API mode
+│  │  ├─ src/shared/         tokens, components, terminology helper, map components
+│  │  └─ e2e/                Playwright
+│  └─ desktop/               Tauri 2 project (src-tauri/), sidecar binaries copied here at build
+├─ templates/                mission.json, study-abroad.json, travel.json (terminology packs)
+├─ scripts/                  bootstrap, dev, package (ps1 + sh)
+├─ docs/
+└─ .github/workflows/        ci.yml (build+test), release.yml (installers)
+```
+
+## 4. Backend details
+
+Libraries: EF Core SQLite, Magick.NET (Q8, AnyCPU or per-RID), MetadataExtractor, MimeKit,
+Google.Apis.Auth, Serilog (rolling file in app-data `logs/`).
+
+- Minimal APIs grouped by feature. DTOs are records. Validation at the edge.
+- Background jobs: one `Channel<Job>` per job kind, processed by `BackgroundService`s. Jobs report
+  progress over Server-Sent Events (`/api/jobs/stream`) so the UI can show progress bars. Jobs are
+  cancellable and resumable (state persisted in an `ImportJob` table).
+- Startup: resolve the last-opened library from app-data settings; if none, the UI shows Setup.
+  Before migrating an existing `journey.db`, copy it to `journey.db.bak-<timestamp>`.
+- Time: store `TakenAtUtc` plus original offset minutes; Journey has an IANA time zone; display
+  in the journey's local time.
+
+### App-data vs library folder
+
+| Location | Contents |
+|---|---|
+| App-data (per OS: `%APPDATA%/JourneyStudio`, `~/Library/Application Support/JourneyStudio`) | list of known libraries, last opened, window state, logs, Data Protection keys, **OAuth tokens (encrypted)** |
+| Library folder (user-chosen) | `journey.db`, `originals/YYYY/MM/`, `derived/thumb/`, `derived/web/`, `inbox/`, `maps/`, `exports/`, `letters/` (raw .eml) |
+
+## 5. Data model (EF Core entities, first cut)
+
+- `Journey` (one row per library): Id, TemplateKey, PersonTitle, PersonName, JourneyName,
+  MainCity, HomeCity, StartDate, PlannedEndDate, TimeZoneId, ThemeJson, SiteTitle
+- `Area`: Id, Name, Color, PolygonGeoJson, CentroidLat/Lon
+- `Chapter`: Id, Kind (Call | Training | Transfer | Home | Custom), Number, Name, StartDate,
+  EndDate, AreaId?, Notes
+- `Person`: Id, DisplayName, Role (Companion | Leader | Member | Family | Other),
+  HideNameInPublic
+- `ChapterPerson`: ChapterId, PersonId, Role (Companion | Trainer | …)
+- `MediaItem`: Id, Sha256, RelativePath, OriginalFileName, Kind (Photo | Video | Audio), MimeType,
+  Width, Height, DurationMs, TakenAtUtc, TakenOffsetMinutes, Lat?, Lon?, LocationSource
+  (Exif | Takeout | Track | AreaByDate | Manual | None), Source (Inbox | Picker | Takeout |
+  Letter | Manual), GoogleMediaId?, Caption, Starred, Visibility (Public | Family | Private),
+  ImportedAtUtc, Hidden
+- `Letter`: Id, WeekNumber, PDayDate, Title, BodyMarkdown, ChapterId?, Visibility,
+  SourceRelativePath (.eml), ImportedAtUtc
+- `LetterMedia`: LetterId, MediaItemId, SortOrder, Role (Cover | Inline | Gallery)
+- `Hallmark`: Id, Type, CustomLabel?, Date, Title, Description, Starred, Visibility, ChapterId?,
+  LetterId?
+- `HallmarkMedia`: HallmarkId, MediaItemId, SortOrder
+- `ImportJob`: Id, Kind, Status, Progress, StartedAt, FinishedAt, Summary, Error
+- `Setting`: Key, Value (library-scoped settings)
+
+## 6. Ingest pipelines
+
+Common steps for every new file: hash → dedupe → copy into `originals/YYYY/MM/` (never move or
+edit the source) → read metadata (MetadataExtractor) → create `MediaItem` → enqueue derived images
+(Magick.NET: `thumb` 400px, `web` 2048px JPEG/WebP, auto-orient, strip metadata) → resolve location
+(section 7).
+
+- **Inbox folder:** `FileSystemWatcher` + periodic rescan; wait until the file size is stable before
+  importing; move nothing out of `inbox/` until the import succeeds, then move to
+  `inbox/.imported/` (or delete, per setting).
+- **Google Photos Picker:** desktop OAuth (loopback redirect + PKCE) via Google.Apis.Auth;
+  scope `photospicker.mediaitems.readonly`. Flow: create session → open `pickerUri` in the system
+  browser → poll the session until items are set → list media items (paged) → download each with
+  `baseUrl=d` (photos) or `=dv` (videos) **within 60 minutes** → common pipeline. Record
+  `GoogleMediaId`. Downloads contain no GPS; location falls back to section 7.
+- **Takeout zip:** stream the archive; for each media file find its JSON sidecar (handle the
+  known filename quirks: truncated names, `-edited`, `(1)` suffixes); match to existing items by
+  original filename + `photoTakenTime` (± 2 s); fill `Lat/Lon` from `geoData` (ignore 0,0) and
+  set `LocationSource = Takeout`; import unmatched files through the common pipeline.
+- **Letters:** paste (plain text/Markdown) or `.eml` via MimeKit → body to Markdown, attachments
+  to the common pipeline, P-day date → week number → chapter. Save the raw `.eml` under `letters/`.
+- **Video (later phase):** thumbnails and web transcodes need FFmpeg; bundle an LGPL build per OS
+  or make video thumbnails optional.
+
+## 7. Location resolution
+
+Order: EXIF → Takeout → GPX track (later) → **AreaByDate** (chapter covering the capture date →
+its area → point inside the polygon, flagged approximate) → Manual → None. Re-run resolution when
+Takeout is imported or areas/chapters change.
+
+## 8. Maps (offline)
+
+- During setup the backend downloads a city extract of the Protomaps basemap into
+  `maps/<city>.pmtiles`, using a bounding box around the main city (~10–20 MB). Options: bundle the
+  `pmtiles` CLI (BSD-3) per OS and run `pmtiles extract`, or implement range-request extraction in
+  C#. Decide in a spike.
+- Bundle MapLibre **glyphs and sprites** locally (Protomaps basemap assets) so nothing loads from
+  a CDN.
+- Serve `.pmtiles` with HTTP range support (`EnableRangeProcessing`).
+- Area polygons drawn with **terra-draw** (MapLibre adapter); stored as GeoJSON.
+- Show "© OpenStreetMap contributors" on every map (ODbL requirement).
+- A small world/regional extract (low zoom) covers the whole-journey view.
+
+## 9. Export (static site)
+
+`Journey.Export` writes `exports/<edition>-<yyyy-mm-dd>/`:
+
+```
+index.html, assets/          built from apps/web site entry
+data/journey.js              window.__JOURNEY__ = {...}  (JS, not JSON, so it opens from file://)
+data/letters/*.js            per-letter payloads, lazy-loaded
+media/w/<id>.jpg             web-size images, metadata stripped
+media/t/<id>.jpg             thumbnails
+maps/<city>.pmtiles          only when the target is a web host (range requests needed)
+```
+
+Edition filter (Family | Public) is applied **in the exporter**, which is the only place that
+reads Visibility for output. Coordinates are coarsened during export. The site falls back to a
+static map image when PMTiles can't be range-read (e.g. opened from a USB stick).
+
+Hosting is the user's choice (GitHub Pages, Netlify, Cloudflare Pages, a NAS, a USB stick).
+Document that a Family edition on a public host is only private if the host adds access control.
+
+## 10. Frontend
+
+- Vue 3 + Vite multi-page build: `studio.html` (served by the API in the app) and `index.html`
+  (the follower site, used both in-app preview via the API and in exports via static data).
+- `src/shared/tokens.css` — CSS custom properties from the theme (accent can change at runtime).
+- Fonts self-hosted via `@fontsource` packages: Bricolage Grotesque (display), Inter (body),
+  JetBrains Mono (dates/coordinates). All OFL.
+- Terminology: `useTerms()` composable reads the journey's template (`t('chapter')`).
+- Data access: a `SiteDataSource` interface with two implementations, `ApiSource` (in-app
+  preview) and `StaticSource` (exports).
+
+## 11. Desktop shell, packaging, updates
+
+- Tauri 2 app in `apps/desktop`. Sidecar: the .NET API published self-contained per target
+  (`win-x64`, `osx-arm64`, `osx-x64`), renamed with the Rust target-triple suffix and declared in
+  `bundle.externalBin`.
+- Windows: NSIS installer, **per-user install (no admin prompt)**; WebView2 is present on
+  Windows 10/11, with the bootstrapper as fallback.
+- macOS: `.dmg` with the `.app`; build arm64 and x64 (or a universal binary).
+- Updater: Tauri updater plugin with signed update manifests on GitHub Releases.
+- **Code signing is required for non-technical users.** macOS: Apple Developer ID + notarization.
+  Unsigned builds make users approve the app manually in System Settings.
+  Windows: a code-signing certificate or cloud signing service, otherwise SmartScreen warns.
+  Until signing is set up, document the manual steps for the two pilot families.
+- Single-instance: a second launch focuses the existing window.
+
+## 12. Scripts
+
+- `scripts/bootstrap.ps1` / `bootstrap.sh` — developer machine setup: check for and install the
+  .NET 10 SDK, Node LTS, Rust (rustup) and platform prerequisites (Xcode Command Line Tools on
+  macOS); then `dotnet restore`, `npm ci`, `cargo fetch`. Idempotent; prints what it changed.
+- `scripts/dev.*` — run API + Vite (browser dev) or `tauri dev` (full shell).
+- `scripts/package.*` — publish the sidecar for the current OS, build the web assets, run
+  `tauri build`, put installers in `dist/`.
+
+End users never run scripts: they download an installer, and the in-app **Setup** wizard does the
+first-run work (library folder, map download, connecting Google Photos).
+
+## 13. Testing
+
+- xUnit: domain rules (location resolution, week numbering, chapter lookup, export filtering,
+  coordinate coarsening, EXIF stripping), pipelines with fixture files (JPEG with GPS, HEIC,
+  Takeout sample with JSON sidecars, sample .eml).
+- Vitest: components and composables.
+- Playwright: setup wizard happy path, import from inbox, build export, open exported site.
+- CI matrix: Windows + macOS on every push; installers built on tags.
+
+## 14. Open questions / spikes
+
+1. Magick.NET HEIC decode on Windows **and** macOS (arm64 + x64) in a self-contained publish.
+2. PMTiles extract: bundled CLI vs C# implementation; extract size for a typical mission city.
+3. Tauri sidecar lifecycle on macOS (app quit, crash, sleep/wake) and the NSIS reinstall behavior
+   for sidecar binaries.
+4. Google OAuth for a distributed desktop app: verification requirements for the white-label
+   release; whether each distributor brings their own OAuth client.
+5. Secure token storage cross-platform (DPAPI / Keychain vs ASP.NET Data Protection).

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Areas map</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#F4F1EA}
+a{color:#B23A17}a:hover{color:#7E2810}
+.ph{position:relative;overflow:hidden;border-radius:6px;background:#D7E0DC}
+.ph::before{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;background:#6F8279;clip-path:polygon(0 100%,0 55%,18% 30%,32% 52%,50% 10%,68% 48%,82% 32%,100% 58%,100% 100%)}
+.ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24%;background:#3E4F47}
+.ph.water{background:#DDE7EA}.ph.water::before{background:#9FB9C0;clip-path:polygon(0 100%,0 60%,100% 60%,100% 100%)}.ph.water::after{background:#2F5D6B}
+.ph.city{background:#C9D2DA}.ph.city::before{background:#55606B;clip-path:polygon(0 100%,0 40%,10% 40%,10% 20%,18% 20%,18% 50%,30% 50%,30% 8%,38% 8%,38% 45%,52% 45%,52% 25%,62% 25%,62% 55%,75% 55%,75% 15%,84% 15%,84% 48%,100% 48%,100% 100%)}.ph.city::after{background:#2C333A}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#F4F1EA;color:#1B1F1D;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column">
+
+<header style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:14px 40px;border-bottom:1px solid #DDD6C8">
+  <a href="MissionHome.dc.html" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#1B1F1D;min-height:44px">
+    <svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="none" stroke="#1B1F1D" stroke-width="2"></circle><path d="M6 18c4-2 5-8 9-8s4 6 7 3" fill="none" stroke="#E4572E" stroke-width="2.5" stroke-linecap="round"></path><circle cx="22" cy="13" r="2.5" fill="#E4572E"></circle></svg>
+    <span style="display:flex;flex-direction:column;gap:3px"><span style="font:700 20px/1 'Bricolage Grotesque',sans-serif">Elder Whitaker</span><span style="font:400 11px/1 'JetBrains Mono',monospace;color:#5A605C">Mexico Puebla Mission</span></span>
+  </a>
+  <nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:4px;font-size:15px;font-weight:500">
+    <a href="MissionHome.dc.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;color:#1B1F1D;text-decoration:none">This week</a>
+    <a href="MissionMap.dc.html" aria-current="page" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#1B1F1D;color:#F4F1EA;text-decoration:none">Map</a>
+    <a href="MissionTimeline.dc.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;color:#1B1F1D;text-decoration:none">Timeline</a>
+    <a href="Letter.dc.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;color:#1B1F1D;text-decoration:none">Letters</a>
+    <a href="MissionReplay.dc.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;color:#1B1F1D;text-decoration:none">Highlights</a>
+  </nav>
+  <span style="display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:#E6E0D3;font:500 12px 'JetBrains Mono',monospace">FAMILY EDITION</span>
+</header>
+
+<div style="flex:1;display:flex;flex-wrap:wrap;align-items:stretch">
+  <aside style="flex:1 1 320px;max-width:380px;box-sizing:border-box;padding:24px;display:flex;flex-direction:column;gap:20px;border-right:1px solid #DDD6C8">
+    <h1 style="margin:0;font:700 28px/1.1 'Bricolage Grotesque',sans-serif;letter-spacing:-0.02em">Where he's served</h1>
+    <div role="group" aria-label="Map scale" style="display:flex;padding:4px;border-radius:999px;background:#E6E0D3">
+      <button type="button" aria-pressed="{{cityPressed}}" onClick="{{showCity}}" style="flex:1;min-height:40px;border:0;border-radius:999px;background:{{cityBg}};color:{{cityFg}};font:600 14px Inter,sans-serif;cursor:pointer">Puebla</button>
+      <button type="button" aria-pressed="{{tripPressed}}" onClick="{{showTrip}}" style="flex:1;min-height:40px;border:0;border-radius:999px;background:{{tripBg}};color:{{tripFg}};font:600 14px Inter,sans-serif;cursor:pointer">Whole journey</button>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <sc-for list="{{chips}}" as="c" hint-placeholder-count="3">
+        <button type="button" aria-pressed="{{c.pressed}}" onClick="{{c.toggle}}" style="min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #1B1F1D;background:{{c.bg}};color:{{c.fg}};font:500 14px Inter,sans-serif;cursor:pointer">{{c.label}}</button>
+      </sc-for>
+    </div>
+    <div style="display:flex;flex-direction:column">
+      <span style="font:400 12px 'JetBrains Mono',monospace;color:#5A605C;padding-bottom:6px">Areas · newest first</span>
+      <sc-for list="{{areas}}" as="a" hint-placeholder-count="4">
+        <button type="button" style="display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 10px;border:0;border-bottom:1px solid #DDD6C8;background:{{a.bg}};text-align:left;cursor:pointer;font-family:Inter,sans-serif;color:#1B1F1D">
+          <span style="flex:none;width:14px;height:14px;border-radius:4px;background:{{a.fill}};border:2px solid {{a.stroke}}"></span>
+          <span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:600">{{a.name}} <span style="font:400 11px 'JetBrains Mono',monospace;color:#5A605C">{{a.t}}</span></span><span style="font-size:13px;color:#4A504C">{{a.comp}}</span><span style="font:400 11px 'JetBrains Mono',monospace;color:#5A605C">{{a.dates}}</span></span>
+          <span style="font:500 12px 'JetBrains Mono',monospace;color:#2E3431">{{a.count}}</span>
+        </button>
+      </sc-for>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:10px;background:#ECE7DC;font-size:13px;line-height:1.45;color:#2E3431">
+      <span style="display:flex;align-items:center;gap:10px"><span style="flex:none;width:22px;height:22px;border-radius:50%;background:#1B1F1D;display:flex;align-items:center;justify-content:center"><svg width="13" height="13" viewBox="-8 -8 16 16" aria-hidden="true"><path d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" fill="#F2B705"></path></svg></span>Hallmark event (baptisms are starred)</span>
+      <span>Photos without GPS are placed in the area he was serving that day. Homes and the apartment are never pinned.</span>
+    </div>
+  </aside>
+
+  <section aria-label="Map" style="flex:999 1 560px;min-width:0;min-height:780px;position:relative;overflow:hidden;background:#EDE8DC">
+    <sc-if value="{{city}}" hint-placeholder-val="{{true}}">
+      <svg viewBox="0 0 800 560" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0" role="img" aria-label="Puebla with three areas served: Cholula, Amalucan and San Manuel, with photo counts and starred baptisms">
+        <defs><pattern id="mg" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#E2DACA" stroke-width="1"></path></pattern></defs>
+        <rect width="800" height="560" fill="#EDE8DC"></rect><rect width="800" height="560" fill="url(#mg)"></rect>
+        <path d="M80 0C150 110 190 200 230 300C260 380 280 460 320 560" fill="none" stroke="#B9CFCB" stroke-width="10" stroke-linecap="round"></path>
+        <path d="M140 290C140 170 260 90 400 90C540 90 660 170 660 290C660 410 540 490 400 490C260 490 140 410 140 290Z" fill="none" stroke="#fff" stroke-width="7"></path>
+        <path d="M0 300H800M400 0V560M120 540L720 60" stroke="#fff" stroke-width="4" fill="none"></path>
+        <path d="M40 180L200 150L240 260L210 360L60 380Z" fill="#F3D9B8" fill-opacity="0.9" stroke="#8C5428" stroke-width="2"></path>
+        <path d="M470 110L640 140L690 250L560 290L470 220Z" fill="#CFE0D8" fill-opacity="0.9" stroke="#1F5C5B" stroke-width="2"></path>
+        <path d="M360 320L500 300L560 400L470 470L350 440Z" fill="#F8C9B4" fill-opacity="0.95" stroke="#C2410C" stroke-width="3"></path>
+        <g font-family="JetBrains Mono, monospace" font-size="13" fill="#1B1F1D"><text x="64" y="200" font-weight="500">Cholula · T3–4</text><text x="486" y="132" font-weight="500">Amalucan · T1–2</text><text x="372" y="340" font-weight="500">San Manuel · T5–6</text><text x="350" y="236" fill="#5A605C">Centro</text></g>
+        <g fill="#1B1F1D" stroke="#F4F1EA" stroke-width="2"><circle cx="120" cy="270" r="20"></circle><circle cx="560" cy="200" r="19"></circle><circle cx="430" cy="385" r="21"></circle><circle cx="370" cy="260" r="13"></circle></g>
+        <g font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" fill="#fff" text-anchor="middle"><text x="120" y="274">388</text><text x="560" y="204">344</text><text x="430" y="389">402</text><text x="370" y="264">96</text></g>
+        <g><circle cx="600" cy="236" r="13" fill="#1B1F1D"></circle><path transform="translate(600 236)" d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" fill="#F2B705"></path></g>
+        <g><circle cx="170" cy="324" r="13" fill="#1B1F1D"></circle><path transform="translate(170 324)" d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" fill="#F2B705"></path></g>
+        <circle cx="490" cy="420" r="24" fill="#F2B705" fill-opacity="0.35"></circle>
+        <g><circle cx="490" cy="420" r="15" fill="#1B1F1D" stroke="#fff" stroke-width="2.5"></circle><path transform="translate(490 420) scale(1.2)" d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" fill="#F2B705"></path></g>
+      </svg>
+      <div style="position:absolute;left:63%;top:75%;transform:translate(-50%,calc(-100% - 30px));width:300px;max-width:80%;border-radius:12px;background:#fff;box-shadow:0 10px 30px rgba(27,31,29,0.18);padding:14px;display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><span style="font:700 18px/1.2 'Bricolage Grotesque',sans-serif">★ Javier's baptism</span><span style="font:400 11px 'JetBrains Mono',monospace;color:#5A605C">Sat, Nov 28</span></div>
+        <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px"><div class="ph water" style="height:54px"></div><div class="ph city" style="height:54px"></div><div class="ph water" style="height:54px"></div><div class="ph" style="height:54px"></div></div>
+        <span style="font:400 12px 'JetBrains Mono',monospace;color:#2E3431">San Manuel chapel · 24 photos · family only</span>
+        <a href="Letter.dc.html" style="display:inline-flex;align-items:center;justify-content:center;min-height:40px;border-radius:8px;background:#1B1F1D;color:#F4F1EA;text-decoration:none;font-weight:600;font-size:14px">Read the Week 41 letter</a>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{trip}}" hint-placeholder-val="{{false}}">
+      <svg viewBox="0 0 800 560" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0" role="img" aria-label="Whole journey: home in Mesa, Arizona, to the Mexico City MTC, to Puebla, with the planned return home">
+        <rect width="800" height="560" fill="#EDE8DC"></rect>
+        <path d="M0 0H120C140 120 200 200 260 300C300 370 380 430 470 480C520 510 560 540 600 560H0Z" fill="#CFDDDA"></path>
+        <path d="M800 140C700 160 640 220 620 300C610 350 640 380 680 390C740 400 780 380 800 360Z" fill="#CFDDDA"></path>
+        <path d="M150 200C260 210 360 230 470 260C530 270 600 250 660 210" fill="none" stroke="#B5AD9C" stroke-width="2" stroke-dasharray="2 6"></path>
+        <path d="M250 120C330 200 420 300 500 420" fill="none" stroke="#E4572E" stroke-width="3.5"></path>
+        <path d="M500 420C520 410 540 412 560 430" fill="none" stroke="#E4572E" stroke-width="3.5"></path>
+        <path d="M560 430C540 300 420 160 254 116" fill="none" stroke="#1B1F1D" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="6 6"></path>
+        <g fill="#F4F1EA" stroke="#1B1F1D" stroke-width="2.5"><circle cx="250" cy="120" r="7"></circle><circle cx="500" cy="420" r="7"></circle></g>
+        <circle cx="560" cy="430" r="16" fill="#E4572E" fill-opacity="0.25"></circle><circle cx="560" cy="430" r="8" fill="#E4572E" stroke="#fff" stroke-width="2.5"></circle>
+        <g font-family="JetBrains Mono, monospace" font-size="13" fill="#1B1F1D"><text x="190" y="102">Home · Mesa, AZ</text><text x="380" y="452">Mexico City MTC · 6 wks</text><text x="574" y="424" font-weight="500">Puebla · 20 months</text><text x="410" y="236" fill="#5A605C">home ~Feb 2028</text></g>
+      </svg>
+    </sc-if>
+
+    <div style="position:absolute;right:16px;top:16px;display:flex;flex-direction:column;gap:6px">
+      <button type="button" aria-label="Zoom in" style="width:44px;height:44px;border-radius:10px;border:1px solid #CFC8B8;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="#1B1F1D" stroke-width="2"></path></svg></button>
+      <button type="button" aria-label="Zoom out" style="width:44px;height:44px;border-radius:10px;border:1px solid #CFC8B8;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12" stroke="#1B1F1D" stroke-width="2"></path></svg></button>
+    </div>
+
+    <div style="position:absolute;left:16px;right:16px;bottom:16px;border-radius:12px;background:#F4F1EA;border:1px solid #DDD6C8;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+      <a href="MissionReplay.dc.html" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:#E4572E;color:#1B1F1D;text-decoration:none;font-weight:600;font-size:14px"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="#1B1F1D"></path></svg>Play the highlights</a>
+      <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:4px">
+        <div style="display:flex;align-items:flex-end;gap:4px;height:58px">
+          <sc-for list="{{transfers}}" as="t" hint-placeholder-count="17">
+            <div style="flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px">
+              <sc-if value="{{t.star}}" hint-placeholder-val="{{false}}"><svg width="12" height="12" viewBox="-8 -8 16 16" aria-label="Baptism"><path d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" fill="#B07D00"></path></svg></sc-if>
+              <span style="width:100%;height:{{t.h}}px;border-radius:2px;background:{{t.color}}"></span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:flex;justify-content:space-between;font:400 11px 'JetBrains Mono',monospace;color:#5A605C"><span>MTC</span><span>T1</span><span>T4</span><span>T6 · now</span><span>T10</span><span>T13</span><span>T16 · home</span></div>
+      </div>
+      <span style="font:400 11px 'JetBrains Mono',monospace;color:#5A605C">Map © OpenStreetMap contributors · stored offline</span>
+    </div>
+  </section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":860}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { view: 'city', on: { photos: true, letters: true, hallmarks: true } };
+  }
+  renderVals() {
+    const city = this.state.view === 'city';
+    const on = this.state.on;
+    const defs = [['photos', 'Photos'], ['letters', 'Letters'], ['hallmarks', '★ Hallmarks']];
+    const heights = [22, 30, 34, 26, 38, 30, 40];
+    const transfers = [];
+    for (let i = 0; i < 17; i++) {
+      transfers.push(i < 7 ? { h: heights[i], color: i === 6 ? '#E4572E' : '#1B1F1D', star: i === 2 || i === 4 || i === 6 } : { h: 5, color: '#DDD6C8', star: false });
+    }
+    return {
+      city: city,
+      trip: !city,
+      cityPressed: city ? 'true' : 'false',
+      tripPressed: city ? 'false' : 'true',
+      cityBg: city ? '#1B1F1D' : 'transparent',
+      cityFg: city ? '#F4F1EA' : '#1B1F1D',
+      tripBg: city ? 'transparent' : '#1B1F1D',
+      tripFg: city ? '#1B1F1D' : '#F4F1EA',
+      showCity: () => this.setState({ view: 'city' }),
+      showTrip: () => this.setState({ view: 'trip' }),
+      chips: defs.map(([k, label]) => ({
+        label: label,
+        pressed: on[k] ? 'true' : 'false',
+        bg: on[k] ? '#1B1F1D' : 'transparent',
+        fg: on[k] ? '#F4F1EA' : '#1B1F1D',
+        toggle: () => this.setState({ on: Object.assign({}, on, { [k]: !on[k] }) })
+      })),
+      transfers: transfers,
+      areas: [
+        { name: 'San Manuel', t: 'T5–6 · now', comp: 'Elder Park, then Elder Ortiz', dates: 'Sep 16 – today', count: '402', fill: '#F8C9B4', stroke: '#C2410C', bg: '#FBE3D8' },
+        { name: 'Cholula', t: 'T3–4', comp: 'Elder Fuentes', dates: 'Jun 24 – Sep 15', count: '388', fill: '#F3D9B8', stroke: '#8C5428', bg: 'transparent' },
+        { name: 'Amalucan', t: 'T1–2', comp: 'Elder Brown (trainer)', dates: 'Apr 1 – Jun 23', count: '344', fill: '#CFE0D8', stroke: '#1F5C5B', bg: 'transparent' },
+        { name: 'Mexico City MTC', t: 'training', comp: 'District of 8', dates: 'Feb 18 – Mar 31', count: '150', fill: '#E6E0D3', stroke: '#5A605C', bg: 'transparent' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

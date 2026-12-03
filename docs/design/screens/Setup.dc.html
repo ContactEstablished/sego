@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>First-run setup</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#EFEBE2}
+a{color:#B23A17}a:hover{color:#7E2810}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#EFEBE2;color:#1B1F1D;font-family:Inter,system-ui,sans-serif">
+
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:14px 32px;background:#1B1F1D;color:#F4F1EA">
+  <span style="display:flex;align-items:center;gap:10px;font:700 17px 'Bricolage Grotesque',sans-serif"><svg width="24" height="24" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="none" stroke="#F4F1EA" stroke-width="2"></circle><path d="M6 18c4-2 5-8 9-8s4 6 7 3" fill="none" stroke="#E4572E" stroke-width="2.5" stroke-linecap="round"></path></svg>Journey Studio · new journey</span>
+  <span style="font:400 12px 'JetBrains Mono',monospace;color:#C9C3B6">Running on this computer · localhost:5180 · nothing leaves it until you export</span>
+</div>
+
+<div style="max-width:1340px;margin:0 auto;padding:32px;display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+
+  <nav aria-label="Setup steps" style="flex:1 1 200px;max-width:220px;display:flex;flex-direction:column;gap:4px">
+    <sc-for list="{{steps}}" as="s" hint-placeholder-count="6">
+      <a href="#{{s.id}}" style="display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;border-radius:8px;background:{{s.bg}};color:#1B1F1D;text-decoration:none;font-size:15px;font-weight:500">
+        <span style="flex:none;width:24px;height:24px;border-radius:50%;background:{{s.dot}};color:{{s.dotFg}};display:flex;align-items:center;justify-content:center;font:500 12px 'JetBrains Mono',monospace">{{s.n}}</span>{{s.label}}
+      </a>
+    </sc-for>
+  </nav>
+
+  <main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px">
+    <h1 style="margin:0;font:700 34px/1.1 'Bricolage Grotesque',sans-serif;letter-spacing:-0.02em">Set up a journey</h1>
+
+    <section id="journey" style="background:#fff;border:1px solid #DDD6C8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:16px">
+      <h2 style="margin:0;font:700 20px 'Bricolage Grotesque',sans-serif">1 · The journey</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px">
+        <label style="display:flex;flex-direction:column;gap:6px;font:400 12px 'JetBrains Mono',monospace;color:#5A605C">Template
+          <select style="height:44px;border-radius:8px;border:1px solid #CFC8B8;background:#fff;padding:0 10px;font:500 15px Inter,sans-serif;color:#1B1F1D"><option>Full-time mission</option><option>Study abroad</option><option>Travel</option><option>Custom</option></select>
+        </label>
+        <label style="display:flex;flex-direction:column;gap:6px;font:400 12px 'JetBrains Mono',monospace;color:#5A605C">Title
+          <select style="height:44px;border-radius:8px;border:1px solid #CFC8B8;background:#fff;padding:0 10px;font:500 15px Inter,sans-serif;color:#1B1F1D"><option>Elder</option><option>Sister</option></select>
+        </label>
+        <label style="display:flex;flex-direction:column;gap:6px;font:400 12px 'JetBrains Mono',monospace;color:#5A605C">Last name
+          <input type="text" defaultValue="Whitaker" style="height:44px;border-radius:8px;border:1px solid #CFC8B8;padding:0 12px;font:400 15px Inter,sans-serif;color:#1B1F1D">
+        </label>
+        <label style="display:flex;flex-direction:column;gap:6px;font:400 12px 'JetBrains Mono',monospace;color:#5A605C">Mission
+          <input type="text" defaultValue="Mexico Puebla Mission" style="height:44px;border-radius:8px;border:1px solid #CFC8B8;padding:0 12px;font:400 15px Inter,sans-serif;color:#1B1F1D">
+        </label>
+        <label style="display:flex;flex-direction:column;gap:6px;font:400 12px 'JetBrains Mono',monospace;color:#5A605C">Main city
+          <input type="text" defaultValue="Puebla, Mexico" style="height:44px;border-radius:8px;border:1px solid #CFC8B8;padding:0 12px;font:400 15px Inter,sans-serif;color:#1B1F1D">
+        </label>
+        <label style="display:flex;flex-direction:column;gap:6px;font:400 12px 'JetBrains Mono',monospace;color:#5A605C">Home
+          <input type="text" defaultValue="Mesa, Arizona" style="height:44px;border-radius:8px;border:1px solid #CFC8B8;padding:0 12px;font:400 15px Inter,sans-serif;color:#1B1F1D">
+        </label>
+        <label style="display:flex;flex-direction:column;gap:6px;font:400 12px 'JetBrains Mono',monospace;color:#5A605C">Entered the MTC
+          <input type="text" defaultValue="Feb 18, 2026" style="height:44px;border-radius:8px;border:1px solid #CFC8B8;padding:0 12px;font:400 15px Inter,sans-serif;color:#1B1F1D">
+        </label>
+        <label style="display:flex;flex-direction:column;gap:6px;font:400 12px 'JetBrains Mono',monospace;color:#5A605C">Length
+          <select style="height:44px;border-radius:8px;border:1px solid #CFC8B8;background:#fff;padding:0 10px;font:500 15px Inter,sans-serif;color:#1B1F1D"><option>24 months</option><option>18 months</option></select>
+        </label>
+        <label style="display:flex;flex-direction:column;gap:6px;font:400 12px 'JetBrains Mono',monospace;color:#5A605C">Transfer length
+          <select style="height:44px;border-radius:8px;border:1px solid #CFC8B8;background:#fff;padding:0 10px;font:500 15px Inter,sans-serif;color:#1B1F1D"><option>6 weeks</option><option>Custom dates</option></select>
+        </label>
+      </div>
+      <span style="font-size:13px;color:#4A504C">Time zone set from the city: America/Mexico_City. Every date shows in his local time.</span>
+    </section>
+
+    <section id="library" style="background:#fff;border:1px solid #DDD6C8;border-radius:14px;padding:22px;display:flex;flex-wrap:wrap;gap:20px">
+      <div style="flex:1 1 300px;display:flex;flex-direction:column;gap:12px">
+        <h2 style="margin:0;font:700 20px 'Bricolage Grotesque',sans-serif">2 · Library folder</h2>
+        <span style="font-size:14px;line-height:1.55;color:#2E3431">Everything lives in this one folder: the database, every original photo, the offline map and your exports. Copy the folder to back up or move the whole journey.</span>
+        <div style="display:flex;gap:8px">
+          <input type="text" aria-label="Library folder path" defaultValue="~/Journeys/Elder Whitaker" style="flex:1;min-width:0;height:44px;border-radius:8px;border:1px solid #CFC8B8;padding:0 12px;font:400 14px 'JetBrains Mono',monospace;color:#1B1F1D">
+          <button type="button" style="min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid #1B1F1D;background:transparent;font:600 14px Inter,sans-serif;cursor:pointer">Choose…</button>
+        </div>
+      </div>
+      <pre style="flex:1 1 260px;margin:0;padding:14px 16px;border-radius:10px;background:#F4F1EA;font:400 13px/1.7 'JetBrains Mono',monospace;color:#2E3431;white-space:pre">Elder Whitaker/
+├─ journey.db        SQLite
+├─ originals/2026/   untouched files
+├─ derived/          thumbs + web sizes
+├─ inbox/            drop photos here
+├─ maps/puebla.pmtiles   12 MB
+└─ exports/          finished sites</pre>
+    </section>
+
+    <section id="map" style="background:#fff;border:1px solid #DDD6C8;border-radius:14px;padding:22px;display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+      <div style="flex:1 1 360px;display:flex;flex-direction:column;gap:8px">
+        <h2 style="margin:0;font:700 20px 'Bricolage Grotesque',sans-serif">3 · Offline map</h2>
+        <span style="font-size:14px;line-height:1.55;color:#2E3431">A street map of the Puebla area, saved into the library so the map works with no map service. Then draw the boundary of each area he serves.</span>
+        <span style="font:400 12px 'JetBrains Mono',monospace;color:#5A605C">OpenStreetMap data · credit shown on every map</span>
+      </div>
+      <span style="display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:#DCEBE3;color:#1F5C3A;font:500 12px 'JetBrains Mono',monospace">SAVED · 12 MB</span>
+      <a href="MissionMap.dc.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#1B1F1D;color:#F4F1EA;text-decoration:none;font-weight:600;font-size:14px">Draw areas</a>
+    </section>
+
+    <section id="sources" style="background:#fff;border:1px solid #DDD6C8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px">
+      <h2 style="margin:0;font:700 20px 'Bricolage Grotesque',sans-serif">4 · Where photos and letters come from</h2>
+      <sc-for list="{{sources}}" as="s" hint-placeholder-count="4">
+        <label style="display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border-radius:10px;border:1px solid #E6E0D3;cursor:pointer">
+          <input type="checkbox" defaultChecked="{{s.on}}" style="width:20px;height:20px;margin:2px 0 0;accent-color:#1B1F1D">
+          <span style="display:flex;flex-direction:column;gap:3px"><span style="font:600 15px Inter,sans-serif">{{s.title}}</span><span style="font-size:13px;line-height:1.5;color:#4A504C">{{s.desc}}</span></span>
+        </label>
+      </sc-for>
+    </section>
+
+    <section id="look" style="background:#fff;border:1px solid #DDD6C8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:14px">
+      <h2 style="margin:0;font:700 20px 'Bricolage Grotesque',sans-serif">5 · Name and look</h2>
+      <label style="display:flex;flex-direction:column;gap:6px;font:400 12px 'JetBrains Mono',monospace;color:#5A605C">Site title
+        <input type="text" defaultValue="Elder Whitaker · Mexico Puebla Mission" style="height:44px;border-radius:8px;border:1px solid #CFC8B8;padding:0 12px;font:400 15px Inter,sans-serif;color:#1B1F1D">
+      </label>
+      <div role="radiogroup" aria-label="Accent color" style="display:flex;flex-wrap:wrap;gap:10px">
+        <sc-for list="{{swatches}}" as="w" hint-placeholder-count="4">
+          <button type="button" role="radio" aria-checked="{{w.checked}}" onClick="{{w.pick}}" style="display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border-radius:999px;border:2px solid {{w.ring}};background:#fff;font:500 14px Inter,sans-serif;color:#1B1F1D;cursor:pointer"><span style="width:26px;height:26px;border-radius:50%;background:{{w.hex}}"></span>{{w.name}}</button>
+        </sc-for>
+      </div>
+    </section>
+
+    <section id="privacy" style="background:#fff;border:1px solid #DDD6C8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px">
+      <h2 style="margin:0;font:700 20px 'Bricolage Grotesque',sans-serif">6 · Privacy defaults</h2>
+      <sc-for list="{{privacy}}" as="p" hint-placeholder-count="4">
+        <label style="display:flex;align-items:center;gap:12px;min-height:40px;font-size:15px;cursor:pointer">
+          <input type="checkbox" defaultChecked="{{true}}" style="width:20px;height:20px;margin:0;accent-color:#1B1F1D">{{p}}
+        </label>
+      </sc-for>
+    </section>
+
+    <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end">
+      <a href="MissionStudio.dc.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:#1B1F1D;color:#F4F1EA;text-decoration:none;font-weight:600">Save and open the studio</a>
+    </div>
+  </main>
+
+  <aside aria-label="Live preview" style="flex:1 1 300px;max-width:360px;display:flex;flex-direction:column;gap:10px">
+    <span style="font:400 12px 'JetBrains Mono',monospace;color:#5A605C">PREVIEW · what family will see</span>
+    <div style="border-radius:14px;overflow:hidden;border:1px solid #DDD6C8;background:#F4F1EA">
+      <div style="display:flex;align-items:center;gap:10px;padding:14px;border-bottom:1px solid #DDD6C8">
+        <svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="none" stroke="#1B1F1D" stroke-width="2"></circle><path d="M6 18c4-2 5-8 9-8s4 6 7 3" fill="none" stroke="{{accent}}" stroke-width="2.5" stroke-linecap="round"></path><circle cx="22" cy="13" r="2.5" fill="{{accent}}"></circle></svg>
+        <span style="display:flex;flex-direction:column;gap:2px"><span style="font:700 16px/1 'Bricolage Grotesque',sans-serif">Elder Whitaker</span><span style="font:400 10px 'JetBrains Mono',monospace;color:#5A605C">Mexico Puebla Mission</span></span>
+      </div>
+      <div style="padding:16px;display:flex;flex-direction:column;gap:12px">
+        <span style="align-self:flex-start;padding:5px 10px;border-radius:999px;background:{{accentDark}};color:#fff;font:500 11px 'JetBrains Mono',monospace">WEEK 41 · MONTH 10 OF 24</span>
+        <span style="font:700 24px/1.1 'Bricolage Grotesque',sans-serif">A baptism, a flooded street, and tamales</span>
+        <div style="display:flex;gap:3px;height:10px"><span style="flex:6;border-radius:2px;background:#1F5C5B"></span><span style="flex:30;border-radius:2px;background:{{accent}}"></span><span style="flex:68;border-radius:2px;background:#E6E0D3"></span></div>
+        <span style="display:flex;align-items:center;gap:8px;font-size:14px"><span style="width:24px;height:24px;border-radius:50%;background:#1B1F1D;display:flex;align-items:center;justify-content:center"><svg width="13" height="13" viewBox="-8 -8 16 16" aria-hidden="true"><path d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" fill="#F2B705"></path></svg></span>Javier's baptism · Nov 28</span>
+        <span style="display:inline-flex;align-self:flex-start;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:#1B1F1D;color:#F4F1EA;font-weight:600;font-size:14px">Read this week's letter</span>
+      </div>
+    </div>
+    <span style="font-size:13px;line-height:1.5;color:#4A504C">Words like “transfer”, “area” and “P-day” come from the template, so the same app works for any missionary, or any other kind of journey.</span>
+  </aside>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2420}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { accent: 0 };
+  }
+  renderVals() {
+    const sw = [
+      { name: 'Ember', hex: '#E4572E', dark: '#C2410C' },
+      { name: 'Teal', hex: '#1F7A78', dark: '#1F5C5B' },
+      { name: 'Navy', hex: '#3A5BA8', dark: '#2B4C9B' },
+      { name: 'Plum', hex: '#8E4A7E', dark: '#7A3E6B' }
+    ];
+    const a = sw[this.state.accent];
+    const steps = [['journey', 'The journey'], ['library', 'Library folder'], ['map', 'Offline map'], ['sources', 'Sources'], ['look', 'Name and look'], ['privacy', 'Privacy']];
+    return {
+      accent: a.hex,
+      accentDark: a.dark,
+      swatches: sw.map((w, i) => ({ name: w.name, hex: w.hex, checked: i === this.state.accent ? 'true' : 'false', ring: i === this.state.accent ? '#1B1F1D' : '#E6E0D3', pick: () => this.setState({ accent: i }) })),
+      steps: steps.map(([id, label], i) => ({ id: id, label: label, n: i < 3 ? '✓' : String(i + 1), bg: i === 3 ? '#fff' : 'transparent', dot: i < 3 ? '#1F5C5B' : i === 3 ? '#1B1F1D' : '#DDD6C8', dotFg: i < 4 ? '#fff' : '#1B1F1D' })),
+      sources: [
+        { on: true, title: 'Google Photos (picker)', desc: 'He or you pick new photos or a shared album; originals are copied into the library. Google removes GPS from these copies.' },
+        { on: true, title: 'Google Takeout archives', desc: 'Import a Takeout zip from disk to restore the original GPS for photos already in the library.' },
+        { on: true, title: 'Inbox folder', desc: 'Anything dropped into inbox/ (phone exports, emailed attachments) is imported with its own location data intact.' },
+        { on: true, title: 'Weekly letters', desc: 'Paste the P-day email or drop the .eml file. It becomes a draft letter matched to that week.' }
+      ],
+      privacy: [
+        'Baptism photos start as Family only',
+        'Blur faces in the Public edition',
+        'Show places at neighborhood level, never exact spots',
+        'Never pin the apartment or members’ homes'
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
