@@ -1,0 +1,37 @@
+{
+  "name": "@journey/web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "build:sidecar": "vite build --outDir ../api/Journey.Api/wwwroot --emptyOutDir",
+    "typecheck": "vue-tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource/figtree": "^5.3.0",
+    "@fontsource/instrument-sans": "^5.3.0",
+    "@fontsource/instrument-serif": "^5.3.0",
+    "@fontsource/literata": "^5.3.0",
+    "@fontsource/young-serif": "^5.3.0",
+    "@tauri-apps/plugin-dialog": "^2.9.0",
+    "pinia": "^4.1.0",
+    "vue": "^3.5.47",
+    "vue-router": "^5.6.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "@vue/test-utils": "^2.6.0",
+    "happy-dom": "^21.0.4",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.3.14"
+  }
+}

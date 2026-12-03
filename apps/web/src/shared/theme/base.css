@@ -1,0 +1,79 @@
+/* Base styles shared by Studio and the follower site. Components read tokens only (tokens.css). */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; color-scheme: light; }
+html[data-theme="starlight"] { color-scheme: dark; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 400 18px/1.6 var(--f-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (min-width: 1024px) {
+  body { font-size: 19px; }
+}
+
+h1, h2, h3 { font-family: var(--f-display); font-weight: 400; text-wrap: balance; margin: 0; }
+h1 { font-size: calc(30px * var(--scale)); line-height: 1.1; }
+h2 { font-size: calc(27px * var(--scale)); line-height: 1.12; }
+h3 { font-size: calc(21px * var(--scale)); line-height: 1.2; }
+
+a { color: var(--accent-text); }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.eyebrow {
+  font: 700 14px/1.2 var(--f-ui);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.secondary { font: 500 15px/1.4 var(--f-ui); color: var(--ink-2); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 54px; padding: 0 22px;
+  border-radius: var(--r-btn);
+  font: var(--w-strong) 18px/1 var(--f-ui);
+  cursor: pointer; text-decoration: none;
+  border: 1.5px solid transparent;
+}
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-secondary { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  padding: 20px;
+}
+@media (min-width: 1024px) { .card { padding: 26px; } }
+
+.field { display: grid; gap: 6px; }
+.field label { font: 600 16px/1.3 var(--f-ui); }
+.field .hint { font: 500 15px/1.4 var(--f-ui); color: var(--ink-2); }
+.input {
+  min-height: 52px; padding: 0 14px;
+  background: var(--card); color: var(--ink);
+  border: 1.5px solid var(--line); border-radius: var(--r-btn);
+  font: 500 17px/1.2 var(--f-ui);
+  width: 100%;
+}
+.input:focus { border-color: var(--accent); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --tilt: 0; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
