@@ -11,6 +11,11 @@ using Microsoft.AspNetCore.Hosting.Server.Features;
 using Microsoft.Extensions.FileProviders;
 using Serilog;
 
+if (args.Length > 0 && args[0] == "--self-test")
+{
+    return SelfTest.Run(args);
+}
+
 var options = SidecarOptions.Parse(args);
 
 var builder = WebApplication.CreateBuilder(new WebApplicationOptions
@@ -83,5 +88,6 @@ Console.Out.Flush();
 
 await app.WaitForShutdownAsync();
 await Log.CloseAndFlushAsync();
+return 0;
 
 public partial class Program;
