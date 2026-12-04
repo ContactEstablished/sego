@@ -207,7 +207,9 @@ Document that a Family edition on a public host is only private if the host adds
 
 - Tauri 2 app in `apps/desktop`. Sidecar: the .NET API published self-contained per target
   (`win-x64`, `osx-arm64`, `osx-x64`), renamed with the Rust target-triple suffix and declared in
-  `bundle.externalBin`.
+  `bundle.externalBin`. It is a **single-file** publish with native libraries self-extracted and
+  the built Vue app embedded, because `externalBin` ships exactly one file (see
+  `decisions/002-magick-heic-sidecar.md`). Built by `scripts/build-sidecar.mjs`.
 - Windows: NSIS installer, **per-user install (no admin prompt)**; WebView2 is present on
   Windows 10/11, with the bootstrapper as fallback.
 - macOS: `.dmg` with the `.app`; build arm64 and x64 (or a universal binary).

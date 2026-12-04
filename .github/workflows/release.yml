@@ -1,0 +1,110 @@
+name: Release
+
+# Builds installers for every supported target when a version tag is pushed (e.g. v0.2.0) and
+# uploads them as workflow artifacts. Signing, notarization and publishing a GitHub Release are
+# stubbed below — see docs/decisions/004-signing.md.
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  installers:
+    name: Installer (${{ matrix.target }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+          - os: macos-latest
+            target: aarch64-apple-darwin
+          - os: macos-latest
+            target: x86_64-apple-darwin
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_NOLOGO: '1'
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/desktop/src-tauri -> target
+          key: ${{ matrix.target }}
+
+      - run: npm ci
+
+      - name: Check the tag matches app.config.json
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          want="$(node -p "require('./app.config.json').version")"
+          [[ "${GITHUB_REF_NAME#v}" == "$want" ]] || { echo "Tag $GITHUB_REF_NAME doesn't match app.config.json version $want"; exit 1; }
+
+      # ------------------------------------------------------------------------------------------
+      # TODO(signing, Phase 7): macOS — import the Developer ID certificate and notarize.
+      # Tauri reads these env vars during `tauri build` and signs the .app *and* the sidecar.
+      # Secrets to create in the repo settings:
+      #   APPLE_CERTIFICATE            base64 of the Developer ID Application .p12
+      #   APPLE_CERTIFICATE_PASSWORD   password for that .p12
+      #   APPLE_SIGNING_IDENTITY       e.g. "Developer ID Application: Name (TEAMID)"
+      #   APPLE_ID, APPLE_PASSWORD     Apple ID + app-specific password for notarization
+      #   APPLE_TEAM_ID                10-character team id
+      # Then add to the "Build installer" step:
+      #   env:
+      #     APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+      #     APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+      #     APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+      #     APPLE_ID: ${{ secrets.APPLE_ID }}
+      #     APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+      #     APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      # ------------------------------------------------------------------------------------------
+      # TODO(signing, Phase 7): Windows — sign the installer, the app exe and the sidecar.
+      # Either a certificate file:
+      #   WINDOWS_CERTIFICATE           base64 of the code-signing .pfx
+      #   WINDOWS_CERTIFICATE_PASSWORD  its password
+      #   (import it, then set bundle.windows.certificateThumbprint in tauri.conf.json)
+      # or Azure Trusted Signing (no hardware token needed):
+      #   AZURE_TENANT_ID, AZURE_CLIENT_ID, AZURE_CLIENT_SECRET
+      #   (set bundle.windows.signCommand to call `trusted-signing-cli`)
+      # ------------------------------------------------------------------------------------------
+      # TODO(updater, Phase 7): signed update manifests for the Tauri updater plugin:
+      #   TAURI_SIGNING_PRIVATE_KEY, TAURI_SIGNING_PRIVATE_KEY_PASSWORD
+      # ------------------------------------------------------------------------------------------
+
+      - name: Build installer (unsigned)
+        run: node scripts/package.mjs --target ${{ matrix.target }}
+        env:
+          CI: 'true'
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v7
+        with:
+          name: installer-${{ matrix.target }}
+          path: dist/*
+          if-no-files-found: error
+
+  # TODO(Phase 7): publish a draft GitHub Release with the installers and latest.json for the
+  # updater. Needs `permissions: contents: write` and e.g. softprops/action-gh-release.

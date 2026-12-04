@@ -65,13 +65,31 @@ check what's current when adding a dependency.
 
 ## Commands
 
-_(Fill in during Phase 0 once the scaffold exists.)_
+All commands run from the repo root. `.sh` and `.ps1` versions behave the same; the shared logic
+lives in `scripts/*.mjs`.
 
-- Bootstrap a dev machine: `scripts/bootstrap.ps1` (Windows) / `scripts/bootstrap.sh` (macOS)
-- Run everything in dev: `scripts/dev.ps1` / `scripts/dev.sh`
-- Backend tests: `dotnet test`
-- Frontend tests: `npm test --prefix apps/web`
-- Build an installer locally: `scripts/package.ps1` / `scripts/package.sh`
+- Bootstrap a dev machine (idempotent; `-CheckOnly` / `--check-only` just reports):
+  `./scripts/bootstrap.ps1` (Windows, winget) / `scripts/bootstrap.sh` (macOS, official installers)
+- Run in dev:
+  - `./scripts/dev.ps1` / `scripts/dev.sh` — browser mode: API `--dev` on :5421 + Vite on :5420,
+    opens `http://localhost:5420/studio.html` (site: `/index.html`). Dev app-data: `.local/dev-appdata`.
+  - `... tauri` — same, inside the Tauri window (hot reload; the shell doesn't spawn the sidecar).
+  - `... sidecar` — the real desktop flow: builds the sidecar, `tauri dev` launches it.
+- Backend tests: `dotnet test --solution apps/api/Journey.slnx` (add `-c Release` for CI's
+  warnings-as-errors build). Uses Microsoft.Testing.Platform (set in `global.json`).
+- Frontend: `npm test --workspace apps/web` (Vitest), `npm run typecheck --workspace apps/web`,
+  `npm run e2e --workspace apps/web` (Playwright; starts the API and Vite itself).
+- Desktop shell tests: `cargo test` in `apps/desktop/src-tauri`.
+- Build the sidecar only: `node scripts/build-sidecar.mjs` (web → embedded `wwwroot` →
+  single-file publish → `apps/desktop/src-tauri/binaries/journey-api-<triple>`).
+- Sidecar self-test (HEIC + metadata, from the published binary):
+  `<binary> --self-test <image> <outDir>`
+- Build an installer locally: `./scripts/package.ps1` / `scripts/package.sh` → `dist/`
+  (unsigned; see `docs/decisions/004-signing.md`).
+- After editing `app.config.json`: `node scripts/sync-config.mjs` (dev/package do it for you).
+- New EF migration: `dotnet ef migrations add <Name> --project apps/api/Journey.Data
+  --startup-project apps/api/Journey.Data --output-dir Migrations` (after `dotnet tool restore`).
+- Regenerate image fixtures (optional, needs `uv`): `uv run scripts/fixtures/make_fixtures.py`
 
 ## Working style for this repo
 

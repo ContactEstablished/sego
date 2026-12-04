@@ -13,5 +13,17 @@ app's Setup wizard walks you through the rest.
 
 ## For developers
 
-See `CLAUDE.md` (Commands section) for bootstrap, dev, test and packaging commands, and `docs/` for
-the product spec, architecture, roadmap and design references.
+```powershell
+./scripts/bootstrap.ps1     # Windows: .NET 10, Node LTS, Rust, MSVC build tools, WebView2 (winget)
+./scripts/dev.ps1           # API + Vite in the browser; add 'tauri' or 'sidecar' for the desktop window
+./scripts/package.ps1       # unsigned installer in dist/
+```
+
+```bash
+scripts/bootstrap.sh        # macOS: Xcode CLT, .NET 10, Node LTS, Rust (official installers, no Homebrew)
+scripts/dev.sh
+scripts/package.sh
+```
+
+More commands are in `CLAUDE.md` (Commands section). The product spec, architecture, roadmap and
+design references are in `docs/`; decisions and spike results are in `docs/decisions/`.
