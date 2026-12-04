@@ -1,0 +1,31 @@
+[package]
+name = "journey-desktop"
+version = "0.1.0"
+description = "Desktop shell for Journey Studio"
+edition = "2021"
+rust-version = "1.85"
+publish = false
+
+[lib]
+name = "journey_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.8", features = [] }
+
+[dependencies]
+tauri = { version = "2.13", features = [] }
+tauri-plugin-shell = "2.6"
+tauri-plugin-dialog = "2.9"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+tauri-plugin-single-instance = "2.5"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

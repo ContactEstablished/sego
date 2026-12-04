@@ -63,16 +63,17 @@ app.UseMiddleware<LocalAccessMiddleware>();
 
 // The built Vue app is embedded in the executable (see Journey.Api.csproj).
 var ui = new ManifestEmbeddedFileProvider(typeof(Program).Assembly, "wwwroot");
-app.UseDefaultFiles(new DefaultFilesOptions { FileProvider = ui, DefaultFileNames = ["studio.html"] });
 app.UseStaticFiles(new StaticFileOptions { FileProvider = ui });
 
 app.MapSystemEndpoints();
 app.MapTemplateEndpoints();
 app.MapLibraryEndpoints();
 
-app.MapGet("/", () => Results.Text(
-    "The app's screens haven't been built into this copy. Developers: run scripts/dev to use the Vite dev server.",
-    "text/plain"));
+app.MapGet("/", () => ui.GetFileInfo("studio.html").Exists
+    ? Results.Redirect("/studio.html")
+    : Results.Text(
+        "The app's screens haven't been built into this copy. Developers: run scripts/dev to use the Vite dev server.",
+        "text/plain"));
 
 await app.Services.GetRequiredService<LibrarySession>().TryOpenLastAsync(CancellationToken.None);
 

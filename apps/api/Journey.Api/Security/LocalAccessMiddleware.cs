@@ -12,7 +12,7 @@ namespace Journey.Api.Security;
 /// In <c>--dev</c> mode (browser development through the Vite proxy) the token is not required and any
 /// localhost port is accepted.
 /// </summary>
-public sealed class LocalAccessMiddleware(RequestDelegate next, LaunchToken token, SidecarOptions options, IServer server)
+public sealed class LocalAccessMiddleware(RequestDelegate next, LaunchToken token, SidecarOptions options, IServer server, ILogger<LocalAccessMiddleware> logger)
 {
     private int? _boundPort;
 
@@ -40,6 +40,7 @@ public sealed class LocalAccessMiddleware(RequestDelegate next, LaunchToken toke
             var query = QueryString.Create(context.Request.Query
                 .Where(kv => kv.Key != LaunchToken.QueryName)
                 .SelectMany(kv => kv.Value.Select(v => new KeyValuePair<string, string?>(kv.Key, v))));
+            logger.LogInformation("Window connected with the launch token; cookie issued.");
             context.Response.Redirect(context.Request.PathBase + context.Request.Path + query);
             return;
         }

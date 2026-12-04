@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Starting…</title>
+    <style>
+      /* Shown for the second or two while the background service starts. Keepsake colours, system fonts. */
+      html, body { height: 100%; margin: 0; }
+      body {
+        display: grid; place-items: center; background: #FAF4EA; color: #2A211C;
+        font: 500 18px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      main { text-align: center; max-width: 520px; padding: 24px; }
+      svg { width: 72px; height: 72px; color: #A4472F; }
+      h1 { font: 400 28px/1.2 Georgia, serif; margin: 16px 0 8px; }
+      p { margin: 0; color: #5F5148; }
+      .error h1 { color: #7A2E1B; }
+      .dots::after { content: ''; animation: dots 1.4s steps(4, end) infinite; }
+      @keyframes dots { 0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; } }
+      @media (prefers-reduced-motion: reduce) { .dots::after { animation: none; content: '…'; } }
+    </style>
+  </head>
+  <body>
+    <main id="main" role="status" aria-live="polite">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="13" cy="50" r="5" fill="currentColor" /><circle cx="27" cy="41" r="6" fill="currentColor" />
+        <circle cx="43" cy="30" r="7" fill="currentColor" />
+        <g transform="translate(51 14) scale(1.5)"><path d="M0-7L2.1-2.6 6.7-2.2 3.4 1.2 4.3 5.7 0 3.4-4.3 5.7-3.4 1.2-6.7-2.2-2.1-2.6Z" fill="#E3B341" stroke="#2A211C" stroke-width=".8" /></g>
+      </svg>
+      <h1 id="title">Opening<span class="dots"></span></h1>
+      <p id="detail">Getting everything ready.</p>
+    </main>
+    <script>
+      // Called by the desktop shell if the background service can't start.
+      window.showStartupError = function (title, detail) {
+        document.getElementById('main').className = 'error'
+        document.getElementById('title').textContent = title
+        document.getElementById('detail').textContent = detail
+      }
+    </script>
+  </body>
+</html>
