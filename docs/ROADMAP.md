@@ -52,13 +52,44 @@ Acceptance criteria:
 8. **Tests:** unit tests for the pipeline, API tests for import/dedupe/media updates, Playwright:
    drop a photo into the inbox → it appears → star it. CI green on both OSes.
 
-Deferred: "looks like a baptism" suggestions, baptism → Family-only and "add to letter" (Phase 2;
-they need hallmarks and letters); AreaByDate location (Phase 3); video thumbnails (FFmpeg, later);
-WebP derived images (decide at export); a "delete from inbox instead of moving" setting.
+Deferred: baptism → Family-only and "add to letter" (Phase 2; they need hallmarks and letters);
+"looks like a baptism" suggestions (Later: they need time/place clusters); AreaByDate location
+(Phase 3); video thumbnails (FFmpeg, later); WebP derived images (decide at export); a "delete from
+inbox instead of moving" setting.
 
 ## Phase 2 — Letters and hallmarks
 Paste/.eml letters, week numbering, attach media, hallmarks CRUD with types from the template.
 Site pages: Timeline (with filters) and Letter.
+
+Acceptance criteria:
+1. **Letter intake:** paste text, or an `.eml` (dropped on the window, chosen with a button, or put
+   in `inbox/`). Subject → title, sent date (in the journey's zone) → P-day date, text body (HTML-only
+   mail converted to Markdown) → body. Image/audio/video attachments go through the common pipeline
+   (`MediaSource.Letter`); inline (`cid:`) images stay in place as `![caption](media:<id>)`. The raw
+   `.eml` is copied unchanged to `letters/YYYY/`; the same file twice (by `Letter.SourceSha256`) opens
+   the existing letter.
+2. **Week and chapter:** week number from the P-day date (same numbering as the Inbox) and the
+   chapter covering that date (Transfer preferred); both editable.
+3. **Letter editor:** title, date, body, visibility; attach library media, reorder, insert a photo
+   at the cursor; preview as followers see it.
+4. **Hallmarks:** add/edit/delete; types from the template (+ Custom label); star/unstar; link media
+   and a letter. New hallmarks take `starredByDefault` / `defaultVisibility` from the template.
+5. **Inbox actions** on a selection: "Make a hallmark…" (type; date from the photos) and "Add to
+   letter…" (that week's letter suggested).
+6. **Baptism rule in code** (`Journey.Core`): linking media to a hallmark whose type has a
+   `defaultVisibility` lowers Public media to it; Private stays Private; the author may raise it later.
+7. **Site (in-app preview via the API):** Timeline grouped by chapter, newest first, filters
+   Everything / Letters only / Hallmarks only, plus photo days not in a letter or hallmark, plus the
+   computed halfway point; Letter page with inline photos, hallmark block, voice note (attached audio),
+   "All N photos from this week", prev/next. A "Letters" tab opens the Timeline on Letters only.
+   One edition filter in `Journey.Core` (Family / Public; hidden media and Private never shown; names
+   hidden in Public) is used by the preview now and the exporter in Phase 4.
+8. **Tests:** unit (.eml parsing, week/chapter lookup, baptism rule, edition filter), API, Playwright:
+   paste a letter → attach a photo → make it a baptism → photo becomes Family → shown on the Timeline
+   and hidden in the Public preview. CI green on both OSes.
+
+Deferred: area name and map link on the Letter page (Phase 3); "Replay from this week" (Phase 6);
+a styled "Spiritual thought" block (blockquotes render as quotes for now); static export (Phase 4).
 
 ## Phase 3 — Areas and the map
 Offline map download, area drawing (terra-draw), AreaByDate location resolution, Map page (city +

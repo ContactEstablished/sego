@@ -120,7 +120,8 @@ Google.Apis.Auth, Serilog (rolling file in app-data `logs/`).
   Letter | Manual), GoogleMediaId?, Caption, Starred, Visibility (Public | Family | Private),
   ImportedAtUtc, Hidden
 - `Letter`: Id, WeekNumber, PDayDate, Title, BodyMarkdown, ChapterId?, Visibility,
-  SourceRelativePath (.eml), ImportedAtUtc
+  SourceRelativePath (.eml), SourceSha256? (unique: the same .eml twice opens the existing letter),
+  ImportedAtUtc. Photos inside the body are written `![caption](media:<id>)`.
 - `LetterMedia`: LetterId, MediaItemId, SortOrder, Role (Cover | Inline | Gallery)
 - `Hallmark`: Id, Type, CustomLabel?, Date, Title, Description, Starred, Visibility, ChapterId?,
   LetterId?
@@ -156,7 +157,8 @@ Code: `Journey.Ingest` (`MediaImporter`, `DerivedImages`), jobs in `Journey.Api/
   original filename + `photoTakenTime` (± 2 s); fill `Lat/Lon` from `geoData` (ignore 0,0) and
   set `LocationSource = Takeout`; import unmatched files through the common pipeline.
 - **Letters:** paste (plain text/Markdown) or `.eml` via MimeKit → body to Markdown, attachments
-  to the common pipeline, P-day date → week number → chapter. Save the raw `.eml` under `letters/`.
+  to the common pipeline, P-day date → week number → chapter. Save the raw `.eml` under `letters/YYYY/`. Inline `cid:`
+  images become `media:<id>` references in place. An `.eml` dropped in `inbox/` becomes a letter.
 - **Video (later phase):** thumbnails and web transcodes need FFmpeg; bundle an LGPL build per OS
   or make video thumbnails optional.
 
@@ -192,8 +194,10 @@ media/t/<id>.jpg             thumbnails
 maps/<city>.pmtiles          only when the target is a web host (range requests needed)
 ```
 
-Edition filter (Family | Public) is applied **in the exporter**, which is the only place that
-reads Visibility for output. Coordinates are coarsened during export. The site falls back to a
+The edition filter (Family | Public) lives in `Journey.Core` (`EditionFilter`) and is the only code
+that reads Visibility for output: the in-app site preview (`/api/site/*`) and the exporter both go
+through it. Public shows Public items only; Family shows Public + Family; Private and hidden media
+are never shown; names flagged "hide in public" are dropped from the Public edition. Coordinates are coarsened during export. The site falls back to a
 static map image when PMTiles can't be range-read (e.g. opened from a USB stick).
 
 Hosting is the user's choice (GitHub Pages, Netlify, Cloudflare Pages, a NAS, a USB stick).
@@ -209,7 +213,10 @@ Document that a Family edition on a public host is only private if the host adds
   Instrument Serif, Instrument Sans (Starlight). All OFL.
 - Terminology: `useTerms()` composable reads the journey's template (`t('chapter')`).
 - Data access: a `SiteDataSource` interface with two implementations, `ApiSource` (in-app
-  preview) and `StaticSource` (exports).
+  preview, Phase 2) and `StaticSource` (exports, Phase 4).
+- Letter bodies are Markdown rendered with `markdown-it` with raw HTML **off**, so text from an
+  email can never inject markup or scripts; `media:<id>` image references resolve through the
+  data source.
 
 ## 11. Desktop shell, packaging, updates
 
