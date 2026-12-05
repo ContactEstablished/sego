@@ -10,6 +10,7 @@ import { isDesktop, pickFolder } from '@shared/composables/useDesktop'
 import { useTerms, type JourneyTemplate } from '@shared/terms/useTerms'
 import { useLibraryStore } from '../libraryStore'
 import { suggestLibraryPath } from '../setup/suggestLibraryPath'
+import MapDownloadPanel from '../components/MapDownloadPanel.vue'
 
 const router = useRouter()
 const library = useLibraryStore()
@@ -24,6 +25,7 @@ const steps = computed(() => [
   { n: 6, label: 'Privacy' },
 ])
 const step = ref(1)
+const mapReady = ref(false)
 
 const templates = ref<{ key: string; name: string }[]>([])
 const timeZones = (() => {
@@ -270,7 +272,23 @@ async function submitLibrary() {
         </div>
       </form>
 
-      <!-- Steps 3-6: later phases -->
+      <!-- Step 3: the offline map (can be skipped and done later from Areas & transfers). -->
+      <section v-else-if="step === 3" class="step">
+        <p class="eyebrow">Step 3 of 6</p>
+        <h1>{{ steps[2]?.label }}</h1>
+        <p class="secondary">
+          The map of the {{ t('places') }} is downloaded once and then works without the internet. You can also do this later.
+        </p>
+        <div class="card">
+          <MapDownloadPanel @done="mapReady = true" />
+        </div>
+        <div class="footer">
+          <button type="button" class="btn btn-secondary" @click="step++">{{ mapReady ? 'Next' : 'Skip for now' }}</button>
+          <button type="button" class="btn btn-primary" @click="router.push('/inbox')">Go to the Inbox</button>
+        </div>
+      </section>
+
+      <!-- Steps 4-6: later phases -->
       <section v-else class="step">
         <p class="eyebrow">Step {{ step }} of 6</p>
         <h1>{{ steps[step - 1]?.label }}</h1>

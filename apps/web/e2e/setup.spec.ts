@@ -18,7 +18,9 @@ test('first run: journey details, then create a library', async ({ page }) => {
   await page.getByLabel('New library folder').fill(process.env.E2E_LIBRARY_ROOT!)
   await page.getByRole('button', { name: 'Create library' }).click()
 
-  await expect(page.getByText('Your library is ready at')).toBeVisible()
+  // Step 3 is the offline map; it can be skipped and done later.
+  await expect(page.getByRole('heading', { level: 1, name: 'Offline map' })).toBeVisible()
+  await expect(page.getByLabel('Main city of the mission')).toBeVisible()
   await page.getByRole('button', { name: 'Go to the Inbox' }).click()
   await expect(page).toHaveURL(/#\/inbox/)
   await expect(page.getByRole('navigation', { name: 'Studio' })).toContainText('Letters')

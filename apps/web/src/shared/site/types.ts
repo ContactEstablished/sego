@@ -26,6 +26,13 @@ export interface SiteChapter {
   startDate: string
   endDate: string | null
   people: { name: string; role: ChapterPersonRole }[]
+  areaId: string | null
+  placeName: string | null
+}
+
+export interface SiteAreaRef {
+  id: string
+  name: string
 }
 
 export interface SiteMedia {
@@ -105,6 +112,100 @@ export interface SiteLetter {
   previous: SiteLetterLink | null
   next: SiteLetterLink | null
   nextExpected: string | null
+  area: SiteAreaRef | null
+}
+
+// ---- Map page. Coordinates are already coarsened (about 1 km) by the site builder. ----
+
+export interface SiteMapFile {
+  id: string
+  kind: 'City' | 'Overview'
+  minLon: number
+  minLat: number
+  maxLon: number
+  maxLat: number
+  maxZoom: number
+}
+
+export interface SiteAreaCount {
+  chapterId: string | null
+  photos: number
+  videos: number
+}
+
+export interface SiteArea {
+  id: string
+  name: string
+  color: string
+  polygonGeoJson: string
+  lat: number
+  lon: number
+  chapterIds: string[]
+  counts: SiteAreaCount[]
+}
+
+export interface SitePhotoCluster {
+  lat: number
+  lon: number
+  chapterId: string | null
+  photos: number
+  videos: number
+  cover: SiteMedia
+}
+
+export interface SiteMapHallmark {
+  id: string
+  label: string
+  title: string
+  date: string
+  lat: number
+  lon: number
+  chapterId: string | null
+  letterKey: string | null
+  photos: number
+  visibility: Visibility
+  areaName: string | null
+}
+
+export interface SiteMapLetter {
+  key: string
+  week: number
+  title: string
+  pDayDate: string
+  chapterId: string | null
+  areaId: string
+}
+
+export interface SiteRoutePoint {
+  kind: 'home' | 'place' | 'city' | 'return'
+  name: string
+  lat: number
+  lon: number
+  date: string | null
+  chapterId: string | null
+  planned: boolean
+}
+
+export interface SiteChapterStat {
+  chapterId: string
+  photos: number
+  letters: number
+  starredHallmarks: number
+}
+
+export interface SiteMap {
+  journey: SiteJourney
+  chapters: SiteChapter[]
+  chapterStats: SiteChapterStat[]
+  areas: SiteArea[]
+  photos: SitePhotoCluster[]
+  hallmarks: SiteMapHallmark[]
+  letters: SiteMapLetter[]
+  route: SiteRoutePoint[]
+  city: SiteMapFile | null
+  overview: SiteMapFile | null
+  cityLat: number | null
+  cityLon: number | null
 }
 
 export type MediaSize = 'thumb' | 'web' | 'original'
@@ -114,5 +215,8 @@ export interface SiteDataSource {
   readonly edition: Edition
   timeline(): Promise<SiteTimeline>
   letter(key: string): Promise<SiteLetter>
+  map(): Promise<SiteMap>
   mediaUrl(id: string, size: MediaSize): string
+  /** Where the map viewer reads an offline map file (range requests). */
+  mapFileUrl(file: SiteMapFile): string
 }

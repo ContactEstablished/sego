@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { api, toUserError, UserFacingError } from '@shared/api/client'
-import type { HallmarkSaved, Letter, LetterSummary, MediaItem, MediaUpdate, Visibility } from '@shared/api/types'
+import type { Area, Coverage, HallmarkSaved, Letter, LetterSummary, MediaItem, MediaUpdate, Visibility } from '@shared/api/types'
 import { useJobs } from '@shared/composables/useJobs'
 import { isDesktop, onDesktopDrop, pickFiles } from '@shared/composables/useDesktop'
 import { useTerms } from '@shared/terms/useTerms'
@@ -56,9 +56,14 @@ const recentFinished = computed(() => {
 
 watch(single, (item) => { captionDraft.value = item?.caption ?? '' })
 
+const coverage = ref<Coverage | null>(null)
+
 async function load() {
   try {
-    items.value = await api.get<MediaItem[]>(`/api/media${showHidden.value ? '?includeHidden=true' : ''}`)
+    ;[items.value, coverage.value] = await Promise.all([
+      api.get<MediaItem[]>(`/api/media${showHidden.value ? '?includeHidden=true' : ''}`),
+      api.get<Coverage>('/api/media/coverage'),
+    ])
     selection.value = prune(order.value, selection.value)
     error.value = null
   } catch (e) {
@@ -102,7 +107,9 @@ async function saveCaption() {
 }
 
 // "Make a hallmark…" and "Add to letter…" for the current selection.
-const action = ref<'hallmark' | 'letter' | null>(null)
+const action = ref<'hallmark' | 'letter' | 'place' | null>(null)
+const areas = ref<Area[]>([])
+const areaChoice = ref<string>('')
 const notice = ref('')
 const hallmarkTypes = computed(() => pickableHallmarkTypes(template.value))
 const hallmarkDraft = ref({ type: '', title: '', date: '' })
@@ -117,9 +124,18 @@ const suggestedLetters = computed(() => letters.value.filter((l) => l.weekNumber
 
 watch(() => selection.value.selected.size, () => { action.value = null })
 
-async function openAction(kind: 'hallmark' | 'letter') {
+async function openAction(kind: 'hallmark' | 'letter' | 'place') {
   notice.value = ''
   action.value = action.value === kind ? null : kind
+  if (kind === 'place') {
+    try {
+      areas.value = await api.get<Area[]>('/api/areas')
+      areaChoice.value = areas.value[0]?.id ?? 'auto'
+    } catch (e) {
+      error.value = toUserError(e)
+    }
+    return
+  }
   if (kind === 'hallmark') {
     hallmarkDraft.value = { type: hallmarkTypes.value[0]?.key ?? 'custom', title: '', date: selectionWeek.value?.date ?? new Date().toISOString().slice(0, 10) }
   }
@@ -170,6 +186,39 @@ async function addToLetter() {
     error.value = toUserError(e)
   } finally {
     busy.value = false
+  }
+}
+
+/** "Place in area…": the author's choice beats placement by date; "auto" goes back to it. */
+async function placeInArea() {
+  busy.value = true
+  try {
+    const areaId = areaChoice.value === 'auto' ? null : areaChoice.value
+    coverage.value = await api.post<Coverage>('/api/media/place', { ids: [...selection.value.selected], areaId })
+    const name = areas.value.find((a) => a.id === areaId)?.name
+    notice.value = name ? `Placed in ${name}. Photos with their own GPS location keep it.` : 'Placed by date again.'
+    action.value = null
+    error.value = null
+    await load()
+  } catch (e) {
+    error.value = toUserError(e)
+  } finally {
+    busy.value = false
+  }
+}
+
+function locationText(m: MediaItem): string {
+  switch (m.locationSource) {
+    case 'Exif':
+    case 'Takeout':
+    case 'Track':
+      return 'Location from the camera.'
+    case 'AreaByDate':
+      return `Placed in the ${t('place')} served that day (approximate).`
+    case 'Manual':
+      return 'Placed by you.'
+    default:
+      return `No location yet. Use “Place in ${t('place')}…”, or set the ${t('place')} for that ${t('chapter')} on ${t('places', { capitalize: true })} & ${t('chapters')}.`
   }
 }
 
@@ -320,6 +369,10 @@ function tileLabel(m: MediaItem): string {
           <span class="secondary">{{ items.length }} item{{ items.length === 1 ? '' : 's' }}</span>
           <label class="check"><input v-model="showHidden" type="checkbox" /> Show hidden</label>
         </div>
+        <p v-if="coverage && items.length" class="secondary coverage">
+          Location: {{ coverage.exact }} from the camera · {{ coverage.byArea + coverage.manual }} placed by {{ t('place') }}
+          · <strong>{{ coverage.needsReview }} not placed yet</strong>
+        </p>
 
         <p v-if="loading" class="secondary">Loading…</p>
         <div v-else-if="items.length === 0" class="card empty">
@@ -375,6 +428,7 @@ function tileLabel(m: MediaItem): string {
               <label for="caption">Caption</label>
               <textarea id="caption" v-model="captionDraft" class="input" rows="3" maxlength="2000" @blur="saveCaption" />
               <span class="hint">{{ single.originalFileName }}</span>
+              <span class="hint">{{ locationText(single) }}</span>
             </div>
 
             <div class="row">
@@ -384,7 +438,24 @@ function tileLabel(m: MediaItem): string {
               <button type="button" class="btn btn-secondary wide" :aria-expanded="action === 'letter'" @click="openAction('letter')">
                 Add to {{ t('entry') }}…
               </button>
+              <button type="button" class="btn btn-secondary wide" :aria-expanded="action === 'place'" @click="openAction('place')">
+                Place in {{ t('place') }}…
+              </button>
             </div>
+
+            <form v-if="action === 'place'" class="sub" :aria-label="`Place in ${t('place')}`" @submit.prevent="placeInArea">
+              <div class="field">
+                <label for="place-area">Which {{ t('place') }}</label>
+                <select id="place-area" v-model="areaChoice" class="input">
+                  <option v-for="a in areas" :key="a.id" :value="a.id">{{ a.name }}</option>
+                  <option value="auto">Automatic: the {{ t('place') }} served that day</option>
+                </select>
+                <span v-if="areas.length === 0" class="hint">
+                  Draw {{ t('places') }} on the <RouterLink to="/areas">{{ t('places', { capitalize: true }) }} &amp; {{ t('chapters') }}</RouterLink> page first.
+                </span>
+              </div>
+              <button type="submit" class="btn btn-primary wide" :disabled="busy">Place</button>
+            </form>
 
             <form v-if="action === 'hallmark'" class="sub" :aria-label="`Make a ${t('hallmark')}`" @submit.prevent="makeHallmark">
               <div class="field">
@@ -483,6 +554,7 @@ progress { width: 100%; height: 10px; accent-color: var(--accent); }
 .row { display: flex; gap: 8px; flex-wrap: wrap; }
 .sub { display: grid; gap: 10px; padding: 12px; border: 1.5px solid var(--line); border-radius: var(--r-btn); }
 .notice { margin: 0; }
+.coverage { margin: 0 0 8px; }
 .drop-overlay {
   position: fixed; inset: 0; display: grid; place-items: center; background: color-mix(in srgb, var(--page) 70%, transparent);
   border: 4px dashed var(--accent); z-index: 50; pointer-events: none;

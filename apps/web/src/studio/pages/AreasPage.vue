@@ -1,26 +1,42 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref } from 'vue'
 import { api, toUserError, type UserFacingError } from '@shared/api/client'
-import type { Chapter, ChapterInput, ChapterPersonRole, Person } from '@shared/api/types'
+import type { Area, Chapter, ChapterInput, ChapterPersonRole, MapsStatus, Person, Place } from '@shared/api/types'
 import { useTerms } from '@shared/terms/useTerms'
 import { CHAPTER_KINDS, CHAPTER_PERSON_ROLES, chapterKindLabel, chapterPersonRoleLabel } from '../people/labels'
+import AreaMapEditor from '../areas/AreaMapEditor.vue'
+import MapDownloadPanel from '../components/MapDownloadPanel.vue'
+import PlacePicker from '../components/PlacePicker.vue'
 
 const { t, template } = useTerms()
 
 const chapters = ref<Chapter[]>([])
 const people = ref<Person[]>([])
+const areas = ref<Area[]>([])
+const maps = ref<MapsStatus | null>(null)
+const changingMap = ref(false)
 const loading = ref(true)
 const error = ref<UserFacingError | null>(null)
 /** Id of the chapter being edited, or 'new' for the add form. */
 const editing = ref<string | null>(null)
 const confirmDeleteId = ref<string | null>(null)
-const draft = reactive<ChapterInput>({ kind: 'Transfer', number: null, name: '', startDate: '', endDate: null, notes: null, people: [] })
+const draft = reactive<ChapterInput>({
+  kind: 'Transfer', number: null, name: '', startDate: '', endDate: null, notes: null, people: [],
+  areaId: null, placeName: null, placeLat: null, placeLon: null,
+})
 
 const peopleById = computed(() => new Map(people.value.map((p) => [p.id, p])))
+const areasById = computed(() => new Map(areas.value.map((a) => [a.id, a])))
+const cityFile = computed(() => maps.value?.files.find((f) => f.kind === 'City') ?? null)
 
 async function load() {
   try {
-    ;[chapters.value, people.value] = await Promise.all([api.get<Chapter[]>('/api/chapters'), api.get<Person[]>('/api/people')])
+    ;[chapters.value, people.value, areas.value, maps.value] = await Promise.all([
+      api.get<Chapter[]>('/api/chapters'),
+      api.get<Person[]>('/api/people'),
+      api.get<Area[]>('/api/areas'),
+      api.get<MapsStatus>('/api/maps'),
+    ])
     error.value = null
   } catch (e) {
     error.value = toUserError(e)
@@ -29,8 +45,25 @@ async function load() {
   }
 }
 
-function fill(src: ChapterInput) {
-  Object.assign(draft, { ...src, people: src.people.map((p) => ({ ...p })) })
+function fill(src: Partial<ChapterInput> & Pick<ChapterInput, 'people'>) {
+  Object.assign(draft, { areaId: null, placeName: null, placeLat: null, placeLon: null, ...src, people: src.people.map((p) => ({ ...p })) })
+}
+
+function pickPlace(p: Place) {
+  draft.placeName = p.name
+  draft.placeLat = p.lat
+  draft.placeLon = p.lon
+}
+
+function clearPlace() {
+  draft.placeName = null
+  draft.placeLat = null
+  draft.placeLon = null
+}
+
+async function onMapDownloaded() {
+  changingMap.value = false
+  await load()
 }
 
 async function startAdd() {
@@ -109,7 +142,8 @@ onMounted(load)
     <header>
       <h1>{{ t('places', { capitalize: true }) }} &amp; {{ t('chapters') }}</h1>
       <p class="secondary">
-        Every {{ t('chapter') }} with its dates and {{ t('companion') }}s. Drawing each {{ t('place') }} on the map comes in a later version.
+        Draw each {{ t('place') }} on the map, then pick it for the {{ t('chapters') }} spent there. Photos without a
+        location go to the {{ t('place') }} served on the day they were taken.
       </p>
     </header>
 
@@ -118,7 +152,23 @@ onMounted(load)
       <span>{{ error.whatToDo }}</span>
     </div>
 
-    <div>
+    <section class="map-section" aria-labelledby="map-heading">
+      <div class="section-head">
+        <h2 id="map-heading">Map</h2>
+        <button v-if="cityFile && !changingMap" type="button" class="btn btn-secondary" @click="changingMap = true">Change the map area</button>
+      </div>
+      <div v-if="!loading && (!cityFile || changingMap)" class="card download">
+        <p v-if="!cityFile" class="secondary">
+          Download the offline map of the city first. It's a one-time download; after that the map works without the internet.
+        </p>
+        <MapDownloadPanel @done="onMapDownloaded" />
+        <button v-if="changingMap" type="button" class="btn btn-secondary" @click="changingMap = false">Close</button>
+      </div>
+      <AreaMapEditor v-if="cityFile && !changingMap" :areas="areas" :chapters="chapters" :city-file="cityFile" @changed="load" />
+    </section>
+
+    <div class="section-head">
+      <h2>{{ t('chapters', { capitalize: true }) }}</h2>
       <button v-if="editing !== 'new'" type="button" class="btn btn-primary" @click="startAdd">Add {{ t('chapter') }}</button>
     </div>
 
@@ -145,6 +195,27 @@ onMounted(load)
           <div class="field">
             <label for="ch-end">End date</label>
             <input id="ch-end" v-model="draft.endDate" type="date" class="input" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field grow">
+            <label for="ch-area">{{ t('place', { capitalize: true }) }} on the map</label>
+            <select id="ch-area" v-model="draft.areaId" class="input">
+              <option :value="null">None</option>
+              <option v-for="a in areas" :key="a.id" :value="a.id">{{ a.name }}</option>
+            </select>
+            <span class="hint">{{ areas.length ? '' : `Draw ${t('places')} on the map above to pick one here.` }}</span>
+          </div>
+          <div class="field grow">
+            <PlacePicker
+              id="ch-place"
+              label="Or a town outside the map"
+              hint="For time spent elsewhere, like the training centre. Shown on the whole-journey map."
+              :current="draft.placeName"
+              @pick="pickPlace"
+            />
+            <button v-if="draft.placeName" type="button" class="btn btn-secondary" @click="clearPlace">Remove {{ draft.placeName }}</button>
           </div>
         </div>
 
@@ -187,6 +258,11 @@ onMounted(load)
             <strong class="name">{{ c.name }}</strong>
             <span class="secondary">{{ formatDate(c.startDate) }} – {{ formatDate(c.endDate) }}</span>
             <span v-if="c.people.length" class="secondary">With {{ companions(c) }}</span>
+            <span v-if="c.areaId && areasById.get(c.areaId)" class="secondary">
+              <span class="dot" :style="{ background: areasById.get(c.areaId)!.color }" aria-hidden="true" />
+              {{ areasById.get(c.areaId)!.name }}
+            </span>
+            <span v-else-if="c.placeName" class="secondary">In {{ c.placeName }}</span>
           </div>
           <div class="actions">
             <button type="button" class="btn btn-secondary" :aria-label="`Edit ${c.name}`" @click="startEdit(c)">Edit</button>
@@ -200,7 +276,13 @@ onMounted(load)
 </template>
 
 <style scoped>
-.chapters { display: grid; gap: 18px; max-width: 900px; }
+.chapters { display: grid; gap: 18px; max-width: 1200px; }
+.section-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.section-head h2 { margin: 0; font: 600 20px/1.3 var(--f-ui); }
+.map-section { display: grid; gap: 12px; }
+.download { display: grid; gap: 12px; max-width: 640px; }
+.download p { margin: 0; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
 header h1 { margin: 0 0 6px; }
 header p { margin: 0; max-width: 70ch; }
 .problem { display: grid; gap: 4px; border-color: var(--accent); }

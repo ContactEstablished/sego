@@ -10,6 +10,7 @@ using Journey.Core.Configuration;
 using Journey.Core.Templates;
 using Microsoft.AspNetCore.Hosting.Server;
 using Microsoft.AspNetCore.Hosting.Server.Features;
+using Microsoft.AspNetCore.StaticFiles;
 using Microsoft.Extensions.FileProviders;
 using Serilog;
 
@@ -78,7 +79,10 @@ app.UseMiddleware<LocalAccessMiddleware>();
 
 // The built Vue app is embedded in the executable (see Journey.Api.csproj).
 var ui = new ManifestEmbeddedFileProvider(typeof(Program).Assembly, "wwwroot");
-app.UseStaticFiles(new StaticFileOptions { FileProvider = ui });
+// Map label fonts are .pbf glyph files, which the default type list doesn't know (it would 404 them).
+var contentTypes = new FileExtensionContentTypeProvider();
+contentTypes.Mappings[".pbf"] = "application/x-protobuf";
+app.UseStaticFiles(new StaticFileOptions { FileProvider = ui, ContentTypeProvider = contentTypes });
 
 app.MapSystemEndpoints();
 app.MapTemplateEndpoints();

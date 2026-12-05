@@ -16,6 +16,8 @@ export default defineConfig({
     },
   },
   build: {
+    // MapLibre is about 1 MB and only loads with the map pages.
+    chunkSizeWarningLimit: 1600,
     rollupOptions: {
       input: {
         studio: fileURLToPath(new URL('./studio.html', import.meta.url)),

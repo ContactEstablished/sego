@@ -1,10 +1,13 @@
 import { defineConfig, devices } from '@playwright/test'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 // Starts the API (dev mode, isolated app-data) and the Vite dev server, then drives the studio UI.
 const appData = join(tmpdir(), `journey-e2e-${process.pid}`)
 process.env.E2E_LIBRARY_ROOT ??= join(tmpdir(), `journey-e2e-lib-${Date.now()}`)
+// Maps are cut from this small real extract instead of the internet (--map-source, dev only).
+const mapSource = fileURLToPath(new URL('./e2e/fixtures/test-city.pmtiles', import.meta.url))
 
 export default defineConfig({
   testDir: './e2e',
@@ -27,7 +30,7 @@ export default defineConfig({
   ],
   webServer: [
     {
-      command: `dotnet run --project ../api/Journey.Api -- --dev --port 5421 --app-data "${appData}"`,
+      command: `dotnet run --project ../api/Journey.Api -- --dev --port 5421 --app-data "${appData}" --map-source "${mapSource}"`,
       url: 'http://127.0.0.1:5421/api/system/health',
       timeout: 180_000,
       reuseExistingServer: !process.env.CI,

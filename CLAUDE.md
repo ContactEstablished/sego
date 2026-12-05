@@ -92,7 +92,9 @@ lives in `scripts/*.mjs`.
 - Regenerate image fixtures (optional, needs `uv`): `uv run scripts/fixtures/make_fixtures.py`
 - Rebuild the offline place list (rare; downloads GeoNames, output committed):
   `node scripts/make-places.mjs` → `apps/api/Journey.Core/Places/places.tsv.gz`
-- Cut maps from a local file instead of the internet (dev/e2e only, needs `--dev`):
+- Refetch the bundled map label fonts (rare; output committed): `node scripts/fetch-map-fonts.mjs`
+- Cut maps from a local file instead of the internet (dev/e2e only, needs `--dev`; Playwright uses
+  `apps/web/e2e/fixtures/test-city.pmtiles`):
   `dotnet run --project apps/api/Journey.Api -- --dev --map-source <file.pmtiles>`
 
 ## Working style for this repo

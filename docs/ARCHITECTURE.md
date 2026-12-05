@@ -245,6 +245,13 @@ Document that a Family edition on a public host is only private if the host adds
 - Letter bodies are Markdown rendered with `markdown-it` with raw HTML **off**, so text from an
   email can never inject markup or scripts; `media:<id>` image references resolve through the
   data source.
+- Maps: `src/shared/map` (`MapCanvas.vue`, `basemap.ts`, `overlays.ts`). MapLibre's worker URL is
+  set explicitly (`setWorkerUrl` → the bundled `maplibre-gl-worker.mjs`) because MapLibre otherwise
+  looks for it next to its own file, which Vite moves. The style drops POI and shield icons, so no
+  sprite sheet is shipped; label glyphs (Noto Sans, OFL) live in `public/map-assets/fonts` (fetched
+  once by `scripts/fetch-map-fonts.mjs` and committed; the API serves `.pbf` as
+  `application/x-protobuf`). Map colours come from theme tokens (`--map-land`, `--map-road`,
+  `--map-water`).
 
 ## 11. Desktop shell, packaging, updates
 

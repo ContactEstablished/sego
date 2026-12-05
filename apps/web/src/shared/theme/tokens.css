@@ -33,6 +33,7 @@
   --map-road: #FFFDF8;
   --map-area: #E7D8C2;
   --map-now: #F3DDD2;
+  --map-water: #C9DCE0;
 
   /* type */
   --f-display: 'Young Serif', Georgia, serif;
@@ -87,6 +88,7 @@
   --map-road: #243049;
   --map-area: #222E4D;
   --map-now: rgba(244,162,122,.22);
+  --map-water: #0A1220;
 
   --f-display: 'Instrument Serif', Georgia, serif;
   --f-body: 'Instrument Sans', system-ui, sans-serif;

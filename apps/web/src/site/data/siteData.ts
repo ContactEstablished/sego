@@ -1,6 +1,6 @@
 import { ref, shallowRef } from 'vue'
 import { api } from '@shared/api/client'
-import type { Edition, MediaSize, SiteDataSource, SiteLetter, SiteTimeline } from '@shared/site/types'
+import type { Edition, MediaSize, SiteDataSource, SiteLetter, SiteMap, SiteMapFile, SiteTimeline } from '@shared/site/types'
 import { setTemplate, type JourneyTemplate } from '@shared/terms/useTerms'
 
 /**
@@ -18,8 +18,16 @@ export class ApiSource implements SiteDataSource {
     return api.get<SiteLetter>(`/api/site/letters/${encodeURIComponent(key)}?edition=${this.edition}`)
   }
 
+  map(): Promise<SiteMap> {
+    return api.get<SiteMap>(`/api/site/map?edition=${this.edition}`)
+  }
+
   mediaUrl(id: string, size: MediaSize): string {
     return `/api/media/${id}/${size}`
+  }
+
+  mapFileUrl(file: SiteMapFile): string {
+    return `/api/maps/files/${file.id}`
   }
 }
 

@@ -11,6 +11,10 @@ export interface JourneySummary {
   timeZoneId: string
   siteTitle: string | null
   themeJson: string | null
+  mainCityLat: number | null
+  mainCityLon: number | null
+  homeLat: number | null
+  homeLon: number | null
 }
 
 export interface LibraryStatus {
@@ -108,9 +112,102 @@ export interface Chapter {
   areaId: string | null
   notes: string | null
   people: ChapterPerson[]
+  /** For chapters outside the city map (e.g. the training place). */
+  placeName: string | null
+  placeLat: number | null
+  placeLon: number | null
 }
 
-export type ChapterInput = Omit<Chapter, 'id' | 'areaId'>
+export type ChapterInput = Omit<Chapter, 'id'>
+
+/** A place from the offline place list (GeoNames). */
+export interface Place {
+  label: string
+  name: string
+  region: string
+  country: string
+  countryCode: string
+  lat: number
+  lon: number
+  timeZone: string
+}
+
+export interface Area {
+  id: string
+  name: string
+  color: string
+  polygonGeoJson: string
+  lat: number
+  lon: number
+  chapterIds: string[]
+  photos: number
+}
+
+export interface AreaInput {
+  name: string
+  color: string | null
+  polygonGeoJson: string
+}
+
+export interface Coverage {
+  exact: number
+  byArea: number
+  manual: number
+  needsReview: number
+}
+
+export type MapFileKind = 'City' | 'Overview'
+
+export interface MapFileInfo {
+  id: string
+  kind: MapFileKind
+  url: string
+  minLon: number
+  minLat: number
+  maxLon: number
+  maxLat: number
+  minZoom: number
+  maxZoom: number
+  sizeBytes: number
+  sourceBuild: string
+  downloadedAtUtc: string
+}
+
+export type MapJobStatus = 'Idle' | 'Running' | 'Succeeded' | 'Failed' | 'Cancelled'
+
+export interface MapJob {
+  status: MapJobStatus
+  current: MapFileKind | null
+  bytesDone: number
+  bytesTotal: number
+  message: string | null
+  error: string | null
+}
+
+export interface MapsStatus {
+  files: MapFileInfo[]
+  job: MapJob
+}
+
+export interface MapBoxRequest {
+  centerLat: number
+  centerLon: number
+  widthKm: number
+}
+
+export interface MapPlan {
+  kind: MapFileKind
+  build: string
+  minLon: number
+  minLat: number
+  maxLon: number
+  maxLat: number
+  maxZoom: number
+  sizeBytes: number
+  tiles: number
+  fits: boolean
+  problem: string | null
+}
 
 export interface Person {
   id: string

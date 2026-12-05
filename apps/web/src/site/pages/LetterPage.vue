@@ -62,6 +62,9 @@ function alt(m: SiteMedia) {
       <h1>{{ letter.summary.title }}</h1>
       <p class="secondary meta">
         <template v-if="letter.chapter">{{ letter.chapter.name }}</template>
+        <template v-if="letter.area">
+          · <RouterLink :to="{ path: '/map', query: { area: letter.area.id } }" class="area-link">{{ letter.area.name }} · see on the map</RouterLink>
+        </template>
         <template v-if="companions"> · with {{ companions }}</template>
         · {{ letter.summary.readMinutes }} min read
       </p>
