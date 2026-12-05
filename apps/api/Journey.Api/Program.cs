@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text.Json.Serialization;
 using Journey.Api.Endpoints;
 using Journey.Api.Hosting;
+using Journey.Api.Jobs;
 using Journey.Api.Library;
 using Journey.Api.Security;
 using Journey.Core.Configuration;
@@ -55,6 +56,11 @@ builder.Services.AddSingleton<LaunchToken>();
 builder.Services.AddSingleton<TemplateCatalog>();
 builder.Services.AddSingleton<LibrarySession>();
 builder.Services.AddHostedService<ParentProcessWatchdog>();
+builder.Services.AddSingleton<JobHub>();
+builder.Services.AddSingleton<ImportJobService>();
+builder.Services.AddHostedService(sp => sp.GetRequiredService<ImportJobService>());
+builder.Services.AddSingleton<InboxWatcher>();
+builder.Services.AddHostedService(sp => sp.GetRequiredService<InboxWatcher>());
 
 var app = builder.Build();
 
@@ -68,6 +74,8 @@ app.UseStaticFiles(new StaticFileOptions { FileProvider = ui });
 app.MapSystemEndpoints();
 app.MapTemplateEndpoints();
 app.MapLibraryEndpoints();
+app.MapJobEndpoints();
+app.MapMediaEndpoints();
 
 app.MapGet("/", () => ui.GetFileInfo("studio.html").Exists
     ? Results.Redirect("/studio.html")

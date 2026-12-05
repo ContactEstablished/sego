@@ -17,6 +17,9 @@ public sealed class LibrarySession(AppSettingsStore settings, ILogger<LibrarySes
 
     public bool IsOpen => Root is not null;
 
+    /// <summary>Raised after a library is opened or created (argument: its root folder).</summary>
+    public event Action<string>? Opened;
+
     public JourneyDbContext CreateDbContext()
     {
         var root = Root ?? throw new LibraryException("No journey library is open.", "Finish Setup, or open your library folder from Settings.");
@@ -27,6 +30,7 @@ public sealed class LibrarySession(AppSettingsStore settings, ILogger<LibrarySes
     {
         lock (_gate) { _root = root; }
         settings.RememberLibrary(root);
+        Opened?.Invoke(root);
     }
 
     /// <summary>Re-opens the last library on startup. A missing or broken library just leaves Setup showing.</summary>
@@ -42,6 +46,7 @@ public sealed class LibrarySession(AppSettingsStore settings, ILogger<LibrarySes
         {
             var result = await LibraryService.OpenAsync(last, ct);
             lock (_gate) { _root = result.Root; }
+            Opened?.Invoke(result.Root);
             if (result.BackupPath is not null)
             {
                 logger.LogInformation("Backed up {Db} before migrating to {Backup}", LibraryLayout.DatabaseFile, result.BackupPath);
