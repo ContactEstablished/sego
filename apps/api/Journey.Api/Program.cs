@@ -91,13 +91,18 @@ await app.Services.GetRequiredService<LibrarySession>().TryOpenLastAsync(Cancell
 
 await app.StartAsync();
 
-var address = app.Services.GetRequiredService<IServer>().Features.Get<IServerAddressesFeature>()!.Addresses.First();
-var url = address.Replace("[::1]", "127.0.0.1", StringComparison.Ordinal).TrimEnd('/');
-var token = app.Services.GetRequiredService<LaunchToken>();
+// Kestrel always has an address. The in-memory test server has none; there's nobody to hand-shake
+// with there, and throwing here would race the test host's startup (seen on macOS CI).
+var address = app.Services.GetRequiredService<IServer>().Features.Get<IServerAddressesFeature>()?.Addresses.FirstOrDefault();
+if (address is not null)
+{
+    var url = address.Replace("[::1]", "127.0.0.1", StringComparison.Ordinal).TrimEnd('/');
+    var token = app.Services.GetRequiredService<LaunchToken>();
 
-// The handshake line the desktop shell waits for. Keep the format stable.
-Console.Out.WriteLine($"READY {url} token={token.Value}");
-Console.Out.Flush();
+    // The handshake line the desktop shell waits for. Keep the format stable.
+    Console.Out.WriteLine($"READY {url} token={token.Value}");
+    Console.Out.Flush();
+}
 
 await app.WaitForShutdownAsync();
 await Log.CloseAndFlushAsync();
