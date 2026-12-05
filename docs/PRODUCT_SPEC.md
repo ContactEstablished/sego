@@ -62,7 +62,7 @@ Mother's Day, Father's Day), Zone conference, Halfway point, Release/Homecoming,
    transfer length; library folder; offline map download; photo sources; site title + accent
    color with live preview; privacy defaults. (Design: `Setup.dc.html`)
 2. **Inbox** — new items from all sources, grouped by week; multi-select; "looks like a
-   baptism" suggestions; actions: star as hallmark, hallmark type, visibility, add to letter.
+   baptism" suggestions; actions: star, make a hallmark (pick its type), visibility, add to letter.
    Shows location coverage (exact GPS / placed by area-on-that-date / needs review).
    Shows library path, size and "Open folder". (Design: `MissionStudio.dc.html`)
 3. **Letters** — list by week; editor (paste text or drop `.eml`); attach media; preview.

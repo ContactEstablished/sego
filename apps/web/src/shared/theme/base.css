@@ -87,8 +87,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   color: var(--ink-2); font-style: italic;
 }
 .letter-body .letter-photo {
-  display: block; margin: 1.6em 0; padding: var(--print-pad); background: var(--print-bg);
+  display: block; width: fit-content; max-width: 100%; margin: 1.6em auto; padding: var(--print-pad); background: var(--print-bg);
   box-shadow: var(--print-shadow); border-radius: var(--r-photo);
 }
-.letter-body .letter-photo img { display: block; width: 100%; height: auto; border-radius: var(--r-photo); }
+.letter-body .letter-photo img { display: block; max-width: 100%; max-height: 75vh; width: auto; height: auto; border-radius: var(--r-photo); }
 .letter-body .letter-caption { display: block; margin-top: 8px; font: 500 15px/1.4 var(--f-ui); font-style: var(--caption-style); color: var(--caption-ink); }

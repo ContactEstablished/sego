@@ -33,7 +33,7 @@ test('a photo dropped in the inbox folder appears in the grid and can be starred
   await expect(tile).toHaveAttribute('aria-pressed', 'true')
   await expect(page.getByRole('heading', { name: '1 selected' })).toBeVisible()
 
-  await page.getByRole('button', { name: /Star as hallmark/ }).click()
+  await page.getByRole('button', { name: 'Star', exact: true }).click()
   await expect(tile).toHaveAccessibleName(/starred/)
 
   await page.getByRole('radio', { name: 'Public' }).click()

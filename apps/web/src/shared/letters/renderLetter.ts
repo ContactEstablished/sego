@@ -30,13 +30,14 @@ export function renderLetter(markdown: string, opts: RenderOptions): string {
   return md.render(markdown ?? '', env)
 }
 
-md.renderer.rules.image = (tokens, idx, _options, env: { opts: RenderOptions }) => {
+md.renderer.rules.image = (tokens, idx, _options, env) => {
+  const opts = (env as { opts: RenderOptions }).opts
   const token = tokens[idx]!
-  const id = mediaIdOf(token.attrGet('src'))
+  const id = mediaIdOf(String(token.attrGet('src') ?? ''))
   if (!id) return ''
-  const url = env.opts.mediaUrl(id)
+  const url = opts.mediaUrl(id)
   if (!url) return ''
-  const caption = token.content.trim() || env.opts.caption?.(id) || ''
+  const caption = token.content.trim() || opts.caption?.(id) || ''
   const esc = md.utils.escapeHtml
   return (
     `<span class="letter-photo" data-media-id="${esc(id)}">` +

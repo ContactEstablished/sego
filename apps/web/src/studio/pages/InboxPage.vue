@@ -356,7 +356,7 @@ function tileLabel(m: MediaItem): string {
           <template v-else>
             <button type="button" class="btn btn-secondary wide" :aria-pressed="allStarred" :disabled="busy"
                     @click="update({ starred: !allStarred })">
-              <span class="star-ink" aria-hidden="true">★</span> {{ allStarred ? 'Unstar' : `Star as ${t('hallmark')}` }}
+              <span class="star-ink" aria-hidden="true">★</span> {{ allStarred ? 'Unstar' : 'Star' }}
             </button>
 
             <fieldset class="vis-group">
@@ -378,10 +378,10 @@ function tileLabel(m: MediaItem): string {
             </div>
 
             <div class="row">
-              <button type="button" class="btn btn-secondary" :aria-expanded="action === 'hallmark'" @click="openAction('hallmark')">
+              <button type="button" class="btn btn-secondary wide" :aria-expanded="action === 'hallmark'" @click="openAction('hallmark')">
                 Make a {{ t('hallmark') }}…
               </button>
-              <button type="button" class="btn btn-secondary" :aria-expanded="action === 'letter'" @click="openAction('letter')">
+              <button type="button" class="btn btn-secondary wide" :aria-expanded="action === 'letter'" @click="openAction('letter')">
                 Add to {{ t('entry') }}…
               </button>
             </div>

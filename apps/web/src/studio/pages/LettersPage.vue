@@ -62,6 +62,14 @@ async function load() {
   }
 }
 
+function onSaved(letter: { id: string }) {
+  void load()
+  if (open.value === 'new') {
+    createdId = letter.id
+    show(letter.id)
+  }
+}
+
 function show(id: string | null) {
   void router.replace({ query: id ? { open: id } : {} })
 }
@@ -198,7 +206,7 @@ function formatDate(iso: string) {
 
       <div v-if="open" class="editor-col">
         <LetterEditor :key="editorKey ?? ''" :letter-id="open === 'new' ? null : open" :chapters="chapters"
-                      @saved="(l) => { void load(); if (open === 'new') { createdId = l.id; show(l.id) } }"
+                      @saved="onSaved"
                       @deleted="() => { show(null); void load() }"
                       @close="show(null)" />
       </div>
