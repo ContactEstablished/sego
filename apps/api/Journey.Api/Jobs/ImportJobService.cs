@@ -7,6 +7,8 @@ using Journey.Core.Library;
 using Journey.Data;
 using Journey.Ingest.Images;
 using Journey.Ingest.Import;
+using Journey.Ingest.Letters;
+using Journey.Core.Templates;
 using Microsoft.EntityFrameworkCore;
 
 namespace Journey.Api.Jobs;
@@ -32,12 +34,14 @@ public sealed class ImportJobService : BackgroundService
     private readonly ConcurrentDictionary<string, (long Size, DateTime Modified)> _failedInbox = new(PathComparer);
     private readonly LibrarySession _session;
     private readonly JobHub _hub;
+    private readonly TemplateCatalog _templates;
     private readonly ILogger<ImportJobService> _logger;
 
-    public ImportJobService(LibrarySession session, JobHub hub, ILogger<ImportJobService> logger)
+    public ImportJobService(LibrarySession session, JobHub hub, TemplateCatalog templates, ILogger<ImportJobService> logger)
     {
         _session = session;
         _hub = hub;
+        _templates = templates;
         _logger = logger;
         _session.Opened += root => _ = ResumeAsync(root);
     }
@@ -188,6 +192,8 @@ public sealed class ImportJobService : BackgroundService
 
         var state = Deserialize(job.StateJson) ?? new ImportJobState();
         var journey = await db.Journeys.AsNoTracking().FirstAsync(stoppingToken);
+        var terms = _templates.Find(journey.TemplateKey)?.Terms;
+        var entry = (terms?.GetValueOrDefault("entry") ?? "letter", terms?.GetValueOrDefault("entries") ?? "letters");
         var calendar = new JourneyCalendar(journey.StartDate, journey.TimeZoneId);
 
         using var cts = CancellationTokenSource.CreateLinkedTokenSource(stoppingToken);
@@ -208,14 +214,14 @@ public sealed class ImportJobService : BackgroundService
 
             job.Status = ImportJobStatus.Succeeded;
             job.FinishedAt = DateTime.UtcNow;
-            job.Summary = Summarize(state);
+            job.Summary = Summarize(state, entry);
             await SaveAsync(db, job, state, CancellationToken.None);
         }
         catch (OperationCanceledException) when (!stoppingToken.IsCancellationRequested)
         {
             job.Status = ImportJobStatus.Cancelled;
             job.FinishedAt = DateTime.UtcNow;
-            job.Summary = "Stopped. " + Summarize(state);
+            job.Summary = "Stopped. " + Summarize(state, entry);
             await SaveAsync(db, job, state, CancellationToken.None);
             ReleaseFiles(state);
         }
@@ -225,7 +231,7 @@ public sealed class ImportJobService : BackgroundService
             job.Status = ImportJobStatus.Failed;
             job.FinishedAt = DateTime.UtcNow;
             job.Error = "The import stopped because of an unexpected problem. Try again; if it keeps happening, restart the app.";
-            job.Summary = Summarize(state);
+            job.Summary = Summarize(state, entry);
             await SaveAsync(db, job, state, CancellationToken.None);
             ReleaseFiles(state);
         }
@@ -244,20 +250,39 @@ public sealed class ImportJobService : BackgroundService
             return;
         }
 
-        var outcome = await MediaImporter.ImportFileAsync(db, root, file.Path, state.Source, calendar, ct);
-        db.ChangeTracker.Clear();
-        file.Status = ImportJobState.StatusFor(outcome.Kind);
-        file.Message = outcome.Message;
-        file.MediaId = outcome.MediaId;
-
-        if (outcome.Kind == ImportOutcomeKind.Imported && outcome.MediaId is { } id)
+        bool inLibrary;
+        if (MediaTypes.IsEmail(file.Path))
         {
-            await MakeDerivedAsync(db, root, id, ct);
+            // A saved email is a letter; its attachments go through the common pipeline inside.
+            var letter = await LetterImporter.ImportEmlAsync(db, root, file.Path, calendar, ct);
+            db.ChangeTracker.Clear();
+            file.Status = ImportJobState.StatusFor(letter.Kind);
+            file.Message = letter.Message;
+            file.LetterId = letter.LetterId;
+            inLibrary = letter.IsInLibrary;
+            foreach (var mediaId in letter.NewMediaIds)
+            {
+                await MakeDerivedAsync(db, root, mediaId, ct);
+            }
+        }
+        else
+        {
+            var outcome = await MediaImporter.ImportFileAsync(db, root, file.Path, state.Source, calendar, ct);
+            db.ChangeTracker.Clear();
+            file.Status = ImportJobState.StatusFor(outcome.Kind);
+            file.Message = outcome.Message;
+            file.MediaId = outcome.MediaId;
+            inLibrary = outcome.IsInLibrary;
+
+            if (outcome.Kind == ImportOutcomeKind.Imported && outcome.MediaId is { } id)
+            {
+                await MakeDerivedAsync(db, root, id, ct);
+            }
         }
 
         if (state.MoveToImported)
         {
-            if (outcome.IsInLibrary)
+            if (inLibrary)
             {
                 MoveToImported(root, file.Path);
             }
@@ -343,12 +368,15 @@ public sealed class ImportJobService : BackgroundService
         }
     }
 
-    private static string Summarize(ImportJobState state)
+    private static string Summarize(ImportJobState state, (string One, string Many) entry)
     {
-        var imported = state.Files.Count(f => f.Status == JobFileStatus.Imported);
+        var letters = state.Files.Count(f => f.Status == JobFileStatus.Imported && f.LetterId is not null);
+        var imported = state.Files.Count(f => f.Status == JobFileStatus.Imported && f.LetterId is null);
         var dupes = state.Files.Count(f => f.Status == JobFileStatus.Duplicate);
         var problems = state.Files.Count(f => f.Status is JobFileStatus.Failed or JobFileStatus.Unsupported);
-        var parts = new List<string> { imported == 1 ? "1 new item added" : $"{imported} new items added" };
+        var parts = new List<string>();
+        if (imported > 0 || letters == 0) parts.Add(imported == 1 ? "1 new item added" : $"{imported} new items added");
+        if (letters > 0) parts.Add(letters == 1 ? $"1 {entry.One} added" : $"{letters} {entry.Many} added");
         if (dupes > 0) parts.Add(dupes == 1 ? "1 was already in your library" : $"{dupes} were already in your library");
         if (problems > 0) parts.Add(problems == 1 ? "1 couldn't be imported" : $"{problems} couldn't be imported");
         return string.Join(", ", parts) + ".";

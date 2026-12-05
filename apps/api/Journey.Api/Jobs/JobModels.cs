@@ -11,6 +11,9 @@ public sealed class JobFile
     public JobFileStatus Status { get; set; }
     public string? Message { get; set; }
     public Guid? MediaId { get; set; }
+
+    /// <summary>Set when the file was a saved email that became (or already was) a letter.</summary>
+    public Guid? LetterId { get; set; }
 }
 
 /// <summary>What an import job remembers between restarts (stored in ImportJob.StateJson).</summary>
@@ -49,7 +52,8 @@ public sealed record JobDto(
     string? Error,
     DateTime? StartedAt,
     DateTime? FinishedAt,
-    IReadOnlyList<JobProblem> ProblemFiles)
+    IReadOnlyList<JobProblem> ProblemFiles,
+    IReadOnlyList<Guid> LetterIds)
 {
     public static JobDto From(ImportJob job, ImportJobState? state)
     {
@@ -69,6 +73,8 @@ public sealed record JobDto(
             job.Error,
             job.StartedAt,
             job.FinishedAt,
-            problems.Take(50).Select(p => new JobProblem(System.IO.Path.GetFileName(p.Path), p.Message ?? "")).ToList());
+            problems.Take(50).Select(p => new JobProblem(System.IO.Path.GetFileName(p.Path), p.Message ?? "")).ToList(),
+            // Letters made (or found again) from emails, so the Letters screen can open them.
+            files.Where(f => f.LetterId is not null).Select(f => f.LetterId!.Value).Distinct().Take(50).ToList());
     }
 }

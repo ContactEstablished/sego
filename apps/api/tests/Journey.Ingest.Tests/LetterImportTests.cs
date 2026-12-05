@@ -89,11 +89,12 @@ public sealed class LetterImportTests : IDisposable
         Assert.Contains("1 attachment", outcome.Message); // the PDF
         Assert.Equal(2, outcome.NewMediaIds.Count);
 
-        var letter = await db.Letters.Include(l => l.Media).Include(l => l.Chapter).SingleAsync(Ct);
+        var letter = await db.Letters.Include(l => l.Media).SingleAsync(Ct);
         Assert.Equal("Rain and tamales", letter.Title); // "Re:" dropped
         Assert.Equal(new DateOnly(2026, 3, 16), letter.PDayDate); // Denver local date, not UTC (already the 17th)
         Assert.Equal(11, letter.WeekNumber);
-        Assert.Equal("Transfer 2", letter.Chapter!.Name);
+        Assert.Null(letter.ChapterId); // automatic: follows the transfer dates
+        Assert.Equal("Transfer 2", ChapterLookup.Covering(await db.Chapters.ToListAsync(Ct), letter.PDayDate)!.Name);
         Assert.Equal(Visibility.Family, letter.Visibility);
         Assert.Equal("letters/2026/week 11.eml", letter.SourceRelativePath);
         Assert.Equal(emlHash, await MediaImporter.HashAsync(LibraryLayout.ToAbsolute(_root, letter.SourceRelativePath!), Ct));

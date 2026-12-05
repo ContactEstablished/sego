@@ -77,6 +77,9 @@ app.MapLibraryEndpoints();
 app.MapJobEndpoints();
 app.MapMediaEndpoints();
 app.MapJourneyEndpoints();
+app.MapLetterEndpoints();
+app.MapHallmarkEndpoints();
+app.MapSiteEndpoints();
 
 app.MapGet("/", () => ui.GetFileInfo("studio.html").Exists
     ? Results.Redirect("/studio.html")

@@ -137,7 +137,6 @@ public static partial class LetterImporter
                 return Failed($"\"{name}\" couldn't be copied into your library. Check that the library drive has free space and is still connected, then try again.");
             }
 
-            var chapters = await db.Chapters.AsNoTracking().ToListAsync(ct);
             var week = calendar.WeekNumber(pDay);
             var letter = new Letter
             {
@@ -145,7 +144,6 @@ public static partial class LetterImporter
                 PDayDate = pDay,
                 Title = email.Subject ?? $"Week {week.ToString(CultureInfo.InvariantCulture)}",
                 BodyMarkdown = body,
-                ChapterId = ChapterLookup.Covering(chapters, pDay)?.Id,
                 SourceRelativePath = LibraryLayout.ToRelative(libraryRoot, dest),
                 SourceSha256 = sha,
             };

@@ -16,6 +16,7 @@ public sealed class SiteBuilder
     private readonly SiteInput _in;
     private readonly EditionFilter _filter;
     private readonly DateOnly _today;
+    private readonly JourneyCalendar _calendar;
     private readonly Dictionary<Guid, MediaItem> _visibleMedia;
     private readonly List<(Letter Letter, string Key)> _letters;
     private readonly Dictionary<Guid, string> _letterKeys;
@@ -27,6 +28,7 @@ public sealed class SiteBuilder
         _in = input;
         _filter = new EditionFilter(edition);
         _today = today;
+        _calendar = new JourneyCalendar(input.Journey.StartDate, input.Journey.TimeZoneId);
         _visibleMedia = input.Media.Where(_filter.Shows).ToDictionary(m => m.Id);
 
         _letters = [];
@@ -231,12 +233,10 @@ public sealed class SiteBuilder
     private static SiteLetterLink Link((Letter Letter, string Key) x) =>
         new(x.Key, x.Letter.WeekNumber, x.Letter.PDayDate, x.Letter.Title);
 
-    private static SiteMedia ToSite(MediaItem m) =>
+    private SiteMedia ToSite(MediaItem m) =>
         new(m.Id, m.Kind, m.Width, m.Height, m.Caption, LocalTime(m), m.DurationMs);
 
-    /// <summary>Capture time where it was taken (the stored offset), as a wall-clock time.</summary>
-    public static DateTime? LocalTime(MediaItem m) =>
-        m.TakenAtUtc is { } utc
-            ? DateTime.SpecifyKind(utc.AddMinutes(m.TakenOffsetMinutes ?? 0), DateTimeKind.Unspecified)
-            : null;
+    /// <summary>Capture time in the journey's time zone, like everywhere else in the app (PRODUCT_SPEC.md §4).</summary>
+    private DateTime? LocalTime(MediaItem m) =>
+        m.TakenAtUtc is { } utc ? DateTime.SpecifyKind(_calendar.ToLocal(utc), DateTimeKind.Unspecified) : null;
 }

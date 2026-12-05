@@ -116,7 +116,7 @@ public static class JobEndpoints
             foreach (var file in form.Files)
             {
                 var name = Path.GetFileName(file.FileName);
-                if (string.IsNullOrWhiteSpace(name) || name.StartsWith('.') || !MediaTypes.IsSupported(name))
+                if (string.IsNullOrWhiteSpace(name) || name.StartsWith('.') || !(MediaTypes.IsSupported(name) || MediaTypes.IsEmail(name)))
                 {
                     skipped.Add(name);
                     continue;

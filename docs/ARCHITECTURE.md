@@ -126,6 +126,9 @@ Google.Apis.Auth, Serilog (rolling file in app-data `logs/`).
 - `Hallmark`: Id, Type, CustomLabel?, Date, Title, Description, Starred, Visibility, ChapterId?,
   LetterId?
 - `HallmarkMedia`: HallmarkId, MediaItemId, SortOrder
+- On `Letter` and `Hallmark`, `ChapterId = null` means **automatic**: the chapter covering the date
+  (`ChapterLookup`, Transfer preferred), so later changes to chapter dates re-file them. A set
+  `ChapterId` is the author's override.
 - `ImportJob`: Id, Kind, Status, Progress, StartedAt, FinishedAt, Summary, Error, StateJson
   (file list + per-file outcome, so an interrupted job resumes where it stopped)
 - `Setting`: Key, Value (library-scoped settings)

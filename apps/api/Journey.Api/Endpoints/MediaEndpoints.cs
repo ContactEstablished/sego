@@ -156,7 +156,7 @@ public static class MediaEndpoints
         return new CachedResult(Results.File(path, "image/jpeg", lastModified: File.GetLastWriteTimeUtc(path)));
     }
 
-    private static async Task<JourneyCalendar> CalendarAsync(Journey.Data.JourneyDbContext db, CancellationToken ct)
+    internal static async Task<JourneyCalendar> CalendarAsync(Journey.Data.JourneyDbContext db, CancellationToken ct)
     {
         var journey = await db.Journeys.AsNoTracking().FirstAsync(ct);
         return new JourneyCalendar(journey.StartDate, journey.TimeZoneId);
