@@ -139,6 +139,50 @@ Static site builder, Family/Public editions, privacy enforcement (EXIF strip, co
 coarsening reused from Phase 3, Visibility filter), "This week" home page, progress bar, hallmark row. Test the
 exported site from a web host and from a folder.
 
+Acceptance criteria:
+1. **"This week" home page** (both themes, per the design handoff): hero from the latest letter
+   (eyebrow "Week N · Month M of T", title, cover photo — Keepsake as a tilted print beside the
+   words, Starlight full-bleed with a scrim), a teaser card (greeting, two lines, "Keep reading"), a
+   "Right now" card (area, companion, chapter and dates, next P-day, local time in the journey's time
+   zone; Keepsake postmark / Starlight big week number), progress ("N months in, M to go", the strip —
+   Keepsake beads with seals, Starlight segmented bar with stars and dots — with the chapters still
+   to come at the template's length, start/today/halfway/end, one sentence of stats), hallmark
+   moments (latest 12, "Play all"), this week's photos (the 7 days up to the latest P-day). Empty
+   states before the start and before the first letter. Built by `SiteBuilder.Home()` in Core,
+   through the same edition filter.
+2. **Export screen:** choose Family or Public and where it will live ("On a website" | "In a folder
+   or on a USB stick"); build into `exports/<edition>-<yyyy-mm-dd>/` with progress and cancel
+   (rebuilding the same day replaces our own folder, never someone else's); size and contents,
+   "Open the folder", "Open the site", earlier builds. Says plainly that the Family edition is only
+   private on a website if the host asks for a password.
+3. **Export contents** (`Journey.Export`): `index.html` + one classic script and one stylesheet (no
+   ES modules, fonts inlined) so the site opens from `file://`; `data/journey.js` and
+   `data/letters/<key>.js` (classic scripts, not JSON); `media/t|w/<id>.jpg`; voice notes
+   `media/a/<id>.<ext>`; `CREDITS.txt`; `.journey-export.json`. Only media the pages reference are
+   copied. No originals, no library paths, nothing outside the edition.
+4. **Privacy, enforced in code and tested:** everything comes from `SiteBuilder`/`EditionFilter`
+   (coordinates already coarsened); exported JPEGs carry no EXIF/XMP/GPS; voice notes lose their
+   metadata (MP4 `udta`/`meta`/`uuid` boxes zeroed in place, MP3 ID3 tags dropped, WAV reduced to
+   `fmt `/`data`); text in the data files is escaped so a letter can't inject markup.
+5. **Maps in exports:** website builds carry the city/overview `.pmtiles` and label fonts, and the
+   site shows the zoomable map (range requests). Every build carries a picture of each map, drawn
+   off screen by the studio in the journey's theme, with exact edges; the site draws areas, photo
+   counts, starred hallmarks and the route on top, so the scrubber and toggles still work. The
+   picture is used from a folder, without WebGL, or when the host can't serve the map file in
+   pieces. Attribution on both.
+6. **Theme and words:** the journey's theme is saved with the journey (Settings), so the studio,
+   the preview and the export match; the template's terms ship inside the export.
+7. **Tests:** unit (home builder, planned chapters, months, exporter file set per edition, EXIF and
+   voice-note metadata, map picture projection, strip layout), API (theme, export start/status/open,
+   map picture validation), Playwright (build from the Export screen → open from a folder: home,
+   letter with photo, map picture, timeline, no outside requests → build for a website → open from
+   a local range-capable web server: the zoomable map reads the file). CI green on both OSes.
+
+Deferred: videos in exports (no web-safe copy without a transcode, and an original can carry GPS —
+counted on pages, not shown; with "video transcodes" in Later); uploading/hosting for the user;
+RSS; letting followers switch themes; the accent colour picker; incremental exports; a search
+engine opt-in (exports are `noindex`).
+
 ## Phase 5 — Google Photos and Takeout
 Desktop OAuth, Picker sessions, 60-minute download window handling, Takeout reconcile with
 location restore and filename-quirk handling.
@@ -151,5 +195,5 @@ Code signing + notarization, auto-update, multi-journey switcher, white-label te
 (study abroad, travel), app icons, user-facing install guide.
 
 ## Later
-Face blur for the Public edition, video transcodes (FFmpeg), GPX tracks, "looks like a baptism"
+Face blur for the Public edition, video transcodes (FFmpeg; then videos in exports), GPX tracks, "looks like a baptism"
 suggestions from time/place clusters, printing a book of the mission.

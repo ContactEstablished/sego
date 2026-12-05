@@ -70,8 +70,12 @@ Mother's Day, Father's Day), Zone conference, Halfway point, Release/Homecoming,
 5. **Areas & transfers** — draw/edit area polygons on the offline map; chapter list with dates,
    area and companion.
 6. **People & privacy** — people list; per-person "hide name in Public edition".
-7. **Export** — build Family or Public edition into `exports/`; open folder; last build info.
-8. **Settings** — journeys (switch/add), sources, theme, updates, about/licenses.
+7. **Export** — build the Family or Public edition, for a website (with the zoomable map) or for a
+   folder / USB stick (opens by double-clicking `index.html`; shows a picture of the map), into
+   `exports/`; progress and cancel; open the folder or the site; earlier builds. Says that a Family
+   edition on a website is only private if the host asks for a password.
+8. **Settings** — journeys (switch/add), sources, theme (saved with the journey: the studio, the
+   preview and the exported site use it), updates, about/licenses.
 
 ### Site (what followers see; also previewable inside the app)
 1. **This week** — latest letter, "right now" card (area, companion, transfer, local time, next
@@ -115,7 +119,8 @@ Store `LocationSource` on every item. Maps show exact vs approximate differently
 - Public edition excludes Family/Private items and hides names flagged as private.
 - Coordinates on the site — preview and export, Family and Public — are coarsened (exact GPS snaps
   to a ~1 km grid; area-placed items count toward their area and are not pinned).
-- Exported images have all EXIF/XMP metadata stripped.
+- Exported images have all EXIF/XMP metadata stripped; exported voice notes have their metadata
+  removed. Videos aren't exported until they can be transcoded (an original can carry GPS).
 - The apartment and members' homes are never pinned (there is no "home" pin type).
 
 ## 9. White-label requirements

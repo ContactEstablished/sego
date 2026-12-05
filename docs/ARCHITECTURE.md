@@ -210,26 +210,44 @@ AreaByDate or None.
 
 ## 9. Export (static site)
 
-`Journey.Export` writes `exports/<edition>-<yyyy-mm-dd>/`:
+`Journey.Export` (`SiteExporter`) writes `exports/<edition>-<yyyy-mm-dd>/` (see
+`decisions/006-export-bundle.md` for why it looks like this):
 
 ```
-index.html, assets/          built from apps/web site entry
-data/journey.js              window.__JOURNEY__ = {...}  (JS, not JSON, so it opens from file://)
-data/letters/*.js            per-letter payloads, lazy-loaded
-media/w/<id>.jpg             web-size images, metadata stripped
+index.html                   written by the exporter: theme on <html>, noindex, two classic scripts
+site.js, site.css            the follower site as ONE classic script + ONE stylesheet (fonts inlined),
+                             from vite.export.config.ts — module scripts don't run from file://
+data/journey.js              window.__JOURNEY__ = {...}: home, timeline, map, template, theme, file lists
+data/letters/<key>.js        window.__JOURNEY_LETTER__({...}), loaded with a script tag when opened
+media/w/<id>.jpg             web-size images (derived, metadata stripped)
 media/t/<id>.jpg             thumbnails
-maps/<city>.pmtiles          only when the target is a web host (range requests needed)
+media/a/<id>.<ext>           voice notes, metadata removed (AudioMetadata)
+maps/city.jpg, overview.jpg  pictures of the maps, drawn by the studio at export time (all builds)
+maps/city.pmtiles, …         the zoomable map files, plus map-assets/fonts (website builds only)
+CREDITS.txt                  OSM/ODbL, Protomaps, MapLibre, fonts (OFL)
+.journey-export.json         manifest: edition, target, time, counts; marks the folder as ours
 ```
+
+- Built in `exports/.building-<id>/`, then moved into place; rebuilding the same day replaces a
+  folder only if it has our manifest. Cancel or failure leaves nothing behind.
+- Only media the pages reference are copied (the exporter walks the site models for `SiteMedia`).
+  Videos aren't exported yet (no web-safe copy without a transcode; an original can carry GPS).
+- The studio's Export screen draws each offline map off screen (`shared/map/capture.ts`) and sends
+  the JPEG with its exact edges (`PUT /api/export/map-picture`, kept in `derived/maps/`). The site
+  draws areas, counts, stars and the route over the picture (`StaticMap.vue`) when the zoomable
+  map can't run: opened from a folder, no WebGL, or a host that can't serve the file in pieces.
+- The export uses the journey's theme (`JourneyInfo.ThemeJson`, saved from Settings).
+- Jobs: `ExportService` (one at a time, progress polled from `GET /api/export`), like map downloads.
 
 The edition filter (Family | Public) lives in `Journey.Core` (`EditionFilter`) and is the only code
 that reads Visibility for output: the in-app site preview (`/api/site/*`) and the exporter both go
 through it. Public shows Public items only; Family shows Public + Family; Private and hidden media
 are never shown; names flagged "hide in public" are dropped from the Public edition. Coordinates
-are already coarsened by the site builder (section 8). The site falls back to a
-static map image when PMTiles can't be range-read (e.g. opened from a USB stick).
+are already coarsened by the site builder (section 8).
 
-Hosting is the user's choice (GitHub Pages, Netlify, Cloudflare Pages, a NAS, a USB stick).
-Document that a Family edition on a public host is only private if the host adds access control.
+Hosting is the user's choice (GitHub Pages, Netlify, Cloudflare Pages, a NAS, a USB stick). The
+Export screen says that a Family edition on a public host is only private if the host adds access
+control (a password).
 
 ## 10. Frontend
 
@@ -241,7 +259,12 @@ Document that a Family edition on a public host is only private if the host adds
   Instrument Serif, Instrument Sans (Starlight). All OFL.
 - Terminology: `useTerms()` composable reads the journey's template (`t('chapter')`).
 - Data access: a `SiteDataSource` interface with two implementations, `ApiSource` (in-app
-  preview, Phase 2) and `StaticSource` (exports, Phase 4).
+  preview) and `StaticSource` (exports: reads `window.__JOURNEY__`, loads letters with script tags,
+  chooses the zoomable map or its picture). The site picks one at startup by whether
+  `data/journey.js` was loaded.
+- Two builds of the site: the normal multi-page module build (studio + preview, embedded in the
+  sidecar) and `vite.export.config.ts` (one IIFE `site.js` + `site.css` with inlined fonts and the
+  inlined MapLibre worker, made into a `blob:` URL at runtime), embedded as `wwwroot/export/`.
 - Letter bodies are Markdown rendered with `markdown-it` with raw HTML **off**, so text from an
   email can never inject markup or scripts; `media:<id>` image references resolve through the
   data source.
