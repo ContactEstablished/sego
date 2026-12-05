@@ -23,7 +23,7 @@ Acceptance criteria:
    `templates/mission.json`. Setup wizard steps 1–2 work (journey details + library folder).
 7. **Desktop:** Tauri launches the sidecar, waits for READY, loads the UI, and shuts the sidecar
    down on quit; single-instance.
-8. **CI:** build + test on `windows-latest` and `macos-latest`; unsigned installers uploaded as
+8. **CI:** build + test on `windows-latest` and `macos-15` (pinned; `macos-latest` jobs were never picked up); unsigned installers uploaded as
    workflow artifacts.
 9. **Spikes** (write up in `docs/decisions/`): Magick.NET reads a HEIC and writes a JPEG thumbnail
    on both OSes from the self-contained publish; MetadataExtractor reads capture time + GPS from

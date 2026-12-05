@@ -43,7 +43,7 @@ Read these before making changes:
 - **Desktop shell:** Tauri 2 (Rust) — window, menus, single-instance, installers, auto-update. It
   launches the .NET backend as a **sidecar** bound to 127.0.0.1 on a random port.
 - **Tests:** xUnit (backend), Vitest (frontend), Playwright (end-to-end).
-- **CI:** GitHub Actions on `windows-latest` and `macos-latest`.
+- **CI:** GitHub Actions on `windows-latest` and `macos-15` (pinned; `macos-latest` jobs were never picked up).
 
 Use current stable versions of each tool; don't pin to versions remembered from training data —
 check what's current when adding a dependency.

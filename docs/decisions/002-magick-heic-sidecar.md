@@ -33,7 +33,7 @@ resources.
 | Target | Unit tests | Single-file `--self-test` | Notes |
 |---|---|---|---|
 | win-x64 (Windows 11, local) | pass | pass — 400×300 thumb, GPS stripped, 285 ms | exe 66 MB (compressed); ~1.8 s to `READY` |
-| osx-arm64 (macos-latest, CI) | see CI | see CI | fill in from the first green CI run |
+| osx-arm64 (macos-15, CI) | see CI | see CI | fill in from the first green CI run |
 | osx-x64 | — | not run yet | needs an Intel runner (`macos-13`) or Rosetta; decide in Phase 7 |
 
 Library versions: Magick.NET-Q8-AnyCPU 15.1.1 (delegates include `heic`), .NET 10.0.
