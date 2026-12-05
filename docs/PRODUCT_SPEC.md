@@ -103,9 +103,9 @@ Resolution order for a media item's location:
 1. EXIF GPS in the original (inbox imports)
 2. Takeout `geoData` match
 3. GPS track point nearest in time (later phase; GPX import)
-4. **Area on that date** — the area of the chapter covering the capture date (centroid or random
-   point inside the polygon, flagged as approximate)
-5. Manual placement
+4. **Area on that date** — the area of the chapter covering the capture date (the area's inside
+   point, flagged as approximate; on the map these count toward the area instead of being pinned)
+5. Manual placement — "Place in area…" in the Inbox; the author's choice is never overwritten
 
 Store `LocationSource` on every item. Maps show exact vs approximate differently.
 
@@ -113,7 +113,8 @@ Store `LocationSource` on every item. Maps show exact vs approximate differently
 
 - Baptism media start as **Family-only**.
 - Public edition excludes Family/Private items and hides names flagged as private.
-- Exported coordinates are coarsened (snap to area or round to ~1 km).
+- Coordinates on the site — preview and export, Family and Public — are coarsened (exact GPS snaps
+  to a ~1 km grid; area-placed items count toward their area and are not pinned).
 - Exported images have all EXIF/XMP metadata stripped.
 - The apartment and members' homes are never pinned (there is no "home" pin type).
 

@@ -107,10 +107,15 @@ Google.Apis.Auth, Serilog (rolling file in app-data `logs/`).
 ## 5. Data model (EF Core entities, first cut)
 
 - `Journey` (one row per library): Id, TemplateKey, PersonTitle, PersonName, JourneyName,
-  MainCity, HomeCity, StartDate, PlannedEndDate, TimeZoneId, ThemeJson, SiteTitle
-- `Area`: Id, Name, Color, PolygonGeoJson, CentroidLat/Lon
+  MainCity, MainCityLat/Lon?, HomeCity, HomeLat/Lon?, StartDate, PlannedEndDate, TimeZoneId,
+  ThemeJson, SiteTitle. City coordinates come from the offline place list (section 8).
+- `Area`: Id, Name, Color, PolygonGeoJson (one GeoJSON Polygon, lon/lat), CentroidLat/Lon (a
+  point guaranteed **inside** the polygon — the label point and where area-placed items go)
 - `Chapter`: Id, Kind (Call | Training | Transfer | Home | Custom), Number, Name, StartDate,
-  EndDate, AreaId?, Notes
+  EndDate, AreaId?, PlaceName?, PlaceLat/Lon? (for chapters outside the city map, e.g. the
+  training place), Notes
+- `MapFile`: Id, Kind (City | Overview), RelativePath (`maps/…pmtiles`), box (MinLon, MinLat,
+  MaxLon, MaxLat), MinZoom, MaxZoom, SizeBytes, SourceBuild, SchemaVersion, DownloadedAtUtc
 - `Person`: Id, DisplayName, Role (Companion | Leader | Member | Family | Other),
   HideNameInPublic
 - `ChapterPerson`: ChapterId, PersonId, Role (Companion | Trainer | …)
@@ -118,7 +123,8 @@ Google.Apis.Auth, Serilog (rolling file in app-data `logs/`).
   Width, Height, DurationMs, TakenAtUtc, TakenOffsetMinutes, Lat?, Lon?, LocationSource
   (Exif | Takeout | Track | AreaByDate | Manual | None), Source (Inbox | Picker | Takeout |
   Letter | Manual), GoogleMediaId?, Caption, Starred, Visibility (Public | Family | Private),
-  ImportedAtUtc, Hidden
+  ImportedAtUtc, Hidden, AreaId? (set when the location came from an area: AreaByDate or
+  "Place in area…")
 - `Letter`: Id, WeekNumber, PDayDate, Title, BodyMarkdown, ChapterId?, Visibility,
   SourceRelativePath (.eml), SourceSha256? (unique: the same .eml twice opens the existing letter),
   ImportedAtUtc. Photos inside the body are written `![caption](media:<id>)`.
@@ -167,22 +173,40 @@ Code: `Journey.Ingest` (`MediaImporter`, `DerivedImages`), jobs in `Journey.Api/
 
 ## 7. Location resolution
 
-Order: EXIF → Takeout → GPX track (later) → **AreaByDate** (chapter covering the capture date →
-its area → point inside the polygon, flagged approximate) → Manual → None. Re-run resolution when
-Takeout is imported or areas/chapters change.
+Order: EXIF → Takeout → GPX track (later) → **AreaByDate** → None. **Manual** ("Place in area…" in
+the Inbox) is the author's choice and is never overwritten by automatic resolution.
+
+AreaByDate (`Journey.Core`, `LocationResolver`): the capture date in the journey's time zone →
+the chapter covering it (`ChapterLookup`, Transfer preferred) → its area → `Lat/Lon` = the area's
+inside point, `AreaId` set, `LocationSource = AreaByDate` (approximate). Re-runs after every import
+and whenever areas or chapter dates/areas change; it only touches items whose source is
+AreaByDate or None.
 
 ## 8. Maps (offline)
 
-- During setup the backend downloads a city extract of the Protomaps basemap into
-  `maps/<city>.pmtiles`, using a bounding box around the main city (~10–20 MB). Options: bundle the
-  `pmtiles` CLI (BSD-3) per OS and run `pmtiles extract`, or implement range-request extraction in
-  C#. Decide in a spike.
-- Bundle MapLibre **glyphs and sprites** locally (Protomaps basemap assets) so nothing loads from
-  a CDN.
-- Serve `.pmtiles` with HTTP range support (`EnableRangeProcessing`).
+- **Place list:** an offline gazetteer (GeoNames `cities1000`, CC BY 4.0: name, region, country,
+  lat/lon, population, time zone) embedded in `Journey.Core` (`Places/places.tsv.gz`, built by
+  `scripts/make-places.mjs`). `/api/places?q=` searches it; nothing is looked up online.
+- **City map:** the backend cuts a box out of the newest Protomaps daily build with HTTP range
+  requests (`Journey.Ingest/Maps`, see `decisions/005-offline-map-extract.md`) into
+  `maps/city-<yyyymmdd>.pmtiles`. The plan step gives the exact size per zoom level; the app keeps
+  max zoom 15 unless the box would exceed **150 MB**, then lowers it (never below 12). Typical city:
+  ~8 MB. Runs as a cancellable background job with progress; written to a temp file and renamed.
+- **Overview map:** the same, max zoom ≤ 8 and ≤ 30 MB, for a box around home, training places and
+  the city (whole-journey view).
+- Source URLs and the supported tile schema major version are in `app.config.json`. Picking the
+  newest build and downloading tiles are the only network calls.
+- Style: `@protomaps/basemaps` layers (light flavor for Keepsake, dark for Starlight) with **glyphs
+  and sprites bundled** in the web build (`/map-assets/`), so nothing loads from a CDN. Labels in
+  CJK use the system's fonts (MapLibre `localIdeographFontFamily`).
+- Serve `.pmtiles` from the library with HTTP range support (`/api/maps/{id}`,
+  `EnableRangeProcessing`).
 - Area polygons drawn with **terra-draw** (MapLibre adapter); stored as GeoJSON.
 - Show "© OpenStreetMap contributors" on every map (ODbL requirement).
-- A small world/regional extract (low zoom) covers the whole-journey view.
+- **Coordinates on the site are coarsened in `SiteBuilder`** (`GeoPrivacy`): exact locations snap
+  to the centre of a ~1 km grid cell in both editions; area-placed items are not pinned at all (they
+  count toward their area). Hallmarks are positioned from their photos, else their chapter's area.
+  The preview and the export get the same coordinates. There is no "home" pin type.
 
 ## 9. Export (static site)
 
@@ -200,7 +224,8 @@ maps/<city>.pmtiles          only when the target is a web host (range requests 
 The edition filter (Family | Public) lives in `Journey.Core` (`EditionFilter`) and is the only code
 that reads Visibility for output: the in-app site preview (`/api/site/*`) and the exporter both go
 through it. Public shows Public items only; Family shows Public + Family; Private and hidden media
-are never shown; names flagged "hide in public" are dropped from the Public edition. Coordinates are coarsened during export. The site falls back to a
+are never shown; names flagged "hide in public" are dropped from the Public edition. Coordinates
+are already coarsened by the site builder (section 8). The site falls back to a
 static map image when PMTiles can't be range-read (e.g. opened from a USB stick).
 
 Hosting is the user's choice (GitHub Pages, Netlify, Cloudflare Pages, a NAS, a USB stick).
@@ -262,7 +287,8 @@ first-run work (library folder, map download, connecting Google Photos).
 ## 14. Open questions / spikes
 
 1. Magick.NET HEIC decode on Windows **and** macOS (arm64 + x64) in a self-contained publish.
-2. PMTiles extract: bundled CLI vs C# implementation; extract size for a typical mission city.
+2. ~~PMTiles extract: bundled CLI vs C# implementation~~ → C# range-request extract,
+   `decisions/005-offline-map-extract.md` (typical city ~8 MB).
 3. Tauri sidecar lifecycle on macOS (app quit, crash, sleep/wake) and the NSIS reinstall behavior
    for sidecar binaries.
 4. Google OAuth for a distributed desktop app: verification requirements for the white-label

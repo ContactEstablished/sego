@@ -95,9 +95,48 @@ a styled "Spiritual thought" block (blockquotes render as quotes for now); stati
 Offline map download, area drawing (terra-draw), AreaByDate location resolution, Map page (city +
 whole journey), transfer scrubber, attribution.
 
+Acceptance criteria:
+1. **Offline map download** (Setup step 3, and later from Areas & transfers): find the main city in
+   the offline place list → an adjustable box around it with a live size estimate (stretching it to
+   cover the whole mission lowers the detail level to keep the download under ~150 MB) → download
+   to `maps/<slug>.pmtiles` with progress, cancel and retry, plain-language errors. A second small
+   low-zoom extract covers home, the training place and the mission for the whole-journey view.
+   Skippable; can be done later. The source (Protomaps daily builds, latest found via its build
+   list) is set in `app.config.json`. Map fonts and sprites ship with the app: nothing else loads
+   from the network.
+2. **Extract method** decided by a spike (bundled `pmtiles` CLI vs C# range-request extract) with
+   measured sizes for a typical mission city → `decisions/005-offline-map-extract.md`.
+3. **Places:** an offline place list (GeoNames, CC BY 4.0, credited in About) gives coordinates to
+   the home town, the main city and chapters with no area (e.g. the training place).
+4. **Areas:** on the Areas & transfers screen, draw/edit/delete area polygons on the offline map
+   (terra-draw), with a name and a color from a contrast-safe palette; assign an area to each
+   chapter.
+5. **AreaByDate in `Journey.Core`:** an item with no EXIF/Takeout/Manual location gets the area of
+   the chapter covering its capture date → a stable point inside the polygon, `LocationSource =
+   AreaByDate`. Re-runs after imports and when areas or chapter dates change; never overwrites
+   EXIF/Takeout/Manual. The Inbox shows coverage (exact / placed by area / needs review); a
+   "Place in area…" action sets a Manual location.
+6. **Site Map page (preview):** city view with areas colored by chapter, an area list (newest first,
+   companion, dates, photo count), clusters of exact photos, counts on areas for approximate ones,
+   starred hallmarks, Photos / Letters / Hallmarks toggles, legend; whole-journey view (home →
+   training → mission → home); chapter scrubber; "© OpenStreetMap contributors" on every map.
+   Works with the network off; follows the Family/Public edition.
+7. **Privacy in `Journey.Core`:** site coordinates are coarsened (~1 km grid in **both** editions;
+   area-placed items snap to their area), in the site builder so the preview equals the export.
+   There is no "home" pin type.
+8. **Letter page:** area name and a "See on the map" link. A hallmark's map position comes from its
+   photos, else its chapter's area.
+9. **Tests:** unit (point-in-polygon, AreaByDate, coarsening, extract against a fixture archive),
+   API, Playwright (draw an area → assign to a chapter → a photo without GPS lands there → shown on
+   the Map preview). No network in tests. CI green on both OSes.
+
+Deferred: static map image for sites opened from a folder (Phase 4); exact pin-drop placement;
+several separate map extracts; labels in right-to-left and other complex scripts (CJK labels use
+the system's fonts); the Highlights inset map (Phase 6); GPX tracks (Later).
+
 ## Phase 4 — Export and the home page
 Static site builder, Family/Public editions, privacy enforcement (EXIF strip, coordinate
-coarsening, Visibility filter), "This week" home page, progress bar, hallmark row. Test the
+coarsening reused from Phase 3, Visibility filter), "This week" home page, progress bar, hallmark row. Test the
 exported site from a web host and from a folder.
 
 ## Phase 5 — Google Photos and Takeout

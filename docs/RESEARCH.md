@@ -29,6 +29,15 @@ Re-check these before building the related phase; external APIs change.
 - A city at z15 is roughly 10 MB. OpenStreetMap data (ODbL): keep "© OpenStreetMap contributors"
   visible. https://docs.protomaps.com/guide/getting-started
 - MapLibre GL reads PMTiles via the `pmtiles` JS protocol. https://docs.protomaps.com/pmtiles/maplibre
+- Daily builds live at `https://build.protomaps.com/<yyyymmdd>.pmtiles`; retention: all builds for a
+  week, Monday builds for a month, then the latest per version. The list (key, size, version, b3sum)
+  is `https://build-metadata.protomaps.dev/builds.json` (checked 2026-12-05: newest 20261205,
+  version 4.15.2, 140 GB). https://docs.protomaps.com/basemaps/downloads
+- v4 tiles work with `@protomaps/basemaps` styles ≥ 4.0.0 (5.7.2 current on npm).
+  https://docs.protomaps.com/basemaps/downloads
+- Measured extract sizes: `decisions/005-offline-map-extract.md` (30 km city at z15 ≈ 8 MB).
+- GeoNames `cities1000` (places with population ≥ 1000, ~130k rows), CC BY 4.0 — credit GeoNames.
+  https://download.geonames.org/export/dump/readme.txt
 
 ## Packaging
 - Tauri 2 sidecars: declare in `bundle.externalBin`, one binary per target triple, allow with
