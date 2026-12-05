@@ -75,6 +75,8 @@ public sealed class JourneyDbContext(DbContextOptions<JourneyDbContext> options)
         {
             e.HasOne(x => x.Chapter).WithMany().HasForeignKey(x => x.ChapterId).OnDelete(DeleteBehavior.SetNull);
             e.HasIndex(x => x.PDayDate);
+            e.Property(x => x.SourceSha256).HasMaxLength(64);
+            e.HasIndex(x => x.SourceSha256).IsUnique();
         });
 
         modelBuilder.Entity<LetterMedia>(e =>

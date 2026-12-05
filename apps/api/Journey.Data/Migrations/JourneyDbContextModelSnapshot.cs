@@ -284,6 +284,10 @@ namespace Journey.Data.Migrations
                     b.Property<string>("SourceRelativePath")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("SourceSha256")
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasColumnType("TEXT");
@@ -301,6 +305,9 @@ namespace Journey.Data.Migrations
                     b.HasIndex("ChapterId");
 
                     b.HasIndex("PDayDate");
+
+                    b.HasIndex("SourceSha256")
+                        .IsUnique();
 
                     b.ToTable("Letters");
                 });

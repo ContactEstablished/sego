@@ -39,4 +39,25 @@ public static class MediaTypes
     public static bool IsSupported(string path) => ByExtension.ContainsKey(Path.GetExtension(path));
 
     public static string MimeFor(string path) => TryGet(path, out _, out var mime) ? mime : "application/octet-stream";
+
+    /// <summary>A file extension for a MIME type we accept (email attachments without a usable name), or null.</summary>
+    public static string? ExtensionFor(string? mimeType)
+    {
+        if (string.IsNullOrEmpty(mimeType))
+        {
+            return null;
+        }
+
+        return mimeType.ToLowerInvariant() switch
+        {
+            "image/jpg" or "image/pjpeg" => ".jpg",
+            "audio/x-m4a" or "audio/m4a" => ".m4a",
+            "audio/mp3" => ".mp3",
+            "audio/x-wav" or "audio/wave" => ".wav",
+            var m => ByExtension.FirstOrDefault(kv => kv.Value.Mime == m).Key,
+        };
+    }
+
+    /// <summary>Letters arrive as saved emails.</summary>
+    public static bool IsEmail(string path) => string.Equals(Path.GetExtension(path), ".eml", StringComparison.OrdinalIgnoreCase);
 }

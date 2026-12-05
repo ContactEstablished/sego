@@ -98,6 +98,8 @@ public sealed class Letter
     public Chapter? Chapter { get; set; }
     public Visibility Visibility { get; set; } = Visibility.Family;
     public string? SourceRelativePath { get; set; }
+    /// <summary>SHA-256 of the raw .eml, so importing the same email twice opens the existing letter.</summary>
+    public string? SourceSha256 { get; set; }
     public DateTime ImportedAtUtc { get; set; } = DateTime.UtcNow;
     public List<LetterMedia> Media { get; } = [];
 }

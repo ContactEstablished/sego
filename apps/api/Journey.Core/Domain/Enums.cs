@@ -12,7 +12,8 @@ public enum LocationSource { None, Exif, Takeout, Track, AreaByDate, Manual }
 
 public enum MediaSource { Inbox, Picker, Takeout, Letter, Manual }
 
-/// <summary>Who may see an item. Enforced by the exporter, not just the UI.</summary>
+/// <summary>Who may see an item. Enforced by EditionFilter, not just the UI. Declared from least to most
+/// private: HallmarkRules compares values, so keep this order.</summary>
 public enum Visibility { Public, Family, Private }
 
 public enum LetterMediaRole { Cover, Inline, Gallery }
