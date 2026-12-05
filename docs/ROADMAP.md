@@ -33,6 +33,29 @@ Acceptance criteria:
 Inbox folder watcher + drag-and-drop, the common ingest pipeline, derived images, the media grid
 in Inbox, multi-select, star, visibility, captions. Journey/chapter/companion editing.
 
+Acceptance criteria:
+1. **Common ingest pipeline** (`Journey.Ingest`): SHA-256 → dedupe → copy into `originals/YYYY/MM/`
+   (by local capture month; name clashes get ` (2)`; the source is never moved or edited) → metadata →
+   `MediaItem` → derived `thumb` 400px + `web` 2048px JPEGs (upright, sRGB, metadata/GPS stripped).
+2. **Time:** EXIF time with offset is exact; wall-clock time without an offset is read in the
+   journey's IANA zone; no time at all → the file's modified time.
+3. **Background jobs:** Channel + BackgroundService runner, progress over SSE (`/api/jobs/stream`),
+   cancel, and resume after restart (state in `ImportJob.StateJson`).
+4. **Inbox folder:** FileSystemWatcher + periodic rescan; waits for the size to stop changing; moves
+   a file to `inbox/.imported/` only after it is in the library; failures stay put with a plain reason.
+5. **Drag-and-drop:** desktop window → file/folder paths are copied (never moved); browser mode →
+   upload into `inbox/`.
+6. **Inbox screen:** grid grouped by week (newest first), live progress, click / Shift / Ctrl-Cmd
+   multi-select, bulk star / visibility / hide, caption editing; keyboard accessible, 44px targets.
+7. **Editing:** journey details, chapters (add/edit/delete, dates, companions) and people (role,
+   hide name in public).
+8. **Tests:** unit tests for the pipeline, API tests for import/dedupe/media updates, Playwright:
+   drop a photo into the inbox → it appears → star it. CI green on both OSes.
+
+Deferred: "looks like a baptism" suggestions, baptism → Family-only and "add to letter" (Phase 2;
+they need hallmarks and letters); AreaByDate location (Phase 3); video thumbnails (FFmpeg, later);
+WebP derived images (decide at export); a "delete from inbox instead of moving" setting.
+
 ## Phase 2 — Letters and hallmarks
 Paste/.eml letters, week numbering, attach media, hallmarks CRUD with types from the template.
 Site pages: Timeline (with filters) and Letter.
