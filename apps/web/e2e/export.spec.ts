@@ -118,13 +118,14 @@ test('build the site, then open it straight from a folder and from a web host', 
   await expect(page.getByText('It rained all week')).toBeVisible()
   const inline = page.locator('.letter-body img').first()
   await expect(inline).toBeVisible()
-  expect(await inline.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0)
+  // Visible (it has a box) can come before the picture has finished loading: wait for its pixels.
+  await expect.poll(() => inline.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBeGreaterThan(0)
 
   await page.getByRole('link', { name: 'Map', exact: true }).first().click()
   const picture = page.getByRole('region', { name: 'Map of Lisbon' })
   await expect(picture).toBeVisible()
   await expect(picture.locator('img')).toBeVisible()
-  expect(await picture.locator('img').evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0)
+  await expect.poll(() => picture.locator('img').evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBeGreaterThan(0)
   await expect(page.getByRole('button', { name: /Riverside/ })).toContainText('1')
   await expect(picture.getByText('© OpenStreetMap contributors')).toBeVisible()
   await page.getByRole('button', { name: 'Whole mission' }).click()
