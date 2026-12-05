@@ -11,6 +11,8 @@ using Journey.Core.Templates;
 using Microsoft.AspNetCore.Hosting.Server;
 using Microsoft.AspNetCore.Hosting.Server.Features;
 using Microsoft.AspNetCore.StaticFiles;
+using Journey.Api.Export;
+using Journey.Export;
 using Microsoft.Extensions.FileProviders;
 using Serilog;
 
@@ -71,14 +73,17 @@ builder.Services.AddHttpClient(RemoteMapSource.ClientName, c =>
 });
 builder.Services.AddSingleton(LocalMapSource.For);
 builder.Services.AddSingleton<MapService>();
+// The exported site is made from the embedded classic-script build, or apps/web in development.
+var ui = new ManifestEmbeddedFileProvider(typeof(Program).Assembly, "wwwroot");
+builder.Services.AddSingleton<ISiteBundle>(options.WebDir is { } webDir ? SiteBundle.FromWebDir(webDir) : SiteBundle.Embedded(ui));
+builder.Services.AddSingleton<ExportService>();
 
 var app = builder.Build();
 
 app.UseExceptionHandler();
 app.UseMiddleware<LocalAccessMiddleware>();
 
-// The built Vue app is embedded in the executable (see Journey.Api.csproj).
-var ui = new ManifestEmbeddedFileProvider(typeof(Program).Assembly, "wwwroot");
+// The built Vue app is embedded in the executable (see Journey.Api.csproj); `ui` is created above.
 // Map label fonts are .pbf glyph files, which the default type list doesn't know (it would 404 them).
 var contentTypes = new FileExtensionContentTypeProvider();
 contentTypes.Mappings[".pbf"] = "application/x-protobuf";
@@ -95,6 +100,7 @@ app.MapHallmarkEndpoints();
 app.MapSiteEndpoints();
 app.MapAreaEndpoints();
 app.MapMapEndpoints();
+app.MapExportEndpoints();
 
 app.MapGet("/", () => ui.GetFileInfo("studio.html").Exists
     ? Results.Redirect("/studio.html")

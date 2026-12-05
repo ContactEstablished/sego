@@ -1,4 +1,5 @@
 using Journey.Api.Maps;
+using Journey.Export;
 using Journey.Api.Security;
 using Journey.Ingest.Tests;
 using Microsoft.AspNetCore.TestHost;
@@ -28,7 +29,26 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
         var world = Path.Combine(AppDataDir, "world");
         Directory.CreateDirectory(world);
         var worldFile = TestMaps.WriteWorld(world, maxZoom: 8);
-        builder.ConfigureTestServices(s => s.AddSingleton<IMapSource>(new LocalMapSource(worldFile)));
+        builder.ConfigureTestServices(s =>
+        {
+            s.AddSingleton<IMapSource>(new LocalMapSource(worldFile));
+            s.AddSingleton<ISiteBundle>(new TestBundle());
+        });
+    }
+
+    /// <summary>Stands in for the built site files (tests don't run the web build).</summary>
+    private sealed class TestBundle : ISiteBundle
+    {
+        private static readonly Dictionary<string, string> Content = new()
+        {
+            ["site.js"] = "/* site */",
+            ["site.css"] = "/* css */",
+            ["map-assets/fonts/Noto Sans Regular/0-255.pbf"] = "glyphs",
+        };
+
+        public Stream? Open(string path) => Content.TryGetValue(path, out var s) ? new MemoryStream(System.Text.Encoding.UTF8.GetBytes(s)) : null;
+
+        public IEnumerable<string> Files(string folder) => Content.Keys.Where(k => k.StartsWith(folder + "/", StringComparison.Ordinal));
     }
 
     public string Token => Services.GetRequiredService<LaunchToken>().Value;

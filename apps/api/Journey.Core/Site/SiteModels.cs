@@ -113,3 +113,42 @@ public sealed record SiteMap(
     SiteMapFile? Overview,
     double? CityLat,
     double? CityLon);
+
+// ---- "This week" home page (PRODUCT_SPEC.md §5, site 1). ----
+
+/// <summary>The latest letter, split into its greeting ("Hola familia!") and a short teaser.</summary>
+public sealed record SiteHomeLetter(SiteLetterSummary Summary, string? Greeting, string Teaser, SiteAreaRef? Area, string? ChapterName);
+
+/// <summary>Where they are today. <see cref="NextEntryDay"/> is the next P-day (template weekday), if still within the journey.</summary>
+public sealed record SiteNow(
+    SiteChapter Chapter, SiteAreaRef? Area, int Week, DateOnly? NextEntryDay, int? ChapterCount);
+
+public enum ProgressState { Past, Current, Future }
+
+/// <summary>One bead/segment of the progress strip: the training stay or a numbered chapter. <see cref="Planned"/> ones aren't in the library yet (Id is empty).</summary>
+public sealed record SiteProgressChapter(
+    Guid Id, ChapterKind Kind, int? Number, string Name, DateOnly StartDate, DateOnly? EndDate, ProgressState State, int StarredHallmarks, int OtherHallmarks,
+    bool Planned = false);
+
+/// <summary>A hallmark above the strip: stars for starred ones, dots for the rest.</summary>
+public sealed record SiteProgressMark(DateOnly Date, Guid? ChapterId, string Title, bool Starred);
+
+public sealed record SiteProgress(
+    DateOnly StartDate, DateOnly? EndDate, DateOnly Today, DateOnly? Halfway, int MonthsIn, int? MonthsTotal,
+    IReadOnlyList<SiteProgressChapter> Chapters, IReadOnlyList<SiteProgressMark> Marks);
+
+public sealed record SiteStats(
+    int MonthsIn, int Chapters, int Areas, int Companions, int StarredHallmarks, int Letters, int Photos);
+
+public sealed record SiteHome(
+    SiteJourney Journey,
+    DateOnly Today,
+    SiteHomeLetter? Latest,
+    SiteMedia? HeroPhoto,
+    SiteNow? Now,
+    SiteProgress Progress,
+    SiteStats Stats,
+    IReadOnlyList<SiteHallmark> Hallmarks,
+    IReadOnlyList<SiteMedia> Photos,
+    DateOnly? PhotosFrom,
+    DateOnly? PhotosTo);

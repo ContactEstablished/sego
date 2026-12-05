@@ -32,6 +32,8 @@ public static class JourneyEndpoints
 
     public sealed record JourneyPlaces(PlacePick? Main, PlacePick? Home);
 
+    public sealed record ThemeInput(string Theme);
+
     public sealed record PersonDto(Guid Id, string DisplayName, PersonRole Role, bool HideNameInPublic);
 
     public sealed record PersonInput(string DisplayName, PersonRole Role, bool HideNameInPublic);
@@ -74,6 +76,31 @@ public static class JourneyEndpoints
             var journey = await db.Journeys.FirstAsync(ct);
             if (input.Main is { } main) (journey.MainCity, journey.MainCityLat, journey.MainCityLon) = (main.Name.Trim(), main.Lat, main.Lon);
             if (input.Home is { } home) (journey.HomeCity, journey.HomeLat, journey.HomeLon) = (home.Name.Trim(), home.Lat, home.Lon);
+            await db.SaveChangesAsync(ct);
+            return Results.NoContent();
+        });
+
+        // The site's look (Settings): the exported site uses it, not just this computer's studio.
+        app.MapPut("/api/journey/theme", async (ThemeInput input, LibrarySession session, CancellationToken ct) =>
+        {
+            if (!session.IsOpen) return NoLibrary();
+            if (input.Theme is not ("keepsake" or "starlight")) return UserErrors.Problem("That look isn't one the site has.", "Choose Keepsake or Starlight.");
+            await using var db = session.CreateDbContext();
+            var journey = await db.Journeys.FirstAsync(ct);
+            string? accent = null;
+            try
+            {
+                if (journey.ThemeJson is { } json && System.Text.Json.JsonDocument.Parse(json).RootElement.TryGetProperty("accent", out var a))
+                {
+                    accent = a.ValueKind == System.Text.Json.JsonValueKind.String ? a.GetString() : null;
+                }
+            }
+            catch (System.Text.Json.JsonException)
+            {
+                // a damaged value is simply replaced
+            }
+
+            journey.ThemeJson = System.Text.Json.JsonSerializer.Serialize(new { theme = input.Theme, accent });
             await db.SaveChangesAsync(ct);
             return Results.NoContent();
         });

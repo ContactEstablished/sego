@@ -7,7 +7,8 @@ namespace Journey.Api.Hosting;
 /// <c>journey-api --port 0 --parent-pid &lt;pid&gt; [--app-data &lt;dir&gt;]</c>.
 /// <c>--dev</c> (browser development) disables the token check for localhost.
 /// <c>--map-source &lt;file.pmtiles&gt;</c> (only with --dev, for end-to-end tests) cuts maps from a local
-/// file instead of downloading them.
+/// file instead of downloading them. <c>--web-dir &lt;apps/web&gt;</c> (only with --dev) exports the site from
+/// <c>dist-export/</c> and <c>public/</c> there instead of the files embedded in a packaged build.
 /// </summary>
 public sealed record SidecarOptions
 {
@@ -16,6 +17,7 @@ public sealed record SidecarOptions
     public bool Dev { get; init; }
     public string? AppDataDir { get; init; }
     public string? MapSource { get; init; }
+    public string? WebDir { get; init; }
 
     public static SidecarOptions Parse(IReadOnlyList<string> args)
     {
@@ -32,6 +34,7 @@ public sealed record SidecarOptions
                 "--app-data" => options with { AppDataDir = Next() },
                 "--dev" => options with { Dev = true },
                 "--map-source" => options with { MapSource = Next() },
+                "--web-dir" => options with { WebDir = Next() },
                 _ => options, // ignore unknown args (ASP.NET config switches etc.)
             };
         }
@@ -44,6 +47,11 @@ public sealed record SidecarOptions
         if (options.MapSource is not null && !options.Dev)
         {
             throw new ArgumentException("--map-source is only for development (--dev).");
+        }
+
+        if (options.WebDir is not null && !options.Dev)
+        {
+            throw new ArgumentException("--web-dir is only for development (--dev).");
         }
 
         return options;

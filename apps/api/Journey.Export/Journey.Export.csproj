@@ -2,5 +2,9 @@
   <ItemGroup>
     <ProjectReference Include="..\Journey.Core\Journey.Core.csproj" />
     <ProjectReference Include="..\Journey.Data\Journey.Data.csproj" />
+    <ProjectReference Include="..\Journey.Ingest\Journey.Ingest.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Journey.Ingest.Tests" />
   </ItemGroup>
 </Project>

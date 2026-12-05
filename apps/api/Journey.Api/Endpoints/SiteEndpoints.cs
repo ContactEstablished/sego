@@ -18,6 +18,14 @@ public static class SiteEndpoints
     {
         var group = app.MapGroup("/api/site");
 
+        group.MapGet("/home", async (string? edition, LibrarySession session, TemplateCatalog templates, CancellationToken ct) =>
+        {
+            if (!session.IsOpen) return NoLibrary();
+            if (ParseEdition(edition) is not { } e) return BadEdition();
+            await using var db = session.CreateDbContext();
+            return Results.Ok((await BuilderAsync(db, templates, e, ct)).Home());
+        });
+
         group.MapGet("/timeline", async (string? edition, LibrarySession session, TemplateCatalog templates, CancellationToken ct) =>
         {
             if (!session.IsOpen) return NoLibrary();
@@ -49,6 +57,13 @@ public static class SiteEndpoints
 
     internal static async Task<SiteBuilder> BuilderAsync(JourneyDbContext db, TemplateCatalog templates, Edition edition, CancellationToken ct)
     {
+        var (input, today) = await LoadInputAsync(db, templates, ct);
+        return new SiteBuilder(input, edition, today);
+    }
+
+    /// <summary>Everything the site builder reads, and today's date in the journey's time zone.</summary>
+    internal static async Task<(SiteInput Input, DateOnly Today)> LoadInputAsync(JourneyDbContext db, TemplateCatalog templates, CancellationToken ct)
+    {
         var journey = await db.Journeys.AsNoTracking().FirstAsync(ct);
         var input = new SiteInput(
             journey,
@@ -61,8 +76,7 @@ public static class SiteEndpoints
             await db.Areas.AsNoTracking().ToListAsync(ct),
             await db.MapFiles.AsNoTracking().ToListAsync(ct));
         var calendar = new JourneyCalendar(journey.StartDate, journey.TimeZoneId);
-        var today = DateOnly.FromDateTime(calendar.ToLocal(DateTime.UtcNow));
-        return new SiteBuilder(input, edition, today);
+        return (input, DateOnly.FromDateTime(calendar.ToLocal(DateTime.UtcNow)));
     }
 
     private static Edition? ParseEdition(string? value) =>

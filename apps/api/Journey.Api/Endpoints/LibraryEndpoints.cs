@@ -132,16 +132,9 @@ public static class LibraryEndpoints
                 _ => root,
             };
             Directory.CreateDirectory(folder);
-            try
-            {
-                var opener = OperatingSystem.IsWindows() ? "explorer.exe" : OperatingSystem.IsMacOS() ? "open" : "xdg-open";
-                using var _ = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(opener) { ArgumentList = { folder }, UseShellExecute = false });
-                return Results.NoContent();
-            }
-            catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException)
-            {
-                return UserErrors.Problem("The folder couldn't be opened.", $"Open it yourself in your file browser: {folder}", StatusCodes.Status500InternalServerError);
-            }
+            return Hosting.FileBrowser.TryOpen(folder)
+                ? Results.NoContent()
+                : UserErrors.Problem("The folder couldn't be opened.", $"Open it yourself in your file browser: {folder}", StatusCodes.Status500InternalServerError);
         });
 
         return group;
