@@ -86,3 +86,47 @@ export interface Job {
   finishedAt: string | null
   problemFiles: { file: string; message: string }[]
 }
+
+export type ChapterKind = 'Call' | 'Training' | 'Transfer' | 'Home' | 'Custom'
+export type ChapterPersonRole = 'Companion' | 'Trainer' | 'Trainee' | 'Leader' | 'Other'
+export type PersonRole = 'Companion' | 'Leader' | 'Member' | 'Family' | 'Other'
+
+export interface ChapterPerson {
+  personId: string
+  role: ChapterPersonRole
+}
+
+export interface Chapter {
+  id: string
+  kind: ChapterKind
+  number: number | null
+  name: string
+  startDate: string
+  endDate: string | null
+  areaId: string | null
+  notes: string | null
+  people: ChapterPerson[]
+}
+
+export type ChapterInput = Omit<Chapter, 'id' | 'areaId'>
+
+export interface Person {
+  id: string
+  displayName: string
+  role: PersonRole
+  hideNameInPublic: boolean
+}
+
+export type PersonInput = Omit<Person, 'id'>
+
+export interface JourneyUpdate {
+  personTitle: string | null
+  personName: string
+  journeyName: string
+  mainCity: string | null
+  homeCity: string | null
+  startDate: string
+  plannedEndDate: string | null
+  timeZoneId: string
+  siteTitle: string | null
+}
