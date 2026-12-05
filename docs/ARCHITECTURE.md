@@ -125,19 +125,27 @@ Google.Apis.Auth, Serilog (rolling file in app-data `logs/`).
 - `Hallmark`: Id, Type, CustomLabel?, Date, Title, Description, Starred, Visibility, ChapterId?,
   LetterId?
 - `HallmarkMedia`: HallmarkId, MediaItemId, SortOrder
-- `ImportJob`: Id, Kind, Status, Progress, StartedAt, FinishedAt, Summary, Error
+- `ImportJob`: Id, Kind, Status, Progress, StartedAt, FinishedAt, Summary, Error, StateJson
+  (file list + per-file outcome, so an interrupted job resumes where it stopped)
 - `Setting`: Key, Value (library-scoped settings)
 
 ## 6. Ingest pipelines
 
 Common steps for every new file: hash → dedupe → copy into `originals/YYYY/MM/` (never move or
-edit the source) → read metadata (MetadataExtractor) → create `MediaItem` → enqueue derived images
-(Magick.NET: `thumb` 400px, `web` 2048px JPEG/WebP, auto-orient, strip metadata) → resolve location
-(section 7).
+edit the source) → read metadata (MetadataExtractor) → create `MediaItem` → derived images
+(Magick.NET: `derived/thumb/{id}.jpg` 400px and `derived/web/{id}.jpg` 2048px JPEG, auto-orient,
+sRGB, strip metadata; made by the import job right after each file, and on demand by
+`/api/media/{id}/thumb|web` if missing; WebP is decided at export) → resolve location (section 7).
+Code: `Journey.Ingest` (`MediaImporter`, `DerivedImages`), jobs in `Journey.Api/Jobs`
+(`ImportJobService` runs import jobs one at a time; `InboxWatcher`).
 
 - **Inbox folder:** `FileSystemWatcher` + periodic rescan; wait until the file size is stable before
   importing; move nothing out of `inbox/` until the import succeeds, then move to
-  `inbox/.imported/` (or delete, per setting).
+  `inbox/.imported/`. Files that fail stay put and aren't retried until they change.
+  (A "delete instead of move" setting is deferred.)
+- **Drag-and-drop:** in the desktop window, Tauri's drag-drop event gives real paths →
+  `POST /api/import/paths` (copied, never moved). In browser dev mode, files are uploaded into
+  `inbox/` (`POST /api/import/upload`) and the watcher takes it from there.
 - **Google Photos Picker:** desktop OAuth (loopback redirect + PKCE) via Google.Apis.Auth;
   scope `photospicker.mediaitems.readonly`. Flow: create session → open `pickerUri` in the system
   browser → poll the session until items are set → list media items (paged) → download each with
