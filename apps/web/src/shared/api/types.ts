@@ -33,3 +33,56 @@ export interface JourneyDetails {
   timeZoneId: string
   siteTitle: string | null
 }
+
+export type Visibility = 'Public' | 'Family' | 'Private'
+export type MediaKind = 'Photo' | 'Video' | 'Audio'
+
+export interface MediaItem {
+  id: string
+  kind: MediaKind
+  mimeType: string
+  originalFileName: string
+  width: number | null
+  height: number | null
+  takenAtUtc: string | null
+  /** Journey-local time, "yyyy-MM-ddTHH:mm". */
+  takenAtLocal: string | null
+  /** Week 1 starts on the journey start date; 0 or less is before it. */
+  week: number | null
+  lat: number | null
+  lon: number | null
+  locationSource: string
+  source: string
+  caption: string | null
+  starred: boolean
+  visibility: Visibility
+  hidden: boolean
+  hasPreview: boolean
+}
+
+export interface MediaUpdate {
+  ids: string[]
+  starred?: boolean
+  visibility?: Visibility
+  hidden?: boolean
+  caption?: string
+}
+
+export type JobStatus = 'Queued' | 'Running' | 'Succeeded' | 'Failed' | 'Cancelled'
+
+export interface Job {
+  id: string
+  kind: string
+  status: JobStatus
+  total: number
+  done: number
+  imported: number
+  duplicates: number
+  problems: number
+  progress: number
+  summary: string | null
+  error: string | null
+  startedAt: string | null
+  finishedAt: string | null
+  problemFiles: { file: string; message: string }[]
+}

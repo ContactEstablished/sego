@@ -17,11 +17,12 @@ const NETWORK_ERROR = new UserFacingError(
 async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
   let response: Response
   try {
+    const isForm = body instanceof FormData
     response = await fetch(path, {
       method,
       credentials: 'same-origin',
-      headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
-      body: body === undefined ? undefined : JSON.stringify(body),
+      headers: body === undefined || isForm ? undefined : { 'Content-Type': 'application/json' },
+      body: body === undefined ? undefined : isForm ? body : JSON.stringify(body),
     })
   } catch {
     throw NETWORK_ERROR
@@ -38,13 +39,18 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
     throw new UserFacingError(title, detail)
   }
 
-  if (response.status === 202 || response.status === 204) return undefined as T
-  return (await response.json()) as T
+  if (response.status === 204) return undefined as T
+  const text = await response.text()
+  return (text ? JSON.parse(text) : undefined) as T
 }
 
 export const api = {
   get: <T>(path: string) => request<T>('GET', path),
   post: <T>(path: string, body?: unknown) => request<T>('POST', path, body),
+  put: <T>(path: string, body?: unknown) => request<T>('PUT', path, body),
+  patch: <T>(path: string, body?: unknown) => request<T>('PATCH', path, body),
+  del: <T>(path: string) => request<T>('DELETE', path),
+  upload: <T>(path: string, form: FormData) => request<T>('POST', path, form),
 }
 
 export function toUserError(e: unknown): UserFacingError {

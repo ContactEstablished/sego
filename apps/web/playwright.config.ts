@@ -9,10 +9,22 @@ process.env.E2E_LIBRARY_ROOT ??= join(tmpdir(), `journey-e2e-lib-${Date.now()}`)
 export default defineConfig({
   testDir: './e2e',
   timeout: 60_000,
+  // One API process serves one open library at a time, so tests run one after another.
+  workers: 1,
+  fullyParallel: false,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? 'github' : 'list',
   use: { baseURL: 'http://localhost:5420', trace: 'retain-on-failure' },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } }],
+  projects: [
+    // First run needs an API with no library open, so it goes before anything that creates one.
+    { name: 'first-run', testMatch: /setup\.spec\.ts/, use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } },
+    {
+      name: 'chromium',
+      testIgnore: /setup\.spec\.ts/,
+      dependencies: ['first-run'],
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } },
+    },
+  ],
   webServer: [
     {
       command: `dotnet run --project ../api/Journey.Api -- --dev --port 5421 --app-data "${appData}"`,

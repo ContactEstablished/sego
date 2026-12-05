@@ -115,8 +115,38 @@ public static class LibraryEndpoints
             }
         });
 
+        // Opens the library (or a folder inside it) in Explorer / Finder. Local machine only, by design.
+        group.MapPost("/reveal", (RevealRequest request, LibrarySession session) =>
+        {
+            var root = session.Root;
+            if (root is null)
+            {
+                return UserErrors.Problem("No journey library is open.", "Finish Setup, or open your library folder from Settings.", StatusCodes.Status409Conflict);
+            }
+
+            var folder = request.What switch
+            {
+                "inbox" => System.IO.Path.Combine(root, "inbox"),
+                "exports" => System.IO.Path.Combine(root, "exports"),
+                _ => root,
+            };
+            Directory.CreateDirectory(folder);
+            try
+            {
+                var opener = OperatingSystem.IsWindows() ? "explorer.exe" : OperatingSystem.IsMacOS() ? "open" : "xdg-open";
+                using var _ = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(opener) { ArgumentList = { folder }, UseShellExecute = false });
+                return Results.NoContent();
+            }
+            catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException)
+            {
+                return UserErrors.Problem("The folder couldn't be opened.", $"Open it yourself in your file browser: {folder}", StatusCodes.Status500InternalServerError);
+            }
+        });
+
         return group;
     }
+
+    public sealed record RevealRequest(string? What);
 
     private static readonly System.Linq.Expressions.Expression<Func<JourneyInfo, JourneySummary>> ToSummary = j =>
         new JourneySummary(j.Id, j.TemplateKey, j.PersonTitle, j.PersonName, j.JourneyName, j.MainCity, j.HomeCity,
