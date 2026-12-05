@@ -90,6 +90,10 @@ lives in `scripts/*.mjs`.
 - New EF migration: `dotnet ef migrations add <Name> --project apps/api/Journey.Data
   --startup-project apps/api/Journey.Data --output-dir Migrations` (after `dotnet tool restore`).
 - Regenerate image fixtures (optional, needs `uv`): `uv run scripts/fixtures/make_fixtures.py`
+- Rebuild the offline place list (rare; downloads GeoNames, output committed):
+  `node scripts/make-places.mjs` → `apps/api/Journey.Core/Places/places.tsv.gz`
+- Cut maps from a local file instead of the internet (dev/e2e only, needs `--dev`):
+  `dotnet run --project apps/api/Journey.Api -- --dev --map-source <file.pmtiles>`
 
 ## Working style for this repo
 

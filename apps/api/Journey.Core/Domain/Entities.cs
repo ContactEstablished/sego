@@ -11,7 +11,11 @@ public sealed class JourneyInfo
     public required string PersonName { get; set; }
     public required string JourneyName { get; set; }
     public string? MainCity { get; set; }
+    public double? MainCityLat { get; set; }
+    public double? MainCityLon { get; set; }
     public string? HomeCity { get; set; }
+    public double? HomeLat { get; set; }
+    public double? HomeLon { get; set; }
     public DateOnly StartDate { get; set; }
     public DateOnly? PlannedEndDate { get; set; }
     public required string TimeZoneId { get; set; }
@@ -24,7 +28,9 @@ public sealed class Area
     public Guid Id { get; set; } = Guid.CreateVersion7();
     public required string Name { get; set; }
     public string? Color { get; set; }
+    /// <summary>One GeoJSON Polygon geometry (lon/lat).</summary>
     public string? PolygonGeoJson { get; set; }
+    /// <summary>A point inside the polygon (label point; where area-placed items go).</summary>
     public double? CentroidLat { get; set; }
     public double? CentroidLon { get; set; }
     public List<Chapter> Chapters { get; } = [];
@@ -40,6 +46,10 @@ public sealed class Chapter
     public DateOnly? EndDate { get; set; }
     public Guid? AreaId { get; set; }
     public Area? Area { get; set; }
+    /// <summary>For chapters outside the city map (e.g. the training place): a named place from the place list.</summary>
+    public string? PlaceName { get; set; }
+    public double? PlaceLat { get; set; }
+    public double? PlaceLon { get; set; }
     public string? Notes { get; set; }
     public List<ChapterPerson> People { get; } = [];
 }
@@ -78,6 +88,8 @@ public sealed class MediaItem
     public double? Lat { get; set; }
     public double? Lon { get; set; }
     public LocationSource LocationSource { get; set; }
+    /// <summary>The area the location came from (AreaByDate or a manual "Place in area").</summary>
+    public Guid? AreaId { get; set; }
     public MediaSource Source { get; set; }
     public string? GoogleMediaId { get; set; }
     public string? Caption { get; set; }
@@ -153,6 +165,28 @@ public sealed class ImportJob
     public string? Error { get; set; }
     /// <summary>Opaque resume state for the job runner.</summary>
     public string? StateJson { get; set; }
+}
+
+public enum MapFileKind { City, Overview }
+
+/// <summary>An offline map extract stored in the library's maps/ folder.</summary>
+public sealed class MapFile
+{
+    public Guid Id { get; set; } = Guid.CreateVersion7();
+    public MapFileKind Kind { get; set; }
+    /// <summary>Path relative to the library root, with forward slashes.</summary>
+    public required string RelativePath { get; set; }
+    public double MinLon { get; set; }
+    public double MinLat { get; set; }
+    public double MaxLon { get; set; }
+    public double MaxLat { get; set; }
+    public int MinZoom { get; set; }
+    public int MaxZoom { get; set; }
+    public long SizeBytes { get; set; }
+    /// <summary>The source build it was cut from (e.g. "20261205").</summary>
+    public required string SourceBuild { get; set; }
+    public required string SchemaVersion { get; set; }
+    public DateTime DownloadedAtUtc { get; set; } = DateTime.UtcNow;
 }
 
 public sealed class Setting

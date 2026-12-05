@@ -4,6 +4,7 @@ using Journey.Api.Endpoints;
 using Journey.Api.Hosting;
 using Journey.Api.Jobs;
 using Journey.Api.Library;
+using Journey.Api.Maps;
 using Journey.Api.Security;
 using Journey.Core.Configuration;
 using Journey.Core.Templates;
@@ -61,6 +62,14 @@ builder.Services.AddSingleton<ImportJobService>();
 builder.Services.AddHostedService(sp => sp.GetRequiredService<ImportJobService>());
 builder.Services.AddSingleton<InboxWatcher>();
 builder.Services.AddHostedService(sp => sp.GetRequiredService<InboxWatcher>());
+// Offline map downloads: the only outgoing requests besides Google (when connected) and updates.
+builder.Services.AddHttpClient(RemoteMapSource.ClientName, c =>
+{
+    c.Timeout = TimeSpan.FromMinutes(2);
+    c.DefaultRequestHeaders.UserAgent.ParseAdd($"JourneyStudio/{AppConfig.Current.Version} (offline map download)");
+});
+builder.Services.AddSingleton(LocalMapSource.For);
+builder.Services.AddSingleton<MapService>();
 
 var app = builder.Build();
 
@@ -80,6 +89,8 @@ app.MapJourneyEndpoints();
 app.MapLetterEndpoints();
 app.MapHallmarkEndpoints();
 app.MapSiteEndpoints();
+app.MapAreaEndpoints();
+app.MapMapEndpoints();
 
 app.MapGet("/", () => ui.GetFileInfo("studio.html").Exists
     ? Results.Redirect("/studio.html")

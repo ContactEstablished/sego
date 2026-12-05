@@ -10,7 +10,10 @@ public sealed record AppConfig(
     string Version,
     string DefaultTheme,
     string? DefaultAccent,
-    string DefaultTemplate)
+    string DefaultTemplate,
+    string? MapBuildsUrl = null,
+    string? MapBuildBaseUrl = null,
+    int MapTileSchemaMajor = 4)
 {
     private static readonly Lazy<AppConfig> LazyCurrent = new(Load);
 

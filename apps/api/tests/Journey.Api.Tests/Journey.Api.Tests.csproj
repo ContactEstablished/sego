@@ -8,5 +8,6 @@
   <ItemGroup>
     <None Include="..\Journey.Ingest.Tests\Fixtures\**" LinkBase="Fixtures" CopyToOutputDirectory="PreserveNewest" />
     <Compile Include="..\Journey.Ingest.Tests\TestEmails.cs" Link="TestEmails.cs" />
+    <Compile Include="..\Journey.Ingest.Tests\TestMaps.cs" Link="TestMaps.cs" />
   </ItemGroup>
 </Project>

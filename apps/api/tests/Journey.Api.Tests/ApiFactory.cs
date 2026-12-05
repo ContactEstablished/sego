@@ -1,4 +1,7 @@
+using Journey.Api.Maps;
 using Journey.Api.Security;
+using Journey.Ingest.Tests;
+using Microsoft.AspNetCore.TestHost;
 using Journey.Core.Configuration;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -21,6 +24,11 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
         var paths = new AppDataPaths(AppDataDir);
         paths.EnsureCreated();
         builder.ConfigureServices(s => s.AddSingleton(paths));
+        // Maps are cut from a small synthetic world file: tests never touch the network.
+        var world = Path.Combine(AppDataDir, "world");
+        Directory.CreateDirectory(world);
+        var worldFile = TestMaps.WriteWorld(world, maxZoom: 8);
+        builder.ConfigureTestServices(s => s.AddSingleton<IMapSource>(new LocalMapSource(worldFile)));
     }
 
     public string Token => Services.GetRequiredService<LaunchToken>().Value;

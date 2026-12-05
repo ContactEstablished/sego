@@ -7,5 +7,7 @@
     <EmbeddedResource Include="..\..\..\templates\*.json" LogicalName="templates/%(Filename)%(Extension)" />
     <!-- White-label config: app name, bundle id, app-data folder. -->
     <EmbeddedResource Include="..\..\..\app.config.json" LogicalName="app.config.json" />
+    <!-- Offline place list (GeoNames, CC BY 4.0), built by scripts/make-places.mjs. -->
+    <EmbeddedResource Include="Places\places.tsv.gz" LogicalName="places.tsv.gz" />
   </ItemGroup>
 </Project>

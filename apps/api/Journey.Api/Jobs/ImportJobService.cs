@@ -212,6 +212,7 @@ public sealed class ImportJobService : BackgroundService
                 await SaveAsync(db, job, state, CancellationToken.None);
             }
 
+            await PlaceByAreaAsync(db, CancellationToken.None);
             job.Status = ImportJobStatus.Succeeded;
             job.FinishedAt = DateTime.UtcNow;
             job.Summary = Summarize(state, entry);
@@ -219,6 +220,7 @@ public sealed class ImportJobService : BackgroundService
         }
         catch (OperationCanceledException) when (!stoppingToken.IsCancellationRequested)
         {
+            await PlaceByAreaAsync(db, CancellationToken.None);
             job.Status = ImportJobStatus.Cancelled;
             job.FinishedAt = DateTime.UtcNow;
             job.Summary = "Stopped. " + Summarize(state, entry);
@@ -238,6 +240,21 @@ public sealed class ImportJobService : BackgroundService
         finally
         {
             _running.TryRemove(jobId, out _);
+        }
+    }
+
+    /// <summary>New items without GPS go to the area served on their date (ARCHITECTURE.md §7).</summary>
+    private async Task PlaceByAreaAsync(JourneyDbContext db, CancellationToken ct)
+    {
+        try
+        {
+            db.ChangeTracker.Clear();
+            await LocationUpdater.ResolveAllAsync(db, ct);
+        }
+        catch (Exception ex) when (ex is DbUpdateException or InvalidOperationException or Microsoft.Data.Sqlite.SqliteException)
+        {
+            // Placement is re-run on the next change; an import never fails because of it.
+            _logger.LogWarning(ex, "Could not place new items by area");
         }
     }
 

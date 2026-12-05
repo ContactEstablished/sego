@@ -30,6 +30,7 @@ namespace Journey.Data.Migrations
                         .HasColumnType("REAL");
 
                     b.Property<string>("Color")
+                        .HasMaxLength(16)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Name")
@@ -71,6 +72,16 @@ namespace Journey.Data.Migrations
 
                     b.Property<int?>("Number")
                         .HasColumnType("INTEGER");
+
+                    b.Property<double?>("PlaceLat")
+                        .HasColumnType("REAL");
+
+                    b.Property<double?>("PlaceLon")
+                        .HasColumnType("REAL");
+
+                    b.Property<string>("PlaceName")
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
 
                     b.Property<DateOnly>("StartDate")
                         .HasColumnType("TEXT");
@@ -219,6 +230,12 @@ namespace Journey.Data.Migrations
                     b.Property<string>("HomeCity")
                         .HasColumnType("TEXT");
 
+                    b.Property<double?>("HomeLat")
+                        .HasColumnType("REAL");
+
+                    b.Property<double?>("HomeLon")
+                        .HasColumnType("REAL");
+
                     b.Property<string>("JourneyName")
                         .IsRequired()
                         .HasMaxLength(200)
@@ -226,6 +243,12 @@ namespace Journey.Data.Migrations
 
                     b.Property<string>("MainCity")
                         .HasColumnType("TEXT");
+
+                    b.Property<double?>("MainCityLat")
+                        .HasColumnType("REAL");
+
+                    b.Property<double?>("MainCityLon")
+                        .HasColumnType("REAL");
 
                     b.Property<string>("PersonName")
                         .IsRequired()
@@ -335,10 +358,70 @@ namespace Journey.Data.Migrations
                     b.ToTable("LetterMedia");
                 });
 
+            modelBuilder.Entity("Journey.Core.Domain.MapFile", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("DownloadedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("TEXT");
+
+                    b.Property<double>("MaxLat")
+                        .HasColumnType("REAL");
+
+                    b.Property<double>("MaxLon")
+                        .HasColumnType("REAL");
+
+                    b.Property<int>("MaxZoom")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<double>("MinLat")
+                        .HasColumnType("REAL");
+
+                    b.Property<double>("MinLon")
+                        .HasColumnType("REAL");
+
+                    b.Property<int>("MinZoom")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("RelativePath")
+                        .IsRequired()
+                        .HasMaxLength(400)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("SchemaVersion")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("SizeBytes")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("SourceBuild")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Kind");
+
+                    b.ToTable("MapFiles");
+                });
+
             modelBuilder.Entity("Journey.Core.Domain.MediaItem", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("AreaId")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Caption")
@@ -416,7 +499,11 @@ namespace Journey.Data.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("AreaId");
+
                     b.HasIndex("GoogleMediaId");
+
+                    b.HasIndex("LocationSource");
 
                     b.HasIndex("Sha256")
                         .IsUnique();

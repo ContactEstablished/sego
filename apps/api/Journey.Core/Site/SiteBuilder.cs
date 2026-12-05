@@ -8,7 +8,7 @@ namespace Journey.Core.Site;
 /// Turns library rows into the follower site's data for one edition. Pure: the caller loads the
 /// rows (with Letter.Media, Hallmark.Media and Chapter.People included) and decides "today".
 /// </summary>
-public sealed class SiteBuilder
+public sealed partial class SiteBuilder
 {
     private const string HalfwayType = "halfway";
     private const int PhotoDayPreview = 6;
@@ -22,6 +22,7 @@ public sealed class SiteBuilder
     private readonly Dictionary<Guid, string> _letterKeys;
     private readonly List<Hallmark> _hallmarks;
     private readonly List<SiteChapter> _chapters;
+    private readonly Dictionary<Guid, Area> _areas;
 
     public SiteBuilder(SiteInput input, Edition edition, DateOnly today)
     {
@@ -62,8 +63,11 @@ public sealed class SiteBuilder
                         ? new SitePerson(name, cp.Role)
                         : null)
                     .OfType<SitePerson>()
-                    .ToList()))
+                    .ToList(),
+                c.AreaId,
+                c.PlaceName))
             .ToList();
+        _areas = (input.Areas ?? []).ToDictionary(a => a.Id);
     }
 
     public SiteJourney Journey
@@ -154,6 +158,8 @@ public sealed class SiteBuilder
         }
 
         var chapterId = letter.ChapterId ?? ChapterLookup.Covering(_in.Chapters, letter.PDayDate)?.Id;
+        var chapter = _chapters.FirstOrDefault(c => c.Id == chapterId);
+        var area = chapter?.AreaId is { } aid && _areas.TryGetValue(aid, out var a) ? new SiteAreaRef(a.Id, a.Name) : null;
         return new SiteLetter(
             Journey,
             Summary(letter, _letters[index].Key),
@@ -161,10 +167,11 @@ public sealed class SiteBuilder
             ordered,
             inline,
             _hallmarks.Where(h => h.LetterId == letter.Id).OrderBy(h => h.Date).Select(ToSite).ToList(),
-            _chapters.FirstOrDefault(c => c.Id == chapterId),
+            chapter,
             previous,
             next,
-            expected);
+            expected,
+            area);
     }
 
     private SiteLetterSummary Summary(Letter letter, string key)

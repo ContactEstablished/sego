@@ -36,7 +36,7 @@ Re-check these before building the related phase; external APIs change.
 - v4 tiles work with `@protomaps/basemaps` styles ≥ 4.0.0 (5.7.2 current on npm).
   https://docs.protomaps.com/basemaps/downloads
 - Measured extract sizes: `decisions/005-offline-map-extract.md` (30 km city at z15 ≈ 8 MB).
-- GeoNames `cities1000` (places with population ≥ 1000, ~130k rows), CC BY 4.0 — credit GeoNames.
+- GeoNames `cities1000` (places with population ≥ 1000, ~172k rows, 4.3 MB gzipped), CC BY 4.0 — credit GeoNames.
   https://download.geonames.org/export/dump/readme.txt
 
 ## Packaging

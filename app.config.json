@@ -8,5 +8,8 @@
   "defaultTheme": "keepsake",
   "defaultAccent": null,
   "defaultTemplate": "mission",
-  "updaterUrl": null
+  "updaterUrl": null,
+  "mapBuildsUrl": "https://build-metadata.protomaps.dev/builds.json",
+  "mapBuildBaseUrl": "https://build.protomaps.com/",
+  "mapTileSchemaMajor": 4
 }

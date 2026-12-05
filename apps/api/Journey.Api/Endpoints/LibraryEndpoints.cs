@@ -30,7 +30,8 @@ public static class LibraryEndpoints
     public sealed record JourneySummary(
         Guid Id, string TemplateKey, string? PersonTitle, string PersonName, string JourneyName,
         string? MainCity, string? HomeCity, DateOnly StartDate, DateOnly? PlannedEndDate, string TimeZoneId,
-        string? SiteTitle, string? ThemeJson);
+        string? SiteTitle, string? ThemeJson,
+        double? MainCityLat, double? MainCityLon, double? HomeLat, double? HomeLon);
 
     public sealed record LibraryStatus(bool Open, string? Path, JourneySummary? Journey, string SuggestedParent);
 
@@ -150,7 +151,8 @@ public static class LibraryEndpoints
 
     private static readonly System.Linq.Expressions.Expression<Func<JourneyInfo, JourneySummary>> ToSummary = j =>
         new JourneySummary(j.Id, j.TemplateKey, j.PersonTitle, j.PersonName, j.JourneyName, j.MainCity, j.HomeCity,
-            j.StartDate, j.PlannedEndDate, j.TimeZoneId, j.SiteTitle, j.ThemeJson);
+            j.StartDate, j.PlannedEndDate, j.TimeZoneId, j.SiteTitle, j.ThemeJson,
+            j.MainCityLat, j.MainCityLon, j.HomeLat, j.HomeLon);
 
     private static IResult? Validate(JourneyDetails d, TemplateCatalog templates)
     {

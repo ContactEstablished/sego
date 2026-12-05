@@ -3,6 +3,7 @@ using Journey.Api.Library;
 using Journey.Core.Domain;
 using Journey.Core.Templates;
 using Journey.Data;
+using Journey.Ingest.Import;
 using Microsoft.EntityFrameworkCore;
 
 namespace Journey.Api.Endpoints;
@@ -18,11 +19,18 @@ public static class JourneyEndpoints
 
     public sealed record ChapterDto(
         Guid Id, ChapterKind Kind, int? Number, string Name, DateOnly StartDate, DateOnly? EndDate,
-        Guid? AreaId, string? Notes, IReadOnlyList<ChapterPersonDto> People);
+        Guid? AreaId, string? Notes, IReadOnlyList<ChapterPersonDto> People,
+        string? PlaceName, double? PlaceLat, double? PlaceLon);
 
     public sealed record ChapterInput(
         ChapterKind Kind, int? Number, string Name, DateOnly StartDate, DateOnly? EndDate, string? Notes,
-        IReadOnlyList<ChapterPersonDto>? People);
+        IReadOnlyList<ChapterPersonDto>? People,
+        Guid? AreaId = null, string? PlaceName = null, double? PlaceLat = null, double? PlaceLon = null);
+
+    /// <summary>A place picked from the offline place list.</summary>
+    public sealed record PlacePick(string Name, double Lat, double Lon);
+
+    public sealed record JourneyPlaces(PlacePick? Main, PlacePick? Home);
 
     public sealed record PersonDto(Guid Id, string DisplayName, PersonRole Role, bool HideNameInPublic);
 
@@ -44,12 +52,28 @@ public static class JourneyEndpoints
             journey.PersonTitle = Clean(u.PersonTitle);
             journey.PersonName = u.PersonName.Trim();
             journey.JourneyName = u.JourneyName.Trim();
+            // A renamed city no longer matches the coordinates picked for the old name.
+            if (Clean(u.MainCity) != journey.MainCity) (journey.MainCityLat, journey.MainCityLon) = (null, null);
+            if (Clean(u.HomeCity) != journey.HomeCity) (journey.HomeLat, journey.HomeLon) = (null, null);
             journey.MainCity = Clean(u.MainCity);
             journey.HomeCity = Clean(u.HomeCity);
             journey.StartDate = u.StartDate;
             journey.PlannedEndDate = u.PlannedEndDate;
             journey.TimeZoneId = u.TimeZoneId;
             journey.SiteTitle = Clean(u.SiteTitle);
+            await db.SaveChangesAsync(ct);
+            return Results.NoContent();
+        });
+
+        // The main city and home town picked from the place list (Setup step 3, Areas & transfers).
+        app.MapPut("/api/journey/places", async (JourneyPlaces input, LibrarySession session, CancellationToken ct) =>
+        {
+            if (!session.IsOpen) return NoLibrary();
+            if (InvalidPlace(input.Main) || InvalidPlace(input.Home)) return BadPlace();
+            await using var db = session.CreateDbContext();
+            var journey = await db.Journeys.FirstAsync(ct);
+            if (input.Main is { } main) (journey.MainCity, journey.MainCityLat, journey.MainCityLon) = (main.Name.Trim(), main.Lat, main.Lon);
+            if (input.Home is { } home) (journey.HomeCity, journey.HomeLat, journey.HomeLon) = (home.Name.Trim(), home.Lat, home.Lon);
             await db.SaveChangesAsync(ct);
             return Results.NoContent();
         });
@@ -83,11 +107,13 @@ public static class JourneyEndpoints
             if (ChapterPlanner.Validate(input.Name, input.StartDate, input.EndDate) is { } p) return UserErrors.Problem(p.WhatHappened, p.WhatToDo);
 
             await using var db = session.CreateDbContext();
+            if (await CheckPlaceAsync(db, input, ct) is { } bad) return bad;
             var chapter = new Chapter { Name = input.Name.Trim(), Kind = input.Kind };
             Apply(chapter, input);
             db.Chapters.Add(chapter);
             if (await SetPeopleAsync(db, chapter, input.People, ct) is { } problem) return problem;
             await db.SaveChangesAsync(ct);
+            await LocationUpdater.ResolveAllAsync(db, ct);
             return Results.Ok((await LoadChaptersAsync(db, ct)).First(c => c.Id == chapter.Id));
         });
 
@@ -99,9 +125,11 @@ public static class JourneyEndpoints
             await using var db = session.CreateDbContext();
             var chapter = await db.Chapters.Include(c => c.People).FirstOrDefaultAsync(c => c.Id == id, ct);
             if (chapter is null) return Gone();
+            if (await CheckPlaceAsync(db, input, ct) is { } bad) return bad;
             Apply(chapter, input);
             if (await SetPeopleAsync(db, chapter, input.People, ct) is { } problem) return problem;
             await db.SaveChangesAsync(ct);
+            await LocationUpdater.ResolveAllAsync(db, ct);
             return Results.Ok((await LoadChaptersAsync(db, ct)).First(c => c.Id == id));
         });
 
@@ -111,7 +139,9 @@ public static class JourneyEndpoints
             await using var db = session.CreateDbContext();
             // Letters and hallmarks keep existing; they just lose the link (SetNull in the schema).
             var deleted = await db.Chapters.Where(c => c.Id == id).ExecuteDeleteAsync(ct);
-            return deleted == 0 ? Gone() : Results.NoContent();
+            if (deleted == 0) return Gone();
+            await LocationUpdater.ResolveAllAsync(db, ct);
+            return Results.NoContent();
         });
 
         var people = app.MapGroup("/api/people");
@@ -169,7 +199,32 @@ public static class JourneyEndpoints
         chapter.StartDate = input.StartDate;
         chapter.EndDate = input.EndDate;
         chapter.Notes = Clean(input.Notes);
+        chapter.AreaId = input.AreaId;
+        var hasPlace = !string.IsNullOrWhiteSpace(input.PlaceName) && input.PlaceLat is not null && input.PlaceLon is not null;
+        chapter.PlaceName = hasPlace ? input.PlaceName!.Trim() : null;
+        chapter.PlaceLat = hasPlace ? input.PlaceLat : null;
+        chapter.PlaceLon = hasPlace ? input.PlaceLon : null;
     }
+
+    private static async Task<IResult?> CheckPlaceAsync(JourneyDbContext db, ChapterInput input, CancellationToken ct)
+    {
+        if (input.AreaId is { } areaId && !await db.Areas.AnyAsync(a => a.Id == areaId, ct))
+        {
+            return UserErrors.Problem("That area is no longer on the map.", "Refresh the page and pick the area again.");
+        }
+        if (input.PlaceLat is not null || input.PlaceLon is not null)
+        {
+            if (InvalidPlace(new PlacePick(input.PlaceName ?? "", input.PlaceLat ?? 999, input.PlaceLon ?? 999))) return BadPlace();
+        }
+        return null;
+    }
+
+    private static bool InvalidPlace(PlacePick? p) =>
+        p is not null && (string.IsNullOrWhiteSpace(p.Name) || p.Name.Trim().Length > 200 ||
+            !double.IsFinite(p.Lat) || !double.IsFinite(p.Lon) || p.Lat is < -90 or > 90 || p.Lon is < -180 or > 180);
+
+    private static IResult BadPlace() =>
+        UserErrors.Problem("That place couldn't be used.", "Search for the place again and pick it from the list.");
 
     private static async Task<IResult?> SetPeopleAsync(JourneyDbContext db, Chapter chapter, IReadOnlyList<ChapterPersonDto>? wanted, CancellationToken ct)
     {
@@ -204,7 +259,7 @@ public static class JourneyEndpoints
         return list
             .OrderBy(c => c.StartDate).ThenBy(c => c.Kind).ThenBy(c => c.Number)
             .Select(c => new ChapterDto(c.Id, c.Kind, c.Number, c.Name, c.StartDate, c.EndDate, c.AreaId, c.Notes,
-                c.People.Select(p => new ChapterPersonDto(p.PersonId, p.Role)).ToList()))
+                c.People.Select(p => new ChapterPersonDto(p.PersonId, p.Role)).ToList(), c.PlaceName, c.PlaceLat, c.PlaceLon))
             .ToList();
     }
 

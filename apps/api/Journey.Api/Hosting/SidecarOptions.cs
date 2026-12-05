@@ -6,6 +6,8 @@ namespace Journey.Api.Hosting;
 /// Command-line options. Tauri starts the sidecar with
 /// <c>journey-api --port 0 --parent-pid &lt;pid&gt; [--app-data &lt;dir&gt;]</c>.
 /// <c>--dev</c> (browser development) disables the token check for localhost.
+/// <c>--map-source &lt;file.pmtiles&gt;</c> (only with --dev, for end-to-end tests) cuts maps from a local
+/// file instead of downloading them.
 /// </summary>
 public sealed record SidecarOptions
 {
@@ -13,6 +15,7 @@ public sealed record SidecarOptions
     public int? ParentPid { get; init; }
     public bool Dev { get; init; }
     public string? AppDataDir { get; init; }
+    public string? MapSource { get; init; }
 
     public static SidecarOptions Parse(IReadOnlyList<string> args)
     {
@@ -28,6 +31,7 @@ public sealed record SidecarOptions
                 "--parent-pid" => options with { ParentPid = int.Parse(Next(), CultureInfo.InvariantCulture) },
                 "--app-data" => options with { AppDataDir = Next() },
                 "--dev" => options with { Dev = true },
+                "--map-source" => options with { MapSource = Next() },
                 _ => options, // ignore unknown args (ASP.NET config switches etc.)
             };
         }
@@ -35,6 +39,11 @@ public sealed record SidecarOptions
         if (options.Port is < 0 or > 65535)
         {
             throw new ArgumentException("--port must be between 0 and 65535.");
+        }
+
+        if (options.MapSource is not null && !options.Dev)
+        {
+            throw new ArgumentException("--map-source is only for development (--dev).");
         }
 
         return options;

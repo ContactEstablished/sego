@@ -36,6 +36,14 @@ public static class SiteEndpoints
                 : Problem("That letter isn't in this edition.", "Go back to the timeline.", StatusCodes.Status404NotFound);
         });
 
+        group.MapGet("/map", async (string? edition, LibrarySession session, TemplateCatalog templates, CancellationToken ct) =>
+        {
+            if (!session.IsOpen) return NoLibrary();
+            if (ParseEdition(edition) is not { } e) return BadEdition();
+            await using var db = session.CreateDbContext();
+            return Results.Ok((await BuilderAsync(db, templates, e, ct)).Map());
+        });
+
         return app;
     }
 
@@ -49,7 +57,9 @@ public static class SiteEndpoints
             await db.People.AsNoTracking().ToListAsync(ct),
             await db.Letters.AsNoTracking().Include(l => l.Media).ToListAsync(ct),
             await db.Hallmarks.AsNoTracking().Include(h => h.Media).ToListAsync(ct),
-            await db.MediaItems.AsNoTracking().ToListAsync(ct));
+            await db.MediaItems.AsNoTracking().ToListAsync(ct),
+            await db.Areas.AsNoTracking().ToListAsync(ct),
+            await db.MapFiles.AsNoTracking().ToListAsync(ct));
         var calendar = new JourneyCalendar(journey.StartDate, journey.TimeZoneId);
         var today = DateOnly.FromDateTime(calendar.ToLocal(DateTime.UtcNow));
         return new SiteBuilder(input, edition, today);

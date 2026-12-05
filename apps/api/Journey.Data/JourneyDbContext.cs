@@ -17,6 +17,7 @@ public sealed class JourneyDbContext(DbContextOptions<JourneyDbContext> options)
     public DbSet<HallmarkMedia> HallmarkMedia => Set<HallmarkMedia>();
     public DbSet<ImportJob> ImportJobs => Set<ImportJob>();
     public DbSet<Setting> Settings => Set<Setting>();
+    public DbSet<MapFile> MapFiles => Set<MapFile>();
 
     protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
     {
@@ -32,6 +33,7 @@ public sealed class JourneyDbContext(DbContextOptions<JourneyDbContext> options)
         configurationBuilder.Properties<LetterMediaRole>().HaveConversion<string>().HaveMaxLength(16);
         configurationBuilder.Properties<ImportJobKind>().HaveConversion<string>().HaveMaxLength(32);
         configurationBuilder.Properties<ImportJobStatus>().HaveConversion<string>().HaveMaxLength(16);
+        configurationBuilder.Properties<MapFileKind>().HaveConversion<string>().HaveMaxLength(16);
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -47,12 +49,17 @@ public sealed class JourneyDbContext(DbContextOptions<JourneyDbContext> options)
             e.Property(x => x.TimeZoneId).HasMaxLength(64);
         });
 
-        modelBuilder.Entity<Area>(e => e.Property(x => x.Name).HasMaxLength(200));
+        modelBuilder.Entity<Area>(e =>
+        {
+            e.Property(x => x.Name).HasMaxLength(200);
+            e.Property(x => x.Color).HasMaxLength(16);
+        });
 
         modelBuilder.Entity<Chapter>(e =>
         {
             e.HasOne(x => x.Area).WithMany(a => a.Chapters).HasForeignKey(x => x.AreaId).OnDelete(DeleteBehavior.SetNull);
             e.HasIndex(x => x.StartDate);
+            e.Property(x => x.PlaceName).HasMaxLength(200);
         });
 
         modelBuilder.Entity<ChapterPerson>(e =>
@@ -69,6 +76,17 @@ public sealed class JourneyDbContext(DbContextOptions<JourneyDbContext> options)
             e.HasIndex(x => x.TakenAtUtc);
             e.HasIndex(x => new { x.OriginalFileName, x.TakenAtUtc });
             e.HasIndex(x => x.GoogleMediaId);
+            e.HasIndex(x => x.LocationSource);
+            // No FK: the resolver re-places items when an area goes away.
+            e.HasIndex(x => x.AreaId);
+        });
+
+        modelBuilder.Entity<MapFile>(e =>
+        {
+            e.Property(x => x.RelativePath).HasMaxLength(400);
+            e.Property(x => x.SourceBuild).HasMaxLength(64);
+            e.Property(x => x.SchemaVersion).HasMaxLength(32);
+            e.HasIndex(x => x.Kind);
         });
 
         modelBuilder.Entity<Letter>(e =>
