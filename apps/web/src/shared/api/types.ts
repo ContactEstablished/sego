@@ -320,3 +320,42 @@ export interface HallmarkSaved {
   mediaMadePrivate: number
   madePrivateAs: Visibility | null
 }
+
+// ---- Export (Journey.Api/Export/ExportService.cs) ----
+
+export type ExportEdition = 'Family' | 'Public'
+export type ExportTarget = 'Website' | 'Folder'
+export type ExportJobStatus = 'Idle' | 'Running' | 'Succeeded' | 'Failed' | 'Cancelled'
+
+export interface ExportBuild {
+  name: string
+  edition: ExportEdition
+  target: ExportTarget
+  builtAtUtc: string
+  bytes: number
+  files: number
+  letters: number
+  photos: number
+  voiceNotes: number
+  missing: number
+  zoomableMap: boolean
+  mapPictures: boolean
+}
+
+export interface ExportJob {
+  status: ExportJobStatus
+  edition: ExportEdition | null
+  target: ExportTarget | null
+  done: number
+  total: number
+  message: string | null
+  error: string | null
+  result: ExportBuild | null
+}
+
+export interface ExportStatus {
+  job: ExportJob
+  builds: ExportBuild[]
+  theme: 'keepsake' | 'starlight'
+  mapPictures: { kind: MapFileKind; mapFileId: string; theme: string; width: number; height: number }[]
+}

@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc --noEmit && vite build",
-    "build:sidecar": "vite build --outDir ../api/Journey.Api/wwwroot --emptyOutDir",
+    "build": "vue-tsc --noEmit && vite build && vite build --config vite.export.config.ts",
+    "build:export": "vite build --config vite.export.config.ts",
+    "build:sidecar": "vite build --outDir ../api/Journey.Api/wwwroot --emptyOutDir && vite build --config vite.export.config.ts --outDir ../api/Journey.Api/wwwroot/export",
     "typecheck": "vue-tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",

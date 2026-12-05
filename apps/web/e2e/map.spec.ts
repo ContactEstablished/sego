@@ -74,7 +74,7 @@ test('download the map, draw an area, give it to a transfer, and see a photo wit
   await expect(areaButton).toContainText('1')
   await expect(page.getByRole('region', { name: /Map of Lisbon/ })).toBeVisible()
   await expect(page.getByText('© OpenStreetMap contributors')).toBeVisible()
-  await expect(page.getByText('Homes and the apartment are never pinned.')).toBeVisible()
+  await expect(page.getByText('Homes and the apartment are never pinned.', { exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Whole mission' }).click()
   await expect(page.getByRole('region', { name: 'Map of the whole mission' })).toBeVisible()
 })

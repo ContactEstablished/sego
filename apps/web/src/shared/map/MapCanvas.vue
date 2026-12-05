@@ -18,7 +18,7 @@ const props = withDefaults(defineProps<{
   interactive?: boolean
 }>(), { maxZoom: 17, interactive: true })
 
-const emit = defineEmits<{ ready: [map: MlMap] }>()
+const emit = defineEmits<{ ready: [map: MlMap]; failed: [] }>()
 
 const el = ref<HTMLDivElement | null>(null)
 const failed = ref(false)
@@ -50,13 +50,17 @@ function create() {
   })
   map.touchZoomRotate.disableRotation()
   if (props.interactive) map.addControl(new NavigationControl({ showCompass: false }), 'top-right')
+  let loaded = false
   map.on('error', (e: ErrorEvent) => {
+    // The map file couldn't be read (e.g. a web host that can't serve it in pieces): let the page fall back.
+    if (!loaded && (e as ErrorEvent & { sourceId?: string }).sourceId === 'protomaps') emit('failed')
     // A missing glyph range only loses a few characters; a missing map file is worth saying.
     const status = (e.error as { status?: number } | undefined)?.status
     if (status === 404 && String(e.error?.message ?? '').includes('/api/maps/')) failed.value = true
   })
   const created = map
   map.on('load', () => {
+    loaded = true
     if (map === created) emit('ready', created)
   })
 }

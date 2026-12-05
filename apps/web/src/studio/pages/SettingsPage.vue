@@ -48,6 +48,17 @@ onMounted(async () => {
   fillFromLibrary()
 })
 
+/** The look is the journey's: the studio, the preview and the exported site all use it. */
+async function chooseTheme(name: ThemeName) {
+  setTheme(name)
+  try {
+    await api.put('/api/journey/theme', { theme: name })
+    error.value = null
+  } catch (e) {
+    error.value = toUserError(e)
+  }
+}
+
 const themeInfo: Record<ThemeName, { name: string; blurb: string }> = {
   keepsake: { name: 'Keepsake', blurb: 'Warm family album: cream pages and photos as prints.' },
   starlight: { name: 'Starlight', blurb: 'Dark and cinematic: night pages, borderless photos.' },
@@ -120,7 +131,7 @@ const themeInfo: Record<ThemeName, { name: string; blurb: string }> = {
     <fieldset class="card themes">
       <legend><h2>Look</h2></legend>
       <label v-for="name in THEMES" :key="name" class="theme-card" :class="{ selected: theme === name }" :data-theme="name">
-        <input type="radio" name="theme" class="sr-only" :value="name" :checked="theme === name" @change="setTheme(name)" />
+        <input type="radio" name="theme" class="sr-only" :value="name" :checked="theme === name" @change="chooseTheme(name)" />
         <span class="swatches" aria-hidden="true">
           <span style="background: var(--page)" /><span style="background: var(--card)" />
           <span style="background: var(--accent)" /><span style="background: var(--star)" />

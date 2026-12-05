@@ -4,7 +4,7 @@ import FamilyPill from '@shared/components/FamilyPill.vue'
 import { appConfig } from '@shared/appConfig'
 import { useTerms } from '@shared/terms/useTerms'
 import type { SiteJourney } from '@shared/site/types'
-import { edition, isPreview, setEdition, source, useJourneyTemplate } from './data/siteData'
+import { edition, exported, isPreview, setEdition, source, useJourneyTemplate } from './data/siteData'
 
 const { t } = useTerms()
 const journey = ref<SiteJourney | null>(null)
@@ -27,6 +27,9 @@ const siteName = computed(() => {
   return j.siteTitle ?? [j.personTitle, j.personName].filter(Boolean).join(' ')
 })
 const subtitle = computed(() => journey.value?.journeyName ?? '')
+const updated = exported
+  ? new Date(exported.builtAtUtc).toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' })
+  : null
 
 const nav = computed(() => [
   { to: '/', label: 'This week' },
@@ -58,6 +61,10 @@ const nav = computed(() => [
       <span class="pill-slot"><FamilyPill v-if="edition === 'Family'" /></span>
     </header>
     <main class="page"><RouterView :key="edition" /></main>
+    <footer class="foot">
+      <span>Places are shown to about 1 km. Homes and the apartment are never pinned.</span>
+      <span v-if="updated">Updated {{ updated }}</span>
+    </footer>
     <nav aria-label="Site" class="tabbar">
       <RouterLink v-for="n in nav.filter((x) => x.to !== '/letters')" :key="n.to" :to="n.to" class="tab">{{ n.label }}</RouterLink>
     </nav>
@@ -92,11 +99,16 @@ const nav = computed(() => [
 .tab.router-link-exact-active { background: var(--tint); color: var(--on-tint); }
 .page { max-width: 1216px; margin: 0 auto; padding: 40px 56px 120px; }
 .tabbar { display: none; }
+.foot {
+  max-width: 1216px; margin: 0 auto; padding: 24px 56px 40px; border-top: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font: 500 14px/1.5 var(--f-ui); color: var(--ink-2);
+}
 
 @media (max-width: 900px) {
   .top { grid-template-columns: 1fr auto; padding: 14px 18px; }
   .desk-nav { display: none; }
-  .page { padding: 24px 18px 110px; }
+  .page { padding: 24px 18px 40px; }
+  .foot { padding: 20px 18px 110px; }
   .tabbar {
     display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
     position: fixed; inset: auto 0 0 0; padding: 8px 10px calc(8px + env(safe-area-inset-bottom));

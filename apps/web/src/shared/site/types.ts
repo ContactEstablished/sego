@@ -208,15 +208,107 @@ export interface SiteMap {
   cityLon: number | null
 }
 
+// ---- "This week" home page. ----
+
+export interface SiteHomeLetter {
+  summary: SiteLetterSummary
+  greeting: string | null
+  teaser: string
+  area: SiteAreaRef | null
+  chapterName: string | null
+}
+
+export interface SiteNow {
+  chapter: SiteChapter
+  area: SiteAreaRef | null
+  week: number
+  nextEntryDay: string | null
+  chapterCount: number | null
+}
+
+export type ProgressState = 'Past' | 'Current' | 'Future'
+
+export interface SiteProgressChapter {
+  id: string
+  kind: ChapterKind
+  number: number | null
+  name: string
+  startDate: string
+  endDate: string | null
+  state: ProgressState
+  starredHallmarks: number
+  otherHallmarks: number
+  /** Still to come and not in the library yet (id is empty). */
+  planned: boolean
+}
+
+export interface SiteProgressMark {
+  date: string
+  chapterId: string | null
+  title: string
+  starred: boolean
+}
+
+export interface SiteProgress {
+  startDate: string
+  endDate: string | null
+  today: string
+  halfway: string | null
+  monthsIn: number
+  monthsTotal: number | null
+  chapters: SiteProgressChapter[]
+  marks: SiteProgressMark[]
+}
+
+export interface SiteStats {
+  monthsIn: number
+  chapters: number
+  areas: number
+  companions: number
+  starredHallmarks: number
+  letters: number
+  photos: number
+}
+
+export interface SiteHome {
+  journey: SiteJourney
+  today: string
+  latest: SiteHomeLetter | null
+  heroPhoto: SiteMedia | null
+  now: SiteNow | null
+  progress: SiteProgress
+  stats: SiteStats
+  hallmarks: SiteHallmark[]
+  photos: SiteMedia[]
+  photosFrom: string | null
+  photosTo: string | null
+}
+
+/** A picture of a map made at export time, for sites opened from a folder. Edges are exact (Web Mercator). */
+export interface MapPicture {
+  url: string
+  west: number
+  south: number
+  east: number
+  north: number
+  width: number
+  height: number
+}
+
 export type MediaSize = 'thumb' | 'web' | 'original'
 
-/** Where the site gets its data: the API for the in-app preview, static files in an export (Phase 4). */
+/** Where the site gets its data: the API for the in-app preview, the data files in an export. */
 export interface SiteDataSource {
   readonly edition: Edition
+  home(): Promise<SiteHome>
   timeline(): Promise<SiteTimeline>
   letter(key: string): Promise<SiteLetter>
   map(): Promise<SiteMap>
   mediaUrl(id: string, size: MediaSize): string
   /** Where the map viewer reads an offline map file (range requests). */
   mapFileUrl(file: SiteMapFile): string
+  /** False when the zoomable map can't run here (opened from a folder, or not exported); show the picture. */
+  canZoom(file: SiteMapFile): boolean
+  /** The picture of this map made at export time, if any. */
+  mapPicture(file: SiteMapFile): MapPicture | null
 }

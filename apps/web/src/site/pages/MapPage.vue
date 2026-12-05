@@ -4,13 +4,14 @@ import { useRoute } from 'vue-router'
 import { Marker, type Map as MlMap, type MapLayerMouseEvent } from 'maplibre-gl'
 import { toUserError, type UserFacingError } from '@shared/api/client'
 import MapCanvas from '@shared/map/MapCanvas.vue'
+import StaticMap, { type StaticStar, type StaticStop } from '@shared/map/StaticMap.vue'
 import { boundsOf, type Bounds } from '@shared/map/basemap'
-import { setAreas, setPhotoCounts, setRoute } from '@shared/map/overlays'
+import { setAreas, setPhotoCounts, setRoute, type AreaShape, type CountPoint } from '@shared/map/overlays'
 import type { SiteMap, SiteMapHallmark } from '@shared/site/types'
 import { useTerms } from '@shared/terms/useTerms'
 import { isPreview, source } from '../data/siteData'
 import { dateRange, plural, shortDate } from '../format'
-import { areaRows, chronological, chaptersUpTo, photoPoints } from '../map/mapModel'
+import { areaRows, chronological, chaptersUpTo, photoPoints, tripBounds as tripBoundsOf } from '../map/mapModel'
 
 const { t } = useTerms()
 const route = useRoute()
@@ -39,22 +40,28 @@ const file = computed(() => {
 })
 const fileUrl = computed(() => (file.value ? source.value.mapFileUrl(file.value) : null))
 
-const tripBounds = computed<Bounds | null>(() => {
-  const pts = data.value?.route ?? []
-  if (pts.length === 0) return null
-  const lons = pts.map((p) => p.lon)
-  const lats = pts.map((p) => p.lat)
-  // Room around the stops for their name tags (which sit to the right of each dot).
-  const padX = Math.max(1, (Math.max(...lons) - Math.min(...lons)) * 0.12)
-  const padY = Math.max(1, (Math.max(...lats) - Math.min(...lats)) * 0.12)
-  return [[Math.min(...lons) - padX, Math.min(...lats) - padY], [Math.max(...lons) + padX * 2, Math.max(...lats) + padY]]
-})
+// The zoomable map needs WebGL and a file it can read in pieces (not a folder opened from disk);
+// otherwise an exported site shows the picture of the map made when it was built.
+const webgl = (() => {
+  try {
+    const c = document.createElement('canvas')
+    return !!(c.getContext('webgl2') ?? c.getContext('webgl'))
+  } catch {
+    return false
+  }
+})()
+const zoomFailed = ref(false)
+const zoomable = computed(() => !!file.value && webgl && !zoomFailed.value && source.value.canZoom(file.value))
+const picture = computed(() => (file.value ? source.value.mapPicture(file.value) : null))
+
+const tripBounds = computed<Bounds | null>(() => tripBoundsOf(data.value?.route ?? []))
 const bounds = computed<Bounds | null>(() => {
   if (view.value === 'trip') return tripBounds.value ?? (data.value?.overview ? boundsOf(data.value.overview) : null)
   return data.value?.city ? boundsOf(data.value.city) : null
 })
 
 const cityName = computed(() => data.value?.journey.mainCity || 'City')
+const mapLabel = computed(() => (view.value === 'city' ? `Map of ${cityName.value}` : `Map of the whole ${t('journey')}`))
 const today = new Date().toISOString().slice(0, 10)
 /** Still under way (no end date yet, or it ends today or later). */
 function ongoing(c: { endDate: string | null } | null | undefined): boolean {
@@ -66,43 +73,61 @@ const scrubText = computed(() => {
   return `${c.name}${ongoing(c) ? ' · now' : ''}`
 })
 
+// What's drawn on the map, shared by the zoomable map and the picture of it.
+const areaShapes = computed<AreaShape[]>(() => {
+  const d = data.value
+  if (!d || view.value !== 'city') return []
+  const visible = new Set(rows.value.map((r) => r.area.id))
+  return d.areas.filter((a) => visible.has(a.id)).map((a) => {
+    const row = rows.value.find((r) => r.area.id === a.id)
+    const letters = layers.value.letters && row?.letters ? plural(row.letters, t('entry')) : ''
+    return { ...a, caption: letters, selected: a.id === selectedArea.value || !!row?.current }
+  })
+})
+const countPoints = computed<CountPoint[]>(() =>
+  data.value && view.value === 'city' && layers.value.photos ? photoPoints(data.value, ordered.value, scrub.value) : [])
+const shownHallmarks = computed<SiteMapHallmark[]>(() => {
+  const d = data.value
+  if (!d || view.value !== 'city' || !layers.value.hallmarks) return []
+  return d.hallmarks.filter((h) => (h.chapterId === null ? upTo.value.atEnd : upTo.value.ids.has(h.chapterId)))
+})
+const routeStops = computed<StaticStop[]>(() => {
+  const d = data.value
+  if (!d || view.value !== 'trip') return []
+  const first = d.route[0]
+  return d.route.map((p, i) => ({
+    key: `${p.kind}-${i}`, lat: p.lat, lon: p.lon, planned: p.planned,
+    name: p.name || (p.kind === 'home' ? 'Home' : ''),
+    // The way home ends where it started: one name tag is enough.
+    showName: !(p.kind === 'return' && first?.kind === 'home' && first.lat === p.lat && first.lon === p.lon),
+  }))
+})
+const staticStars = computed<StaticStar[]>(() =>
+  shownHallmarks.value.map((h) => ({ key: h.id, lat: h.lat, lon: h.lon, label: `${h.label}: ${h.title}, ${shortDate(h.date)}` })))
+
+function onStaticStar(id: string) {
+  selectedHallmark.value = shownHallmarks.value.find((h) => h.id === id) ?? null
+}
+
 function drawOverlays() {
   const m = map.value
-  const d = data.value
-  if (!m || !d) return
+  if (!m || !data.value) return
   for (const mk of markers) mk.remove()
   markers = []
-
-  if (view.value === 'city') {
-    const visibleAreas = new Set(rows.value.map((r) => r.area.id))
-    setAreas(m, d.areas.filter((a) => visibleAreas.has(a.id)).map((a) => {
-      const row = rows.value.find((r) => r.area.id === a.id)
-      const letters = layers.value.letters && row?.letters ? plural(row.letters, t('entry')) : ''
-      return { ...a, caption: letters, selected: a.id === selectedArea.value || !!row?.current }
-    }))
-    setPhotoCounts(m, photoPoints(d, ordered.value, scrub.value), layers.value.photos)
-    setRoute(m, [])
-    if (layers.value.hallmarks) {
-      for (const h of d.hallmarks) {
-        const shown = h.chapterId === null ? upTo.value.atEnd : upTo.value.ids.has(h.chapterId)
-        if (!shown) continue
-        markers.push(starMarker(h).addTo(m))
-      }
-    }
-  } else {
-    setAreas(m, [])
-    setPhotoCounts(m, [], false)
-    setRoute(m, d.route)
-    for (const p of d.route) {
-      if (p.kind === 'return' && d.route[0]?.kind === 'home' && d.route[0].lat === p.lat && d.route[0].lon === p.lon) continue
+  setAreas(m, areaShapes.value)
+  setPhotoCounts(m, countPoints.value, view.value === 'city' && layers.value.photos)
+  setRoute(m, view.value === 'trip' ? data.value.route : [])
+  for (const h of shownHallmarks.value) markers.push(starMarker(h).addTo(m))
+  for (const p of routeStops.value) {
+    if (p.showName) {
       const el = document.createElement('div')
-      el.className = `route-stop ${p.kind}${p.planned ? ' planned' : ''}`
-      el.textContent = p.name || (p.kind === 'home' ? 'Home' : '')
+      el.className = `route-stop${p.planned ? ' planned' : ''}`
+      el.textContent = p.name
       markers.push(new Marker({ element: el, anchor: 'left', offset: [6, 0] }).setLngLat([p.lon, p.lat]).addTo(m))
-      const dot = document.createElement('div')
-      dot.className = 'route-dot'
-      markers.push(new Marker({ element: dot }).setLngLat([p.lon, p.lat]).addTo(m))
     }
+    const dot = document.createElement('div')
+    dot.className = 'route-dot'
+    markers.push(new Marker({ element: dot }).setLngLat([p.lon, p.lat]).addTo(m))
   }
 }
 
@@ -186,7 +211,13 @@ onBeforeUnmount(() => {
       <div v-else class="layout">
         <div class="map-col">
           <div class="map-box">
-            <MapCanvas :file-url="fileUrl" :bounds="bounds" :max-zoom="view === 'trip' ? 9 : 17" :label="view === 'city' ? `Map of ${cityName}` : `Map of the whole ${t('journey')}`" @ready="onReady" />
+            <MapCanvas v-if="zoomable || (!file && isPreview)" :file-url="fileUrl" :bounds="bounds" :max-zoom="view === 'trip' ? 9 : 17"
+                       :label="mapLabel" @ready="onReady" @failed="zoomFailed = true" />
+            <StaticMap v-else-if="picture" :picture="picture" :url="picture.url" :label="mapLabel" :areas="areaShapes" :points="countPoints"
+                       :stars="staticStars" :route="routeStops" @area="(id: string) => (selectedArea = id)" @star="onStaticStar" />
+            <div v-else class="card no-map" role="region" :aria-label="mapLabel">
+              <p>The map isn’t included in this copy of the site. The list of {{ t('places') }} is beside it.</p>
+            </div>
             <div v-if="selectedHallmark" class="card hallmark-card" role="dialog" :aria-label="selectedHallmark.title">
               <p class="eyebrow"><span class="star-ink" aria-hidden="true">★</span> {{ selectedHallmark.label }} · {{ shortDate(selectedHallmark.date) }}</p>
               <strong>{{ selectedHallmark.title }}</strong>
@@ -266,6 +297,8 @@ onBeforeUnmount(() => {
 @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
 .map-col { display: grid; gap: 12px; }
 .map-box { position: relative; height: min(70vh, 620px); }
+.map-box:has(.static-map), .map-box:has(.no-map) { height: auto; }
+.no-map p { margin: 0; }
 .hallmark-card {
   position: absolute; left: 12px; bottom: 36px; max-width: 320px; display: grid; gap: 6px;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);

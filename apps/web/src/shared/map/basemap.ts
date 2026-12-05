@@ -10,10 +10,26 @@ export const ATTRIBUTION = '© OpenStreetMap contributors'
 
 let registered = false
 
+/**
+ * The worker's address. The exported site inlines it (one classic script, decisions/006), as a data:
+ * URL; a blob: URL made from it is a same-origin worker in every browser.
+ */
+function workerHref(): string {
+  const href = new URL(workerUrl, document.baseURI).href
+  if (!href.startsWith('data:')) return href
+  const comma = href.indexOf(',')
+  const meta = href.slice(0, comma)
+  const payload = href.slice(comma + 1)
+  const bytes = meta.includes(';base64')
+    ? Uint8Array.from(atob(payload), (c) => c.charCodeAt(0))
+    : new TextEncoder().encode(decodeURIComponent(payload))
+  return URL.createObjectURL(new Blob([bytes], { type: 'text/javascript' }))
+}
+
 /** Lets MapLibre read `pmtiles://` URLs (one offline file, read in pieces with range requests). */
 export function registerPmtiles(): void {
   if (registered) return
-  setWorkerUrl(new URL(workerUrl, document.baseURI).href)
+  setWorkerUrl(workerHref())
   const protocol = new Protocol()
   addProtocol('pmtiles', protocol.tile)
   registered = true

@@ -8,6 +8,9 @@ const appData = join(tmpdir(), `journey-e2e-${process.pid}`)
 process.env.E2E_LIBRARY_ROOT ??= join(tmpdir(), `journey-e2e-lib-${Date.now()}`)
 // Maps are cut from this small real extract instead of the internet (--map-source, dev only).
 const mapSource = fileURLToPath(new URL('./e2e/fixtures/test-city.pmtiles', import.meta.url))
+// Exports are made from the classic-script build in dist-export (built first) and public/ (--web-dir, dev only).
+// (No trailing slash: on Windows `\"` would escape the closing quote.)
+const webDir = fileURLToPath(new URL('.', import.meta.url)).replace(/[\\/]$/, '')
 
 export default defineConfig({
   testDir: './e2e',
@@ -30,7 +33,7 @@ export default defineConfig({
   ],
   webServer: [
     {
-      command: `dotnet run --project ../api/Journey.Api -- --dev --port 5421 --app-data "${appData}" --map-source "${mapSource}"`,
+      command: `npm run build:export && dotnet run --project ../api/Journey.Api -- --dev --port 5421 --app-data "${appData}" --map-source "${mapSource}" --web-dir "${webDir}"`,
       url: 'http://127.0.0.1:5421/api/system/health',
       timeout: 180_000,
       reuseExistingServer: !process.env.CI,

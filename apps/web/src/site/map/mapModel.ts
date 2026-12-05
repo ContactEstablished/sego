@@ -1,4 +1,5 @@
-import type { SiteArea, SiteChapter, SiteMap } from '@shared/site/types'
+import type { SiteArea, SiteChapter, SiteMap, SiteRoutePoint } from '@shared/site/types'
+import type { Bounds } from '@shared/map/basemap'
 import type { CountPoint } from '@shared/map/overlays'
 
 /** Chapters oldest first: the scrubber's order. */
@@ -90,4 +91,14 @@ export function insideArea(area: SiteArea, lon: number, lat: number): boolean {
     if (yi > lat !== yj > lat && lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) inside = !inside
   }
   return inside
+}
+
+/** The whole-journey view's box: every stop, with room for the name tags that sit to the right of each dot. */
+export function tripBounds(route: SiteRoutePoint[]): Bounds | null {
+  if (route.length === 0) return null
+  const lons = route.map((p) => p.lon)
+  const lats = route.map((p) => p.lat)
+  const padX = Math.max(1, (Math.max(...lons) - Math.min(...lons)) * 0.12)
+  const padY = Math.max(1, (Math.max(...lats) - Math.min(...lats)) * 0.12)
+  return [[Math.min(...lons) - padX, Math.min(...lats) - padY], [Math.max(...lons) + padX * 2, Math.max(...lats) + padY]]
 }

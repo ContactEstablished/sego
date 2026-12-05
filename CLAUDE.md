@@ -78,11 +78,13 @@ lives in `scripts/*.mjs`.
 - Backend tests: `dotnet test --solution apps/api/Journey.slnx` (add `-c Release` for CI's
   warnings-as-errors build). Uses Microsoft.Testing.Platform (set in `global.json`).
 - Frontend: `npm test --workspace apps/web` (Vitest), `npm run typecheck --workspace apps/web`,
-  `npm run e2e --workspace apps/web` (Playwright; starts the API and Vite itself).
+  `npm run e2e --workspace apps/web` (Playwright; builds the export bundle, starts the API and Vite itself).
+- Build the exported-site bundle (one classic `site.js` + `site.css`, `decisions/006`):
+  `npm run build:export --workspace apps/web` → `apps/web/dist-export/` (`npm run build` does both builds).
 - Desktop shell tests: `cargo test` in `apps/desktop/src-tauri`.
 - Build the sidecar only: `node scripts/build-sidecar.mjs` (web → embedded `wwwroot` →
   single-file publish → `apps/desktop/src-tauri/binaries/journey-api-<triple>`).
-- Sidecar self-test (HEIC + metadata, from the published binary):
+- Sidecar self-test (HEIC + metadata + embedded export bundle, from the published binary):
   `<binary> --self-test <image> <outDir>`
 - Build an installer locally: `./scripts/package.ps1` / `scripts/package.sh` → `dist/`
   (unsigned; see `docs/decisions/004-signing.md`).
@@ -96,6 +98,8 @@ lives in `scripts/*.mjs`.
 - Cut maps from a local file instead of the internet (dev/e2e only, needs `--dev`; Playwright uses
   `apps/web/e2e/fixtures/test-city.pmtiles`):
   `dotnet run --project apps/api/Journey.Api -- --dev --map-source <file.pmtiles>`
+- Export from the dev API (it has no embedded site files): add `--web-dir apps/web` (reads
+  `dist-export/` and `public/`; run `build:export` first).
 
 ## Working style for this repo
 
