@@ -34,6 +34,7 @@ const journeyLine = computed(() => {
       <p v-if="journeyLine" class="secondary who">{{ journeyLine }}</p>
       <nav aria-label="Studio">
         <RouterLink v-for="item in nav" :key="item.to" :to="item.to" class="nav-link">{{ item.label }}</RouterLink>
+        <a href="/index.html#/timeline" class="nav-link preview">Preview the site</a>
       </nav>
     </aside>
     <main class="content">
@@ -57,5 +58,6 @@ nav { display: grid; gap: 4px; }
 }
 .nav-link:hover { color: var(--ink); }
 .nav-link.router-link-active { background: var(--tint); color: var(--on-tint); }
+.nav-link.preview { margin-top: 12px; border: 1.5px dashed var(--line); }
 .content { padding: 48px 56px; }
 </style>

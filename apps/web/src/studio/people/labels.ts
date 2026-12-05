@@ -1,4 +1,4 @@
-import type { ChapterKind, ChapterPersonRole, PersonRole } from '@shared/api/types'
+import type { ChapterKind, ChapterPersonRole, PersonRole, Visibility } from '@shared/api/types'
 import { capitalize, type JourneyTemplate, translate } from '@shared/terms/useTerms'
 
 /** Labels for enum values, worded by the journey template (never hard-coded mission terms). */
@@ -25,3 +25,14 @@ export function chapterPersonRoleLabel(tpl: JourneyTemplate, role: ChapterPerson
 export const CHAPTER_KINDS: ChapterKind[] = ['Transfer', 'Call', 'Training', 'Home', 'Custom']
 export const PERSON_ROLES: PersonRole[] = ['Companion', 'Leader', 'Member', 'Family', 'Other']
 export const CHAPTER_PERSON_ROLES: ChapterPersonRole[] = ['Companion', 'Trainer', 'Trainee', 'Leader', 'Other']
+
+export const VISIBILITY_OPTIONS: { value: Visibility; label: string; hint: string }[] = [
+  { value: 'Public', label: 'Public', hint: 'Anyone with the site link' },
+  { value: 'Family', label: 'Family', hint: 'Family edition only' },
+  { value: 'Private', label: 'Private', hint: 'Never exported' },
+]
+
+/** Hallmark types the author can pick (computed ones, like the halfway point, are added automatically). */
+export function pickableHallmarkTypes(tpl: JourneyTemplate) {
+  return tpl.hallmarkTypes.filter((h) => !h.computed)
+}

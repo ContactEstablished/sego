@@ -24,9 +24,9 @@ test('first run: journey details, then create a library', async ({ page }) => {
   await expect(page.getByRole('navigation', { name: 'Studio' })).toContainText('Letters')
 })
 
-test('follower site shows the four tabs', async ({ page }) => {
+test('follower site shows its tabs', async ({ page }) => {
   await page.goto('/index.html')
-  for (const tab of ['This week', 'Map', 'Timeline', 'Highlights']) {
+  for (const tab of ['This week', 'Map', 'Timeline', 'Letters', 'Highlights']) {
     await expect(page.getByRole('navigation', { name: 'Site' }).first().getByRole('link', { name: tab })).toBeVisible()
   }
 })

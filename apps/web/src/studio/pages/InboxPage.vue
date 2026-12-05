@@ -1,15 +1,17 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { api, toUserError, UserFacingError } from '@shared/api/client'
-import type { MediaItem, MediaUpdate, Visibility } from '@shared/api/types'
+import type { HallmarkSaved, Letter, LetterSummary, MediaItem, MediaUpdate, Visibility } from '@shared/api/types'
 import { useJobs } from '@shared/composables/useJobs'
 import { isDesktop, onDesktopDrop, pickFiles } from '@shared/composables/useDesktop'
 import { useTerms } from '@shared/terms/useTerms'
 import { useLibraryStore } from '../libraryStore'
 import { applyClick, prune, type SelectionState } from '../inbox/selection'
 import { formatRange, groupByWeek } from '../inbox/groupByWeek'
+import { pickableHallmarkTypes } from '../people/labels'
+import { privacyNotice } from '../letters/hallmarkText'
 
-const { t } = useTerms()
+const { t, template } = useTerms()
 const library = useLibraryStore()
 
 const PICK_EXTENSIONS = ['jpg', 'jpeg', 'png', 'heic', 'heif', 'webp', 'gif', 'tif', 'tiff', 'mp4', 'mov', 'm4v', 'm4a', 'mp3', 'wav']
@@ -97,6 +99,78 @@ async function update(change: Omit<MediaUpdate, 'ids'>) {
 async function saveCaption() {
   if (!single.value || (single.value.caption ?? '') === captionDraft.value.trim()) return
   await update({ caption: captionDraft.value })
+}
+
+// "Make a hallmark…" and "Add to letter…" for the current selection.
+const action = ref<'hallmark' | 'letter' | null>(null)
+const notice = ref('')
+const hallmarkTypes = computed(() => pickableHallmarkTypes(template.value))
+const hallmarkDraft = ref({ type: '', title: '', date: '' })
+const letters = ref<LetterSummary[]>([])
+const letterChoice = ref<string>('')
+/** Journey week of the earliest selected photo, and its local date. */
+const selectionWeek = computed(() => {
+  const dated = selectedItems.value.filter((i) => i.takenAtLocal).sort((a, b) => a.takenAtLocal!.localeCompare(b.takenAtLocal!))
+  return dated[0] ? { week: dated[0].week, date: dated[0].takenAtLocal!.slice(0, 10) } : null
+})
+const suggestedLetters = computed(() => letters.value.filter((l) => l.weekNumber === selectionWeek.value?.week))
+
+watch(() => selection.value.selected.size, () => { action.value = null })
+
+async function openAction(kind: 'hallmark' | 'letter') {
+  notice.value = ''
+  action.value = action.value === kind ? null : kind
+  if (kind === 'hallmark') {
+    hallmarkDraft.value = { type: hallmarkTypes.value[0]?.key ?? 'custom', title: '', date: selectionWeek.value?.date ?? new Date().toISOString().slice(0, 10) }
+  }
+  // Both need the letters: a new hallmark links to the letter from the same week.
+  try {
+    letters.value = await api.get<LetterSummary[]>('/api/letters')
+    letterChoice.value = suggestedLetters.value[0]?.id ?? letters.value[0]?.id ?? 'new'
+  } catch (e) {
+    error.value = toUserError(e)
+  }
+}
+
+async function makeHallmark() {
+  busy.value = true
+  try {
+    const d = hallmarkDraft.value
+    const custom = d.type === 'custom'
+    const saved = await api.post<HallmarkSaved>('/api/hallmarks', {
+      type: d.type, customLabel: custom ? d.title || null : null, date: d.date, title: d.title || null,
+      description: null, chapterId: null, letterId: suggestedLetters.value[0]?.id ?? null, media: [...selection.value.selected],
+    })
+    notice.value = privacyNotice(saved) ?? `Added “${saved.hallmark.title}”.`
+    action.value = null
+    error.value = null
+    await load()
+  } catch (e) {
+    error.value = toUserError(e)
+  } finally {
+    busy.value = false
+  }
+}
+
+async function addToLetter() {
+  busy.value = true
+  try {
+    const ids = [...selection.value.selected]
+    let letter: Letter
+    if (letterChoice.value === 'new') {
+      const date = selectionWeek.value?.date ?? new Date().toISOString().slice(0, 10)
+      letter = await api.post<Letter>('/api/letters', { title: null, pDayDate: date, weekNumber: null, chapterId: null, bodyMarkdown: '', visibility: 'Family', media: ids })
+    } else {
+      letter = await api.post<Letter>(`/api/letters/${letterChoice.value}/media`, { ids })
+    }
+    notice.value = `Added to “${letter.title}”.`
+    action.value = null
+    error.value = null
+  } catch (e) {
+    error.value = toUserError(e)
+  } finally {
+    busy.value = false
+  }
 }
 
 async function importPaths(paths: string[]) {
@@ -221,6 +295,8 @@ function tileLabel(m: MediaItem): string {
       <span>{{ error.whatToDo }}</span>
     </div>
 
+    <p v-if="notice" class="card notice" role="status">{{ notice }}</p>
+
     <section v-if="active" class="card progress" aria-live="polite">
       <div class="progress-row">
         <strong>Importing {{ active.done }} of {{ active.total }}…</strong>
@@ -302,6 +378,45 @@ function tileLabel(m: MediaItem): string {
             </div>
 
             <div class="row">
+              <button type="button" class="btn btn-secondary" :aria-expanded="action === 'hallmark'" @click="openAction('hallmark')">
+                Make a {{ t('hallmark') }}…
+              </button>
+              <button type="button" class="btn btn-secondary" :aria-expanded="action === 'letter'" @click="openAction('letter')">
+                Add to {{ t('entry') }}…
+              </button>
+            </div>
+
+            <form v-if="action === 'hallmark'" class="sub" :aria-label="`Make a ${t('hallmark')}`" @submit.prevent="makeHallmark">
+              <div class="field">
+                <label for="mk-type">Kind</label>
+                <select id="mk-type" v-model="hallmarkDraft.type" class="input">
+                  <option v-for="ty in hallmarkTypes" :key="ty.key" :value="ty.key">{{ ty.label }}</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="mk-title">{{ hallmarkDraft.type === 'custom' ? 'Name' : 'Title (optional)' }}</label>
+                <input id="mk-title" v-model="hallmarkDraft.title" class="input" maxlength="300" />
+              </div>
+              <div class="field">
+                <label for="mk-date">Date</label>
+                <input id="mk-date" v-model="hallmarkDraft.date" type="date" class="input" required />
+              </div>
+              <button type="submit" class="btn btn-primary wide" :disabled="busy">Create</button>
+            </form>
+
+            <form v-if="action === 'letter'" class="sub" :aria-label="`Add to ${t('entry')}`" @submit.prevent="addToLetter">
+              <div class="field">
+                <label for="add-letter">Which {{ t('entry') }}</label>
+                <select id="add-letter" v-model="letterChoice" class="input">
+                  <option v-for="l in suggestedLetters" :key="l.id" :value="l.id">Week {{ l.weekNumber }}: {{ l.title }} (same week)</option>
+                  <option value="new">A new {{ t('entry') }}{{ selectionWeek?.week ? ` for week ${selectionWeek.week}` : '' }}</option>
+                  <option v-for="l in letters.filter((x) => !suggestedLetters.includes(x))" :key="l.id" :value="l.id">Week {{ l.weekNumber }}: {{ l.title }}</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary wide" :disabled="busy">Add</button>
+            </form>
+
+            <div class="row">
               <button type="button" class="btn btn-secondary" :disabled="busy" @click="update({ hidden: !allHidden })">
                 {{ allHidden ? 'Show again' : 'Hide' }}
               </button>
@@ -366,6 +481,8 @@ progress { width: 100%; height: 10px; accent-color: var(--accent); }
 .vis-option[aria-checked='true'] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .small { font-size: 14px; }
 .row { display: flex; gap: 8px; flex-wrap: wrap; }
+.sub { display: grid; gap: 10px; padding: 12px; border: 1.5px solid var(--line); border-radius: var(--r-btn); }
+.notice { margin: 0; }
 .drop-overlay {
   position: fixed; inset: 0; display: grid; place-items: center; background: color-mix(in srgb, var(--page) 70%, transparent);
   border: 4px dashed var(--accent); z-index: 50; pointer-events: none;

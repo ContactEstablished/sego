@@ -1,39 +1,88 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import FamilyPill from '@shared/components/FamilyPill.vue'
 import { appConfig } from '@shared/appConfig'
+import { useTerms } from '@shared/terms/useTerms'
+import type { SiteJourney } from '@shared/site/types'
+import { edition, isPreview, setEdition, source, useJourneyTemplate } from './data/siteData'
 
-// Phase 4 replaces this with data from the SiteDataSource (API preview or exported static data).
+const { t } = useTerms()
+const journey = ref<SiteJourney | null>(null)
+
+async function loadJourney() {
+  try {
+    const timeline = await source.value.timeline()
+    journey.value = timeline.journey
+    await useJourneyTemplate(timeline.journey.templateKey)
+  } catch {
+    journey.value = null // pages show their own error
+  }
+}
+onMounted(loadJourney)
+watch(source, loadJourney)
+
+const siteName = computed(() => {
+  const j = journey.value
+  if (!j) return appConfig.appName
+  return j.siteTitle ?? [j.personTitle, j.personName].filter(Boolean).join(' ')
+})
+const subtitle = computed(() => journey.value?.journeyName ?? '')
+
 const nav = computed(() => [
   { to: '/', label: 'This week' },
   { to: '/map', label: 'Map' },
   { to: '/timeline', label: 'Timeline' },
+  { to: '/letters', label: t('entries', { capitalize: true }) },
   { to: '/highlights', label: 'Highlights' },
 ])
 </script>
 
 <template>
   <div class="site">
+    <div v-if="isPreview" class="preview-bar" role="region" aria-label="Preview">
+      <span>Preview of the site</span>
+      <div role="radiogroup" aria-label="Edition" class="editions">
+        <button type="button" role="radio" :aria-checked="edition === 'Family'" @click="setEdition('Family')">Family edition</button>
+        <button type="button" role="radio" :aria-checked="edition === 'Public'" @click="setEdition('Public')">Public edition</button>
+      </div>
+      <a href="/studio.html" class="back">Back to the studio</a>
+    </div>
     <header class="top">
-      <span class="name">{{ appConfig.appName }}</span>
+      <span class="brand">
+        <span class="name">{{ siteName }}</span>
+        <span v-if="subtitle" class="sub">{{ subtitle }}</span>
+      </span>
       <nav aria-label="Site" class="desk-nav">
         <RouterLink v-for="n in nav" :key="n.to" :to="n.to" class="tab">{{ n.label }}</RouterLink>
       </nav>
-      <span class="pill-slot"><FamilyPill /></span>
+      <span class="pill-slot"><FamilyPill v-if="edition === 'Family'" /></span>
     </header>
-    <main class="page"><RouterView /></main>
+    <main class="page"><RouterView :key="edition" /></main>
     <nav aria-label="Site" class="tabbar">
-      <RouterLink v-for="n in nav" :key="n.to" :to="n.to" class="tab">{{ n.label }}</RouterLink>
+      <RouterLink v-for="n in nav.filter((x) => x.to !== '/letters')" :key="n.to" :to="n.to" class="tab">{{ n.label }}</RouterLink>
     </nav>
   </div>
 </template>
 
 <style scoped>
+.preview-bar {
+  display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap;
+  padding: 6px 16px; background: var(--ink); color: var(--page); font: 600 14px/1.2 var(--f-ui);
+}
+.editions { display: flex; gap: 4px; }
+.editions button {
+  min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--page) 40%, transparent);
+  background: transparent; color: var(--page); font: 600 14px/1 var(--f-ui); cursor: pointer;
+}
+.editions button[aria-checked='true'] { background: var(--page); color: var(--ink); }
+.back { color: var(--page); }
 .top {
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
   padding: 18px 56px; border-bottom: 1px solid var(--line);
 }
+.brand { display: grid; gap: 2px; }
 .name { font: 600 18px/1.2 var(--f-ui); }
+.sub { font: 500 14px/1.2 var(--f-ui); color: var(--ink-2); }
 .pill-slot { justify-self: end; }
 .desk-nav { display: flex; gap: 4px; }
 .tab {
@@ -44,7 +93,7 @@ const nav = computed(() => [
 .page { max-width: 1216px; margin: 0 auto; padding: 40px 56px 120px; }
 .tabbar { display: none; }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .top { grid-template-columns: 1fr auto; padding: 14px 18px; }
   .desk-nav { display: none; }
   .page { padding: 24px 18px 110px; }

@@ -85,6 +85,8 @@ export interface Job {
   startedAt: string | null
   finishedAt: string | null
   problemFiles: { file: string; message: string }[]
+  /** Letters made (or found again) from emails in this job. */
+  letterIds: string[]
 }
 
 export type ChapterKind = 'Call' | 'Training' | 'Transfer' | 'Home' | 'Custom'
@@ -129,4 +131,95 @@ export interface JourneyUpdate {
   plannedEndDate: string | null
   timeZoneId: string
   siteTitle: string | null
+}
+
+export type LetterMediaRole = 'Cover' | 'Inline' | 'Gallery'
+
+export interface LetterSummary {
+  id: string
+  weekNumber: number
+  pDayDate: string
+  title: string
+  excerpt: string
+  /** Set only when the author picked one; null means "automatic by date". */
+  chapterId: string | null
+  effectiveChapterId: string | null
+  visibility: Visibility
+  mediaCount: number
+  fromEmail: boolean
+}
+
+export interface LetterMedia {
+  mediaId: string
+  role: LetterMediaRole
+  media: MediaItem
+}
+
+export interface Letter {
+  id: string
+  weekNumber: number
+  pDayDate: string
+  title: string
+  bodyMarkdown: string
+  chapterId: string | null
+  effectiveChapterId: string | null
+  visibility: Visibility
+  sourceRelativePath: string | null
+  media: LetterMedia[]
+  hallmarks: { id: string; type: string; title: string; date: string }[]
+}
+
+export interface LetterInput {
+  title: string | null
+  pDayDate: string
+  weekNumber: number | null
+  chapterId: string | null
+  bodyMarkdown: string
+  visibility: Visibility
+  /** Full ordered list of attached media; omit to leave unchanged. */
+  media?: string[]
+}
+
+export interface WeekInfo {
+  date: string
+  weekNumber: number
+  chapterId: string | null
+  chapterName: string | null
+}
+
+export interface Hallmark {
+  id: string
+  type: string
+  label: string
+  customLabel: string | null
+  date: string
+  title: string
+  description: string | null
+  starred: boolean
+  visibility: Visibility
+  chapterId: string | null
+  effectiveChapterId: string | null
+  letterId: string | null
+  media: MediaItem[]
+}
+
+export interface HallmarkInput {
+  type: string
+  customLabel: string | null
+  date: string
+  title: string | null
+  description: string | null
+  /** Omit to take the template's default for the type. */
+  starred?: boolean | null
+  visibility?: Visibility | null
+  chapterId: string | null
+  letterId: string | null
+  media?: string[]
+}
+
+export interface HallmarkSaved {
+  hallmark: Hallmark
+  /** How many linked photos the type's privacy rule made more private (e.g. baptism → Family). */
+  mediaMadePrivate: number
+  madePrivateAs: Visibility | null
 }

@@ -77,3 +77,18 @@ button, input, select, textarea { font: inherit; color: inherit; }
   :root { --tilt: 0; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* A letter's text (site Letter page and the studio preview). Photos are "prints" in Keepsake. */
+.letter-body { font: 400 calc(19px * var(--scale)) / 1.65 var(--f-body); color: var(--ink); max-width: 68ch; overflow-wrap: anywhere; }
+.letter-body p { margin: 0 0 1em; }
+.letter-body ul, .letter-body ol { margin: 0 0 1em; padding-left: 1.4em; }
+.letter-body blockquote {
+  margin: 1.4em 0; padding: 4px 0 4px 20px; border-left: 3px solid var(--accent);
+  color: var(--ink-2); font-style: italic;
+}
+.letter-body .letter-photo {
+  display: block; margin: 1.6em 0; padding: var(--print-pad); background: var(--print-bg);
+  box-shadow: var(--print-shadow); border-radius: var(--r-photo);
+}
+.letter-body .letter-photo img { display: block; width: 100%; height: auto; border-radius: var(--r-photo); }
+.letter-body .letter-caption { display: block; margin-top: 8px; font: 500 15px/1.4 var(--f-ui); font-style: var(--caption-style); color: var(--caption-ink); }
